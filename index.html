@@ -680,13 +680,16 @@ document.getElementById('contactForm').addEventListener('submit',e=>{e.preventDe
 const TEMOIGNAGES=[
  {photos:[['temoignages/joelle-cabinet.jpg','Au cabinet, à Tirana'],['temoignages/joelle-sourire.jpg','Le résultat']],
   prenom:'Joëlle',ville:'Paris',soin:'All-on-4 en haut et en bas',
-  histoire:"Pendant des années, Joëlle a vécu avec une prothèse amovible cassée, trop coûteuse à refaire en France. À Tirana, deux implants mal posés ont été retirés, deux implants existants conservés, et un All-on-4 posé sur les deux arcades."}
+  histoire:"Pendant des années, Joëlle a vécu avec une prothèse amovible cassée, trop coûteuse à refaire en France. À Tirana, deux implants mal posés ont été retirés, deux implants existants conservés, et un All-on-4 posé sur les deux arcades."},
+ {video:'temoignages/patiente-2.mp4',poster:'temoignages/patiente-2.jpg',
+  prenom:'Notre patiente',ville:'',soin:'Implants et prothèses fixes définitives',
+  histoire:"Après avoir perdu ses dents à cause d'une parodontite, elle vivait avec des prothèses amovibles qui ne tenaient pas : elle écrasait les aliments avec la langue, au point que les traits de son visage s'étaient affaissés. Avec ses implants et ses prothèses fixes définitives, elle a réappris à mâcher, et son visage a visiblement retrouvé ses volumes."}
 ];
 (()=>{const el=document.getElementById('testiList');
  const media=t=>t.video?`<video src="${t.video}" ${t.poster?`poster="${t.poster}"`:''} controls playsinline preload="metadata"></video>`
   :`<div class="tph">${t.photos.map(([src,lab])=>`<figure><img src="${src}" alt="${t.prenom} : ${lab}" loading="lazy"><figcaption>${lab}</figcaption></figure>`).join('')}</div>`;
  const cards=TEMOIGNAGES.map(t=>`<article class="tcard${t.photos?' wide':''}">${media(t)}<div class="tb">${t.citation?`<blockquote>« ${t.citation} »</blockquote>`:''}${t.histoire?`<p class="th">${t.histoire}</p>`:''}<p class="who"><b>${t.prenom}</b>${t.ville?', '+t.ville:''}${t.soin?' · '+t.soin:''}</p></div></article>`);
- cards.push('<article class="tcard"><div class="tsoon"><div><span></span><p>Nouveau témoignage vidéo en ligne très bientôt</p></div></div></article>');
+ 
  el.innerHTML=cards.join('');})();
 </script>
 <script>
