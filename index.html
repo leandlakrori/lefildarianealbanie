@@ -358,6 +358,13 @@ select,input[type=text],input[type=email],input[type=tel],textarea{font:16px Man
 .tsoon p{margin:0;max-width:22ch;font-weight:700;font-size:19px}
 .tsoon span{display:block;width:54px;height:54px;border-radius:50%;border:3px solid #fff;margin:0 auto 16px;position:relative}
 .tsoon span::after{content:"";position:absolute;left:20px;top:14px;border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent}
+.tcard.wide{grid-column:span 2}
+.tph{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--line)}
+.tph figure{margin:0;position:relative}
+.tph img{width:100%;aspect-ratio:9/16;object-fit:cover;display:block}
+.tph figcaption{position:absolute;left:10px;bottom:10px;background:rgba(11,61,92,.85);color:#fff;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px}
+.tcard .th{margin:0 0 10px;font-size:16px;line-height:1.55}
+@media(max-width:640px){.tcard.wide{grid-column:auto}}
 .tcta{margin-top:30px;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;background:var(--sea2);border-radius:20px;padding:22px 26px}
 .tcta p{margin:0;font-weight:600}
 </style>
@@ -670,10 +677,16 @@ document.getElementById('contactForm').addEventListener('submit',e=>{e.preventDe
 <script>
 /* Témoignages réels uniquement, avec l'accord écrit du patient.
    Ajouter : {video:'temoignages/prenom.mp4', poster:'temoignages/prenom.jpg', citation:'…', prenom:'…', ville:'…', soin:'…'} */
-const TEMOIGNAGES=[];
+const TEMOIGNAGES=[
+ {photos:[['temoignages/joelle-cabinet.jpg','Au cabinet, à Tirana'],['temoignages/joelle-sourire.jpg','Le résultat']],
+  prenom:'Joëlle',ville:'Paris',soin:'All-on-4 en haut et en bas',
+  histoire:"Pendant des années, Joëlle a vécu avec une prothèse amovible cassée, trop coûteuse à refaire en France. À Tirana, deux implants mal posés ont été retirés, deux implants existants conservés, et un All-on-4 posé sur les deux arcades."}
+];
 (()=>{const el=document.getElementById('testiList');
- const cards=TEMOIGNAGES.map(t=>`<article class="tcard"><video src="${t.video}" ${t.poster?`poster="${t.poster}"`:''} controls playsinline preload="metadata"></video><div class="tb">${t.citation?`<blockquote>« ${t.citation} »</blockquote>`:''}<p class="who"><b>${t.prenom}</b>${t.ville?', '+t.ville:''}${t.soin?' · '+t.soin:''}</p></div></article>`);
- if(!cards.length)cards.push('<article class="tcard"><div class="tsoon"><div><span></span><p>Premier témoignage vidéo en ligne très bientôt</p></div></div></article>');
+ const media=t=>t.video?`<video src="${t.video}" ${t.poster?`poster="${t.poster}"`:''} controls playsinline preload="metadata"></video>`
+  :`<div class="tph">${t.photos.map(([src,lab])=>`<figure><img src="${src}" alt="${t.prenom} : ${lab}" loading="lazy"><figcaption>${lab}</figcaption></figure>`).join('')}</div>`;
+ const cards=TEMOIGNAGES.map(t=>`<article class="tcard${t.photos?' wide':''}">${media(t)}<div class="tb">${t.citation?`<blockquote>« ${t.citation} »</blockquote>`:''}${t.histoire?`<p class="th">${t.histoire}</p>`:''}<p class="who"><b>${t.prenom}</b>${t.ville?', '+t.ville:''}${t.soin?' · '+t.soin:''}</p></div></article>`);
+ cards.push('<article class="tcard"><div class="tsoon"><div><span></span><p>Nouveau témoignage vidéo en ligne très bientôt</p></div></div></article>');
  el.innerHTML=cards.join('');})();
 </script>
 <script>
