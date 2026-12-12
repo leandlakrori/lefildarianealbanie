@@ -601,14 +601,14 @@ showVols('FR');
 (()=>{const r=document.getElementById('resa');const seen=new Set();
  const opts=PAYS.map(p=>`<optgroup label="${p.n}">${VOLS[p.id].filter(v=>v.k&&!seen.has(p.id+v.k)&&seen.add(p.id+v.k)).map(v=>`<option value="${v.k}">${v.c} · ${v.a.split(',')[0]}</option>`).join('')}</optgroup>`).join('');
  const t=new Date();const g=new Date(t);g.setDate(t.getDate()+30);const b=new Date(g);b.setDate(g.getDate()+7);
- r.innerHTML=`<h3>Trouvez et réservez votre vol vous-même</h3><p class="sub">Choisissez votre aéroport et vos dates, puis cliquez sur « Chercher » : les horaires et les prix des vols vers Tirana s'affichent ici. Choisissez votre vol pour réserver et payer en ligne sur Kiwi.com.</p>
+ r.innerHTML=`<h3>Trouvez et réservez votre vol vous-même</h3><p class="sub">Choisissez votre aéroport et vos dates, puis cliquez sur « Chercher » : les horaires et les prix des vols vers Tirana s'affichent ici, du moins cher au plus cher. Choisissez votre vol pour réserver et payer en ligne sur Kiwi.com.</p>
  <form onsubmit="return false"><label>Aéroport de départ<select id="r-from">${opts}</select></label><label>Aller<input type="date" id="r-go" value="${isoD(g)}" min="${isoD(t)}"></label><label>Retour<input type="date" id="r-ret" value="${isoD(b)}" min="${isoD(t)}"></label><label>Voyageurs<select id="r-pax">${[1,2,3,4].map(n=>`<option>${n}</option>`).join('')}</select></label>
  <div class="btns"><button type="button" class="p" id="r-go-btn">Chercher</button></div></form>
  <div id="r-res" class="r-res" aria-live="polite"></div>
  <p class="note2">Avant de réserver, envoyez-nous vos dates : nous vérifions qu'elles correspondent à vos rendez-vous au cabinet. Laissez au moins une journée entre votre arrivée et le premier soin.</p>`;
  window.updResa=()=>{const f=document.getElementById('r-from').value,go=document.getElementById('r-go').value,ret=document.getElementById('r-ret').value,px=document.getElementById('r-pax').value;
   return srch(f,go,ret&&ret>go?ret:'',px);};
- document.getElementById('r-go-btn').addEventListener('click',()=>{const box=document.getElementById('r-res');box.innerHTML='<p class="note2">Recherche des vols en cours…</p>';const sc=document.createElement('script');sc.async=true;sc.charset='utf-8';sc.src=updResa();sc.onload=()=>{const m=box.querySelector('p.note2');if(m)m.remove()};box.appendChild(sc);box.scrollIntoView({behavior:'smooth',block:'start'})});
+ document.getElementById('r-go-btn').addEventListener('click',()=>{const box=document.getElementById('r-res');box.innerHTML='<p class="note2">Recherche des vols en cours…</p>';const sc=document.createElement('script');sc.async=true;sc.charset='utf-8';sc.src=updResa();sc.onload=()=>{const m=box.querySelector('p.note2');if(m)m.remove()};box.appendChild(sc);let n=0;const tm=setInterval(()=>{const f=box.querySelector('iframe');if(f&&f.src&&!/sortBy=/.test(f.src)){f.src=f.src+'&sort=price&sortBy=price';clearInterval(tm)}else if(++n>100)clearInterval(tm)},150);box.scrollIntoView({behavior:'smooth',block:'start'})});
  })();
 const popts=PAYS.map(p=>`<option value="${p.id}">${p.n}</option>`).join('');
 document.getElementById('paysSel').innerHTML=popts;document.getElementById('c-pays').innerHTML=popts;
