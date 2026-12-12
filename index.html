@@ -155,6 +155,35 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);fl
 .pays .fl svg{width:100%;height:100%;display:block}
 .pays h3{margin:0;font-size:19px}.pays .ap{font-size:14px;color:var(--soft);margin:0}
 .pays p.t{grid-column:1/-1;font-size:15px;margin:10px 0 0}
+.pays article{cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.pays article:hover{border-color:var(--sea)}
+.pays article.on{border-color:var(--red);box-shadow:0 0 0 2px var(--red) inset}
+.pays article .voir{grid-column:1/-1;margin:10px 0 0;font-size:14px;font-weight:700;color:var(--sea)}
+.vols{margin-top:26px;border:1px solid var(--line);border-radius:18px;background:var(--card);padding:22px}
+.vols h3{margin:0 0 4px;font-size:21px}.vols .sub{margin:0 0 16px;color:var(--soft);font-size:15px}
+.vl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.vl article{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff}
+.vl h4{margin:0;font-size:17px}.vl .ae{margin:2px 0 8px;color:var(--soft);font-size:14px}
+.vl ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.vl li{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:14.5px}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.tag.d{background:#e6f4ea;color:#1e6b34}.tag.e1{background:#fff3e0;color:#9a5300}.tag.e2{background:#fde7ea;color:#a3172b}.tag.s{background:#eef2f7;color:#40566e}
+.vl .tip{margin:8px 0 0;font-size:13.5px;color:var(--soft)}
+@media(max-width:700px){.vl{grid-template-columns:1fr}}
+.vl .go{display:inline-block;margin-top:10px;font-size:14px;font-weight:700;color:var(--sea);text-decoration:none}
+.vl .go:hover{text-decoration:underline}
+.vl li a{color:inherit;text-decoration:none;border-bottom:1px dotted currentColor}
+.resa{margin-top:22px;border-top:1px solid var(--line);padding-top:20px}
+.resa h3{font-size:19px;margin:0 0 4px}.resa .sub{margin:0 0 14px}
+.resa form{display:grid;grid-template-columns:2fr 1fr 1fr 0.7fr;gap:12px;align-items:end}
+.resa label{display:grid;gap:4px;font-size:13.5px;font-weight:700;color:var(--soft)}
+.resa select,.resa input{font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink,#0b2a3f)}
+.resa .btns{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.resa .btns a{display:inline-flex;align-items:center;gap:6px;padding:11px 16px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:1.5px solid var(--sea);color:var(--sea);background:#fff}
+.resa .btns button.p{font:inherit;cursor:pointer;display:inline-flex;align-items:center;border-radius:999px;font-weight:700;border:1.5px solid var(--red);background:var(--red);border-color:var(--red);color:#fff;padding:13px 40px;font-size:16px}
+.r-res{margin-top:16px;min-height:0}
+.resa .note2{font-size:13.5px;color:var(--soft);margin:12px 0 0}
+@media(max-width:800px){.resa form{grid-template-columns:1fr 1fr}.resa form label:first-child{grid-column:1/-1}}
 @media(max-width:980px){.pays{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.pays{grid-template-columns:1fr}}
 </style>
@@ -162,7 +191,9 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);fl
   <h2>Où que vous soyez dans la francophonie, on vous attend à Tirana</h2>
   <p class="lead">Nous organisons le départ depuis votre aéroport le plus proche, avec vol direct ou escale selon les saisons et les compagnies.</p>
   <div class="pays" id="paysList"></div>
-  <p class="note">Les liaisons aériennes varient selon la saison : nous vérifions les vols disponibles au moment de votre demande. Prix affichés en euros ; nous indiquons l'équivalent en francs suisses ou en dollars canadiens sur votre devis.</p>
+  <div class="vols" id="vols" aria-live="polite"></div>
+  <div class="vols resa" id="resa"></div>
+  <p class="note">Liaisons indicatives, mises à jour en décembre 2026 : les programmes des compagnies changent selon la saison, nous vérifions les vols disponibles au moment de votre demande. Prix affichés en euros ; nous indiquons l'équivalent en francs suisses ou en dollars canadiens sur votre devis.</p>
 </div></section>
 
 <style>
@@ -307,7 +338,7 @@ select,input[type=text],input[type=email],input[type=tel],textarea{font:16px Man
         </select>
       </fieldset>
       <fieldset><legend>Pays de départ</legend>
-        <select id="pays" aria-label="Pays de départ"></select>
+        <select id="paysSel" aria-label="Pays de départ"></select>
         <p id="paysNote" style="font-size:14px;color:var(--soft);margin:8px 0 0"></p>
       </fieldset>
       <fieldset><legend>Durée et voyageurs</legend>
@@ -517,15 +548,70 @@ document.getElementById('steps').innerHTML=steps.map(([i,t,p])=>`<li><span class
 const vb=s=>`<svg viewBox="0 0 30 20" preserveAspectRatio="none">${s}</svg>`;
 const V=(a,b,c)=>vb(`<rect width="10" height="20" fill="${a}"/><rect x="10" width="10" height="20" fill="${b}"/><rect x="20" width="10" height="20" fill="${c}"/>`);
 const PAYS=[
- {id:'FR',n:'France',f:V('#0055a4','#fff','#ef4135'),ap:'Paris, Lyon, Marseille, Nice, Bâle-Mulhouse',t:'Départs depuis tous les grands aéroports, suivi assuré à distance en français.',note:''},
- {id:'BE',n:'Belgique',f:V('#000','#fdda24','#ef3340'),ap:'Bruxelles, Charleroi',t:'Le Dr Karamelo assure le suivi médical depuis la Belgique, avant et après votre séjour.',note:''},
+ {id:'FR',n:'France',f:V('#0055a4','#fff','#ef4135'),ap:'Paris, Lyon, Marseille, Nice, Bordeaux, Nantes, Bâle-Mulhouse',t:'Départs depuis tous les grands aéroports, suivi assuré à distance en français.',note:''},
+ {id:'BE',n:'Belgique',f:V('#000','#fdda24','#ef3340'),ap:'Bruxelles, Charleroi',t:'Vols directs depuis Charleroi toute l\'année, et depuis Bruxelles en saison.',note:''},
  {id:'CH',n:'Suisse',f:vb('<rect width="30" height="20" fill="#d52b1e"/><path d="M13 4h4v4h4v4h-4v4h-4v-4H9V8h4z" fill="#fff"/>'),ap:'Genève, Zurich, Bâle',t:'Devis indiqué en euros avec équivalent en francs suisses.',note:'Montants affichés en euros, équivalent en CHF précisé sur le devis.'},
- {id:'LU',n:'Luxembourg',f:vb('<rect width="30" height="7" fill="#ed2939"/><rect y="7" width="30" height="6" fill="#fff"/><rect y="13" width="30" height="7" fill="#00a1de"/>'),ap:'Luxembourg-Findel, ou Bruxelles et Francfort-Hahn',t:'Nous combinons au besoin un transfert vers un aéroport voisin.',note:''},
+ {id:'LU',n:'Luxembourg',f:vb('<rect width="30" height="7" fill="#ed2939"/><rect y="7" width="30" height="6" fill="#fff"/><rect y="13" width="30" height="7" fill="#00a1de"/>'),ap:'Luxembourg-Findel, ou Charleroi',t:'Nous combinons au besoin un transfert vers un aéroport voisin.',note:''},
  {id:'MC',n:'Monaco',f:vb('<rect width="30" height="10" fill="#ce1126"/><rect y="10" width="30" height="10" fill="#fff"/>'),ap:'Nice Côte d\'Azur, à 30 minutes',t:'Départ depuis Nice, accompagnement possible dès l\'aéroport.',note:''},
- {id:'CA',n:'Canada',f:vb('<rect width="30" height="20" fill="#fff"/><rect width="7.5" height="20" fill="#d52b1e"/><rect x="22.5" width="7.5" height="20" fill="#d52b1e"/><path d="M15 4l1.2 2.6 1.8-.8-.6 4 2.4-1.6.6 1.4 1.6-.4-1 2.4 1 .6-4 2.6.4 1.4-3-.4V18h-.8v-2.2l-3 .4.4-1.4-4-2.6 1-.6-1-2.4 1.6.4.6-1.4 2.4 1.6-.6-4 1.8.8z" fill="#d52b1e"/>'),ap:'Montréal, Québec, Ottawa, Toronto, avec escale en Europe',t:'Voyage plus long : nous conseillons au moins 7 nuits et regroupons les soins sur un minimum de séjours.',note:'Depuis le Canada, prévoyez au moins 7 nuits. Montants en euros, équivalent en CAD sur le devis.'}];
-document.getElementById('paysList').innerHTML=PAYS.map(p=>`<article><div class="fl">${p.f}</div><h3>${p.n}</h3><p class="ap">${p.ap}</p><p class="t">${p.t}</p></article>`).join('');
+ {id:'CA',n:'Canada',f:vb('<rect width="30" height="20" fill="#fff"/><rect width="7.5" height="20" fill="#d52b1e"/><rect x="22.5" width="7.5" height="20" fill="#d52b1e"/><path d="M15 4l1.2 2.6 1.8-.8-.6 4 2.4-1.6.6 1.4 1.6-.4-1 2.4 1 .6-4 2.6.4 1.4-3-.4V18h-.8v-2.2l-3 .4.4-1.4-4-2.6 1-.6-1-2.4 1.6.4.6-1.4 2.4 1.6-.6-4 1.8.8z" fill="#d52b1e"/>'),ap:'Toronto en direct l\'été, Montréal, Ottawa, Québec, Vancouver, Calgary avec escale',t:'Voyage plus long : nous conseillons au moins 7 nuits et regroupons les soins sur un minimum de séjours.',note:'Depuis le Canada, prévoyez au moins 7 nuits. Montants en euros, équivalent en CAD sur le devis.'}];
+const D='d',E1='e1',E2='e2';
+const VOLS={
+ FR:[
+  {c:'Paris',a:'Beauvais (BVA)',k:'BVA',l:[['Ryanair',D],['Wizz Air',D]]},
+  {c:'Paris',a:'Orly (ORY)',k:'ORY',l:[['Transavia',D,1]]},
+  {c:'Paris',a:'Charles-de-Gaulle (CDG)',k:'CDG',l:[['Lufthansa via Francfort ou Munich',E1],['Austrian via Vienne',E1],['Turkish Airlines via Istanbul',E1]]},
+  {c:'Lyon',a:'Saint-Exupéry (LYS)',k:'LYS',l:[['Wizz Air',D],['Transavia',D,1]]},
+  {c:'Marseille',a:'Provence (MRS)',k:'MRS',l:[['Ryanair',D],['Transavia (dès juillet 2027)',D,1]]},
+  {c:'Nice',a:'Côte d\'Azur (NCE)',k:'NCE',l:[['Wizz Air',D,1],['Swiss via Zurich',E1],['Austrian via Vienne',E1]]},
+  {c:'Bâle-Mulhouse',a:'EuroAirport (BSL/MLH)',k:'BSL',l:[['Wizz Air',D]],tip:'Pratique depuis l\'Alsace, Strasbourg compris.'},
+  {c:'Bordeaux',a:'Mérignac (BOD)',k:'BOD',l:[['Transavia',D,1]]},
+  {c:'Nantes',a:'Atlantique (NTE)',k:'NTE',l:[['Transavia',D,1]]},
+  {c:'Toulouse, Lille, Strasbourg, Montpellier…',a:'Autres aéroports',l:[['Via Paris, Francfort, Munich, Vienne ou Istanbul',E1]],tip:'Ou départ en direct depuis l\'aéroport le plus proche : Charleroi pour Lille, Bâle-Mulhouse pour Strasbourg, Marseille pour Montpellier.'}],
+ BE:[
+  {c:'Bruxelles-Charleroi',a:'Brussels South (CRL)',k:'CRL',l:[['Ryanair',D],['Wizz Air',D]]},
+  {c:'Bruxelles',a:'Zaventem (BRU)',k:'BRU',l:[['TUI fly',D,1],['Lufthansa via Francfort ou Munich',E1],['Austrian via Vienne',E1],['Swiss via Zurich',E1]]}],
+ CH:[
+  {c:'Genève',a:'Cointrin (GVA)',k:'GVA',l:[['easyJet',D]],tip:'Le plus simple depuis la Suisse romande, Lausanne compris.'},
+  {c:'Zurich',a:'Kloten (ZRH)',k:'ZRH',l:[['Swiss',D],['Chair Airlines',D,1]]},
+  {c:'Bâle',a:'EuroAirport (BSL)',k:'BSL',l:[['Wizz Air',D]]}],
+ LU:[
+  {c:'Luxembourg',a:'Findel (LUX)',k:'LUX',l:[['Luxair (dès le 29 mars 2027)',D,1],['Lufthansa via Francfort ou Munich',E1],['Swiss via Zurich',E1],['Austrian via Vienne',E1]]},
+  {c:'Charleroi',a:'Brussels South (CRL), environ 2 h de route',k:'CRL',l:[['Ryanair',D],['Wizz Air',D]],tip:'Souvent la solution la moins chère : nous pouvons organiser le transfert.'}],
+ MC:[
+  {c:'Nice',a:'Côte d\'Azur (NCE), à 30 minutes',k:'NCE',l:[['Wizz Air',D,1],['Swiss via Zurich',E1],['Austrian via Vienne',E1]]},
+  {c:'Marseille',a:'Provence (MRS), environ 2 h 30 de route',k:'MRS',l:[['Ryanair',D]],tip:'Alternative directe toute l\'année, hors saison de Nice.'}],
+ CA:[
+  {c:'Toronto',a:'Pearson (YYZ)',k:'YYZ',l:[['Air Transat',D,1],['Lufthansa via Francfort ou Munich',E1],['Turkish Airlines via Istanbul',E1],['Swiss via Zurich',E1]]},
+  {c:'Montréal',a:'Trudeau (YUL)',k:'YUL',l:[['Lufthansa via Francfort ou Munich',E1],['Swiss via Zurich',E1],['Turkish Airlines via Istanbul',E1]]},
+  {c:'Vancouver',a:'YVR',k:'YVR',l:[['Lufthansa via Francfort',E1],['Turkish Airlines via Istanbul',E1]]},
+  {c:'Calgary',a:'YYC',k:'YYC',l:[['Lufthansa via Francfort',E1],['Via Toronto ou Montréal puis l\'Europe',E2]]},
+  {c:'Ottawa, Québec, Halifax, Winnipeg…',a:'Autres aéroports',l:[['Via Montréal ou Toronto, puis Paris, Francfort, Munich, Zurich ou Istanbul',E2]],tip:'Comptez une journée de voyage : nous choisissons les correspondances les plus courtes.'}]};
+const TAGT={d:'Vol direct',e1:'1 escale',e2:'2 escales'};
+const SITES={'Ryanair':'https://www.ryanair.com/fr/fr','Wizz Air':'https://wizzair.com/fr-fr','Transavia':'https://www.transavia.com/fr-FR/accueil/','easyJet':'https://www.easyjet.com/fr','Swiss':'https://www.swiss.com/fr/fr','Chair Airlines':'https://www.flychair.com/fr','TUI fly':'https://www.tuifly.be/fr','Luxair':'https://www.luxair.lu/fr','Lufthansa':'https://www.lufthansa.com/fr/fr','Austrian':'https://www.austrian.com/fr/fr','Turkish Airlines':'https://www.turkishairlines.com/fr-fr/','Air Transat':'https://www.airtransat.com/fr-CA'};
+const linkAl=n=>{const k=Object.keys(SITES).find(x=>n.startsWith(x));return k?`<a href="${SITES[k]}" target="_blank" rel="noopener">${n}</a>`:n};
+const isoD=d=>d.toISOString().slice(0,10);
+const ymd=x=>x.replace(/-/g,'').slice(2);
+const srch=(code,go,ret,pax)=>`https://tpwdgt.com/content?currency=eur&trs=615971&shmarker=821056&powered_by=true&locale=fr&from_name=${code}&to_name=TIA&departure=${go}${ret?`&return=${ret}`:''}&adults=${pax}&show_header=false&limit=10&primary_color=C8102E&results_background_color=FFFFFF&form_background_color=FFFFFF&campaign_id=111&promo_id=4478`;
+const showVols=id=>{const p=PAYS.find(x=>x.id===id);document.querySelectorAll('#paysList article').forEach(a=>a.classList.toggle('on',a.dataset.id===id));
+ document.getElementById('vols').innerHTML=`<h3>Vols vers Tirana depuis : ${p.n}</h3><p class="sub">Choisissez votre ville : aéroport, compagnies, vol direct ou avec escale.</p><div class="vl">${VOLS[id].map(v=>`<article><h4>${v.c}</h4><p class="ae">${v.a}</p><ul>${v.l.map(([n,t,sz])=>`<li><b>${linkAl(n)}</b><span class="tag ${t}">${TAGT[t]}</span>${sz?'<span class="tag s">Saisonnier</span>':''}</li>`).join('')}</ul>${v.tip?`<p class="tip">${v.tip}</p>`:''}${v.k?`<a class="go" href="#resa" data-k="${v.k}">Chercher et réserver ce vol →</a>`:''}</article>`).join('')}</div>`;
+ document.querySelectorAll('#vols .go').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const sel=document.getElementById('r-from');sel.value=a.dataset.k;updResa();document.getElementById('resa').scrollIntoView({behavior:'smooth',block:'center'})}));};
+document.getElementById('paysList').innerHTML=PAYS.map(p=>`<article data-id="${p.id}" tabindex="0" role="button" aria-label="Voir les vols depuis ${p.n}"><div class="fl">${p.f}</div><h3>${p.n}</h3><p class="ap">${p.ap}</p><p class="t">${p.t}</p><p class="voir">Voir les vols et les aéroports →</p></article>`).join('');
+document.querySelectorAll('#paysList article').forEach(a=>{const go=()=>{showVols(a.dataset.id);document.getElementById('vols').scrollIntoView({behavior:'smooth',block:'nearest'})};a.addEventListener('click',go);a.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+showVols('FR');
+(()=>{const r=document.getElementById('resa');const seen=new Set();
+ const opts=PAYS.map(p=>`<optgroup label="${p.n}">${VOLS[p.id].filter(v=>v.k&&!seen.has(p.id+v.k)&&seen.add(p.id+v.k)).map(v=>`<option value="${v.k}">${v.c} · ${v.a.split(',')[0]}</option>`).join('')}</optgroup>`).join('');
+ const t=new Date();const g=new Date(t);g.setDate(t.getDate()+30);const b=new Date(g);b.setDate(g.getDate()+7);
+ r.innerHTML=`<h3>Trouvez et réservez votre vol vous-même</h3><p class="sub">Choisissez votre aéroport et vos dates, puis cliquez sur « Chercher » : les horaires et les prix des vols vers Tirana s'affichent ici. Choisissez votre vol pour réserver et payer en ligne sur Kiwi.com.</p>
+ <form onsubmit="return false"><label>Aéroport de départ<select id="r-from">${opts}</select></label><label>Aller<input type="date" id="r-go" value="${isoD(g)}" min="${isoD(t)}"></label><label>Retour<input type="date" id="r-ret" value="${isoD(b)}" min="${isoD(t)}"></label><label>Voyageurs<select id="r-pax">${[1,2,3,4].map(n=>`<option>${n}</option>`).join('')}</select></label>
+ <div class="btns"><button type="button" class="p" id="r-go-btn">Chercher</button></div></form>
+ <div id="r-res" class="r-res" aria-live="polite"></div>
+ <p class="note2">Avant de réserver, envoyez-nous vos dates : nous vérifions qu'elles correspondent à vos rendez-vous au cabinet. Laissez au moins une journée entre votre arrivée et le premier soin.</p>`;
+ window.updResa=()=>{const f=document.getElementById('r-from').value,go=document.getElementById('r-go').value,ret=document.getElementById('r-ret').value,px=document.getElementById('r-pax').value;
+  return srch(f,go,ret&&ret>go?ret:'',px);};
+ document.getElementById('r-go-btn').addEventListener('click',()=>{const box=document.getElementById('r-res');box.innerHTML='<p class="note2">Recherche des vols en cours…</p>';const sc=document.createElement('script');sc.async=true;sc.charset='utf-8';sc.src=updResa();sc.onload=()=>{const m=box.querySelector('p.note2');if(m)m.remove()};box.appendChild(sc);box.scrollIntoView({behavior:'smooth',block:'start'})});
+ })();
 const popts=PAYS.map(p=>`<option value="${p.id}">${p.n}</option>`).join('');
-document.getElementById('pays').innerHTML=popts;document.getElementById('c-pays').innerHTML=popts;
+document.getElementById('paysSel').innerHTML=popts;document.getElementById('c-pays').innerHTML=popts;
 
 /* services */
 const svcs=[
@@ -592,7 +678,7 @@ document.getElementById('f-hotel').insertAdjacentHTML('beforeend',C.hotel.map(o=
 document.getElementById('f-extra').insertAdjacentHTML('beforeend',C.extra.map(o=>opt('extra','checkbox',o)).join(''));
 document.getElementById('f-visit').insertAdjacentHTML('beforeend',C.visit.map(o=>opt('visit','checkbox',o)).join(''));
 const form=document.getElementById('cfgForm');
-const paysSel=document.getElementById('pays');
+const paysSel=document.getElementById('paysSel');
 const sync=()=>{paysSel.value=st.pays;for(const i of form.querySelectorAll('input')){i.checked=Array.isArray(st[i.name])?st[i.name].includes(i.value):st[i.name]===i.value}};
 const calc=()=>{
  const pax=1+st.comp,n=st.nights,days=n+1,L=[];
