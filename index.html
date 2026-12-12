@@ -142,11 +142,25 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);fl
 .steps .dot svg{width:28px;height:28px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .steps h3{font-size:17px;margin-bottom:4px}.steps p{font-size:15px;color:var(--soft);margin:0}
 @media(max-width:900px){.steps{grid-template-columns:1fr;gap:18px}.steps::before{left:27px;right:auto;top:10px;bottom:10px;width:4px;height:auto}.steps li{display:grid;grid-template-columns:58px minmax(0,1fr);gap:16px;padding:0}.steps .dot{margin:0}}
+.stepbtn{all:unset;display:block;cursor:pointer;border-radius:14px;padding:6px;margin:-6px;width:100%;box-sizing:border-box}
+.stepbtn:hover h3,.stepbtn:focus-visible h3{color:var(--red)}
+.stepbtn:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.steps .more{display:inline-block;margin-top:6px;font-size:14px;font-weight:700;color:var(--red)}
+.stepdlg{border:0;border-radius:20px;padding:28px 28px 24px;max-width:520px;width:calc(100% - 32px);background:var(--card);color:var(--ink);box-shadow:0 24px 60px rgba(11,61,92,.3);border-top:6px solid var(--red)}
+.stepdlg::backdrop{background:rgba(11,61,92,.55)}
+.stepdlg h3{font-size:22px;margin:10px 0 8px}.stepdlg p{margin:0;font-size:16px;line-height:1.65;color:var(--ink)}
+.sd-hd{display:flex;align-items:center;gap:12px}.sd-ic{width:46px;height:46px;border-radius:50%;border:3px solid var(--red);display:grid;place-items:center}
+.sd-ic svg{width:24px;height:24px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sd-n{font-size:13px;font-weight:700;color:var(--soft)}
+.sd-x{position:absolute;top:10px;right:12px;width:40px;height:40px;border-radius:50%;border:0;background:none;font:400 28px/1 Manrope,sans-serif;color:var(--soft);cursor:pointer}
+.sd-x:hover{color:var(--red)}
+@media(max-width:900px){.stepbtn{display:contents}.steps li{cursor:pointer}}
 </style>
 <section class="band page" id="parcours"><div class="wrap">
   <h2>Un seul fil, six étapes</h2>
   <p class="lead">Vous parlez à la même équipe francophone du premier échange jusqu'au suivi après votre retour.</p>
   <ol class="steps" id="steps"></ol>
+  <dialog class="stepdlg" id="stepDlg" aria-labelledby="sdT"><button type="button" class="sd-x" aria-label="Fermer">×</button><div class="sd-hd"><span class="sd-ic"></span><span class="sd-n"></span></div><h3 id="sdT"></h3><p></p></dialog>
 </div></section>
 
 <style>
@@ -539,13 +553,17 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(drawWire);
 
 /* parcours */
 const steps=[
- ['chat','Premier contact','Vous nous appelez ou nous écrivez sur WhatsApp ou par e-mail, puis vous nous envoyez votre radio panoramique et vos attentes, en français.'],
- ['tooth','Devis du cabinet','Notre chirurgien-dentiste référent, le Dr Budo, étudie votre dossier et vous propose un plan de traitement et un devis initial, à partir des éléments que vous nous avez envoyés. À votre arrivée, un examen au cabinet permet d\'établir un diagnostic précis de vos besoins.'],
- ['plane','Rendez-vous, vol et hôtel','Nous fixons pour vous les dates de vos rendez-vous au cabinet, puis nous réservons votre vol et votre hôtel. Si vous le souhaitez, vous pouvez aussi réserver vos billets d\'avion vous-même, directement sur <a href="#pays">notre site</a>.'],
- ['car','Accueil à Tirana','Un coordinateur francophone vous attend à l\'aéroport et vous conduit à l\'hôtel. Selon votre heure d\'arrivée, une première consultation au cabinet peut avoir lieu dès le premier jour.'],
- ['hotel','Soins et séjour','Pendant vos rendez-vous au cabinet, votre coordinateur francophone vous accompagne. Les interventions chirurgicales, pose des implants puis des prothèses, se font toujours en deux phases, espacées d\'au moins 3 mois ; dans certains cas complexes ou spécifiques, une troisième phase peut être nécessaire. Pendant votre temps libre, si vous le souhaitez, des activités touristiques sont possibles en supplément : visites de villes et des sites les plus remarquables d\'Albanie.'],
- ['map','Retour et suivi','À la fin de votre séjour, nous vous remettons un compte rendu de soins et des conseils post-opératoires, puis nous assurons votre suivi à distance. Nous vous accompagnons à l\'aéroport pour votre départ, et restons à vos côtés jusqu\'à votre prochain rendez-vous.']];
-document.getElementById('steps').innerHTML=steps.map(([i,t,p])=>`<li><span class="dot">${svg(i)}</span><div><h3>${t}</h3><p>${p}</p></div></li>`).join('');
+ ['chat','Premier contact','Par téléphone, WhatsApp ou e-mail, avec votre radio panoramique.','Vous nous appelez ou nous écrivez sur WhatsApp ou par e-mail, puis vous nous envoyez votre radio panoramique et vos attentes, en français.'],
+ ['tooth','Devis du cabinet','Plan de traitement et devis initial du Dr Budo.','Notre chirurgien-dentiste référent, le Dr Budo, étudie votre dossier et vous propose un plan de traitement et un devis initial, à partir des éléments que vous nous avez envoyés. À votre arrivée, un examen au cabinet permet d\'établir un diagnostic précis de vos besoins.'],
+ ['plane','Rendez-vous, vol et hôtel','Nous fixons vos dates et réservons pour vous.','Nous fixons pour vous les dates de vos rendez-vous au cabinet, puis nous réservons votre vol et votre hôtel. Si vous le souhaitez, vous pouvez aussi réserver vos billets d\'avion vous-même, directement sur <a href="#pays">notre site</a>.'],
+ ['car','Accueil à Tirana','Votre coordinateur vous attend à l\'aéroport.','Un coordinateur francophone vous attend à l\'aéroport et vous conduit à l\'hôtel. Selon votre heure d\'arrivée, une première consultation au cabinet peut avoir lieu dès le premier jour.'],
+ ['hotel','Soins et séjour','Soins accompagnés, en deux phases pour les implants.','Pendant vos rendez-vous au cabinet, votre coordinateur francophone vous accompagne. Les interventions chirurgicales, pose des implants puis des prothèses, se font toujours en deux phases, espacées d\'au moins 3 mois ; dans certains cas complexes ou spécifiques, une troisième phase peut être nécessaire. Pendant votre temps libre, si vous le souhaitez, des activités touristiques sont possibles en supplément : visites de villes et des sites les plus remarquables d\'Albanie.'],
+ ['map','Retour et suivi','Compte rendu, conseils et suivi à distance.','À la fin de votre séjour, nous vous remettons un compte rendu de soins et des conseils post-opératoires, puis nous assurons votre suivi à distance. Nous vous accompagnons à l\'aéroport pour votre départ, et restons à vos côtés jusqu\'à votre prochain rendez-vous.']];
+document.getElementById('steps').innerHTML=steps.map(([i,t,sh,p],n)=>`<li><button type="button" class="stepbtn" data-n="${n}" aria-haspopup="dialog"><span class="dot">${svg(i)}</span><span class="stx"><h3>${t}</h3><p>${sh}</p><span class="more">En savoir plus →</span></span></button></li>`).join('');
+{const dlg=document.getElementById('stepDlg');
+ document.getElementById('steps').addEventListener('click',e=>{const b=e.target.closest('.stepbtn');if(!b)return;const [i,t,,p]=steps[+b.dataset.n];
+  dlg.querySelector('.sd-ic').innerHTML=svg(i);dlg.querySelector('.sd-n').textContent='Étape '+(+b.dataset.n+1)+' sur '+steps.length;dlg.querySelector('h3').textContent=t;dlg.querySelector('p').innerHTML=p;dlg.showModal()});
+ dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('.sd-x')||e.target.closest('a'))dlg.close()});}
 
 /* pays */
 const vb=s=>`<svg viewBox="0 0 30 20" preserveAspectRatio="none">${s}</svg>`;
