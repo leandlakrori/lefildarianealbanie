@@ -40,6 +40,7 @@ p{margin:0 0 1em;max-width:68ch}a{color:inherit}
 .np{white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
+<script data-noptimize="1" data-cfasync="false">(function(){var s=document.createElement("script");s.async=1;s.type="module";s.src="https://tpwdgt.com/wl_web/main.js?wl_id=25774";document.head.appendChild(s);})();</script>
 </head>
 <body>
 
@@ -181,7 +182,9 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);fl
 .resa .btns{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
 .resa .btns a{display:inline-flex;align-items:center;gap:6px;padding:11px 16px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:1.5px solid var(--sea);color:var(--sea);background:#fff}
 .resa .btns button.p{font:inherit;cursor:pointer;display:inline-flex;align-items:center;border-radius:999px;font-weight:700;border:1.5px solid var(--red);background:var(--red);border-color:var(--red);color:#fff;padding:13px 40px;font-size:16px}
-.r-res{margin-top:16px;min-height:0}
+.nous{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-top:18px;padding:16px 18px;border-radius:14px;background:var(--sea2)}
+.nous b{display:block}.nous span{font-size:14.5px;color:var(--soft)}
+#tpwl-search,#tpwl-tickets{margin-top:10px}
 .resa .note2{font-size:13.5px;color:var(--soft);margin:12px 0 0}
 @media(max-width:800px){.resa form{grid-template-columns:1fr 1fr}.resa form label:first-child{grid-column:1/-1}}
 @media(max-width:980px){.pays{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -588,27 +591,20 @@ const VOLS={
   {c:'Ottawa, Québec, Halifax, Winnipeg…',a:'Autres aéroports',l:[['Via Montréal ou Toronto, puis Paris, Francfort, Munich, Zurich ou Istanbul',E2]],tip:'Comptez une journée de voyage : nous choisissons les correspondances les plus courtes.'}]};
 const TAGT={d:'Vol direct',e1:'1 escale',e2:'2 escales'};
 const SITES={'Ryanair':'https://www.ryanair.com/fr/fr','Wizz Air':'https://wizzair.com/fr-fr','Transavia':'https://www.transavia.com/fr-FR/accueil/','easyJet':'https://www.easyjet.com/fr','Swiss':'https://www.swiss.com/fr/fr','Chair Airlines':'https://www.flychair.com/fr','TUI fly':'https://www.tuifly.be/fr','Luxair':'https://www.luxair.lu/fr','Lufthansa':'https://www.lufthansa.com/fr/fr','Austrian':'https://www.austrian.com/fr/fr','Turkish Airlines':'https://www.turkishairlines.com/fr-fr/','Air Transat':'https://www.airtransat.com/fr-CA'};
-const linkAl=n=>{const k=Object.keys(SITES).find(x=>n.startsWith(x));return k?`<a href="${SITES[k]}" target="_blank" rel="noopener">${n}</a>`:n};
+const linkAl=n=>n;
 const isoD=d=>d.toISOString().slice(0,10);
 const ymd=x=>x.replace(/-/g,'').slice(2);
-const srch=(code,go,ret,pax)=>`https://tpwdgt.com/content?currency=eur&trs=615971&shmarker=821056&powered_by=true&locale=fr&from_name=${code}&to_name=TIA&departure=${go}${ret?`&return=${ret}`:''}&adults=${pax}&show_header=false&limit=10&primary_color=C8102E&results_background_color=FFFFFF&form_background_color=FFFFFF&campaign_id=111&promo_id=4478`;
 const showVols=id=>{const p=PAYS.find(x=>x.id===id);document.querySelectorAll('#paysList article').forEach(a=>a.classList.toggle('on',a.dataset.id===id));
- document.getElementById('vols').innerHTML=`<h3>Vols vers Tirana depuis : ${p.n}</h3><p class="sub">Choisissez votre ville : aéroport, compagnies, vol direct ou avec escale.</p><div class="vl">${VOLS[id].map(v=>`<article><h4>${v.c}</h4><p class="ae">${v.a}</p><ul>${v.l.map(([n,t,sz])=>`<li><b>${linkAl(n)}</b><span class="tag ${t}">${TAGT[t]}</span>${sz?'<span class="tag s">Saisonnier</span>':''}</li>`).join('')}</ul>${v.tip?`<p class="tip">${v.tip}</p>`:''}${v.k?`<a class="go" href="#resa" data-k="${v.k}">Chercher et réserver ce vol →</a>`:''}</article>`).join('')}</div>`;
- document.querySelectorAll('#vols .go').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const sel=document.getElementById('r-from');sel.value=a.dataset.k;updResa();document.getElementById('resa').scrollIntoView({behavior:'smooth',block:'center'})}));};
+ document.getElementById('vols').innerHTML=`<h3>Vols vers Tirana depuis : ${p.n}</h3><p class="sub">Choisissez votre ville : aéroport, compagnies, vol direct ou avec escale.</p><div class="vl">${VOLS[id].map(v=>`<article><h4>${v.c}</h4><p class="ae">${v.a}</p><ul>${v.l.map(([n,t,sz])=>`<li><b>${linkAl(n)}</b><span class="tag ${t}">${TAGT[t]}</span>${sz?'<span class="tag s">Saisonnier</span>':''}</li>`).join('')}</ul>${v.tip?`<p class="tip">${v.tip}</p>`:''}${v.k?`<a class="go" href="#resa" data-k="${v.k}">Chercher les prix de ce vol →</a>`:''}</article>`).join('')}</div>`;
+ document.querySelectorAll('#vols .go').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.getElementById('resa').scrollIntoView({behavior:'smooth',block:'start'})}));};
 document.getElementById('paysList').innerHTML=PAYS.map(p=>`<article data-id="${p.id}" tabindex="0" role="button" aria-label="Voir les vols depuis ${p.n}"><div class="fl">${p.f}</div><h3>${p.n}</h3><p class="ap">${p.ap}</p><p class="t">${p.t}</p><p class="voir">Voir les vols et les aéroports →</p></article>`).join('');
 document.querySelectorAll('#paysList article').forEach(a=>{const go=()=>{showVols(a.dataset.id);document.getElementById('vols').scrollIntoView({behavior:'smooth',block:'nearest'})};a.addEventListener('click',go);a.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
 showVols('FR');
-(()=>{const r=document.getElementById('resa');const seen=new Set();
- const opts=PAYS.map(p=>`<optgroup label="${p.n}">${VOLS[p.id].filter(v=>v.k&&!seen.has(p.id+v.k)&&seen.add(p.id+v.k)).map(v=>`<option value="${v.k}">${v.c} · ${v.a.split(',')[0]}</option>`).join('')}</optgroup>`).join('');
- const t=new Date();const g=new Date(t);g.setDate(t.getDate()+30);const b=new Date(g);b.setDate(g.getDate()+7);
- r.innerHTML=`<h3>Trouvez et réservez votre vol vous-même</h3><p class="sub">Choisissez votre aéroport et vos dates, puis cliquez sur « Chercher » : les horaires et les prix des vols vers Tirana s'affichent ici, du moins cher au plus cher. Choisissez votre vol pour réserver et payer en ligne sur Kiwi.com.</p>
- <form onsubmit="return false"><label>Aéroport de départ<select id="r-from">${opts}</select></label><label>Aller<input type="date" id="r-go" value="${isoD(g)}" min="${isoD(t)}"></label><label>Retour<input type="date" id="r-ret" value="${isoD(b)}" min="${isoD(t)}"></label><label>Voyageurs<select id="r-pax">${[1,2,3,4].map(n=>`<option>${n}</option>`).join('')}</select></label>
- <div class="btns"><button type="button" class="p" id="r-go-btn">Chercher</button></div></form>
- <div id="r-res" class="r-res" aria-live="polite"></div>
+(()=>{const r=document.getElementById('resa');
+ r.innerHTML=`<h3>Trouvez et réservez votre vol vous-même</h3><p class="sub">Indiquez votre ville de départ et vos dates, puis lancez la recherche : les horaires et les prix de toutes les compagnies vers Tirana s'affichent ici, du moins cher au plus cher. Choisissez votre vol pour réserver et payer en ligne.</p>
+ <div id="tpwl-search"></div><div id="tpwl-tickets"></div>
+ <div class="nous"><div><b>Vous préférez ne pas vous en occuper ?</b><span>Nous réservons le vol pour vous, aux dates de vos rendez-vous au cabinet.</span></div><a class="btn red" href="https://wa.me/33614905492?text=${encodeURIComponent('Bonjour, je souhaite que vous réserviez mon vol pour Tirana.')}" target="_blank" rel="noopener">Nous réservons pour vous</a></div>
  <p class="note2">Avant de réserver, envoyez-nous vos dates : nous vérifions qu'elles correspondent à vos rendez-vous au cabinet. Laissez au moins une journée entre votre arrivée et le premier soin.</p>`;
- window.updResa=()=>{const f=document.getElementById('r-from').value,go=document.getElementById('r-go').value,ret=document.getElementById('r-ret').value,px=document.getElementById('r-pax').value;
-  return srch(f,go,ret&&ret>go?ret:'',px);};
- document.getElementById('r-go-btn').addEventListener('click',()=>{const box=document.getElementById('r-res');box.innerHTML='<p class="note2">Recherche des vols en cours…</p>';const sc=document.createElement('script');sc.async=true;sc.charset='utf-8';sc.src=updResa();sc.onload=()=>{const m=box.querySelector('p.note2');if(m)m.remove()};box.appendChild(sc);let n=0;const tm=setInterval(()=>{const f=box.querySelector('iframe');if(f&&f.src&&!/sortBy=/.test(f.src)){f.src=f.src+'&sort=price&sortBy=price';clearInterval(tm)}else if(++n>100)clearInterval(tm)},150);box.scrollIntoView({behavior:'smooth',block:'start'})});
  })();
 const popts=PAYS.map(p=>`<option value="${p.id}">${p.n}</option>`).join('');
 document.getElementById('paysSel').innerHTML=popts;document.getElementById('c-pays').innerHTML=popts;
@@ -780,7 +776,7 @@ const TEMOIGNAGES=[
 </script>
 <script>
 (()=>{const pages=[...document.querySelectorAll('.page')];const ids=pages.map(p=>p.id);
-function show(){let id=(location.hash||'#accueil').slice(1);if(!ids.includes(id))id='accueil';
+function show(){let id=(location.hash||(/[?&]flightSearch=/.test(location.search)?'#pays':'#accueil')).slice(1);if(!ids.includes(id))id='accueil';
  pages.forEach(p=>p.classList.toggle('on',p.id===id));
  document.querySelectorAll('.links a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));
  window.scrollTo(0,0);requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));}
