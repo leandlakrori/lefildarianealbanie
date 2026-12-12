@@ -277,15 +277,15 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);fl
 @media(max-width:520px){.tr{grid-template-columns:minmax(0,1fr) auto}.tr .num{grid-column:1/-1;justify-self:start}.fil .kl{font-size:12px}}
 </style>
 <section class="band page" id="simulateur"><div class="wrap">
-  <h2>Simulez vos soins, voyez ce qui vous est offert</h2>
-  <p class="lead">Choisissez vos soins : le montant s'affiche tout de suite, avec les prestations de séjour prises en charge gratuitement selon la valeur de votre traitement.</p>
+  <h2>Préparez votre projet de soins</h2>
+  <p class="lead">Choisissez les soins envisagés : vous obtenez la liste de votre projet, que nous transmettons au cabinet. Les tarifs vous sont communiqués sur devis personnalisé.</p>
   <div class="gam" role="group" aria-label="Gamme"><button type="button" data-g="m" aria-pressed="false">Gamme Confort</button><button type="button" data-g="h" aria-pressed="true">Gamme Prestige</button></div>
   <p class="gamtxt" id="gamtxt"></p>
   <div class="presets" id="presets"></div>
   <div class="sim">
     <div><div id="trList"></div><div class="simbar" aria-hidden="true"><span id="sbT"></span><b id="sbV"></b></div></div>
     <aside class="res" aria-live="polite">
-      <div class="sub" style="margin:0 0 6px">Estimation de vos soins</div>
+      <div class="sub" style="margin:0 0 6px">Votre projet de soins</div>
       <div class="big" id="simTot"></div>
       <p class="sub" id="simSub"></p>
       <div class="fil" id="fil"></div>
@@ -293,7 +293,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);fl
       <div class="acts"><a class="btn red" href="#configurateur" id="simGo">Composer mon séjour</a><button type="button" class="btn" id="simReset">Tout effacer</button></div>
     </aside>
   </div>
-  <p class="note">Barème indicatif d'exemple, à valider avec le cabinet. Le devis définitif est établi par le chirurgien-dentiste après examen et radio panoramique.</p>
+  <p class="note">Les tarifs sont établis sur devis par le chirurgien-dentiste, après étude de votre dossier et de votre radio panoramique, puis confirmés après examen au cabinet.</p>
 </div></section>
 
 <style>
@@ -647,21 +647,21 @@ document.getElementById('plans').innerHTML=plans.map(x=>`<div class="plan${x.bes
 /* barème soins (exemple) : [id, nom, détail, prix Confort, prix Prestige] */
 const SOINS=[
  ['Implantologie',[
-  ['impl','Implant complet','implant, pilier et couronne zircone',950,1350],
-  ['greffe','Greffe osseuse','par site',350,450],
-  ['sinus','Sinus lift','par côté',600,750],
-  ['ao4','All-on-4','une arcade, provisoire et définitif',6500,8900],
-  ['ao6','All-on-6','une arcade, provisoire et définitif',7900,10500]]],
+  ['impl','Implant complet','implant, pilier et couronne zircone',0,0],
+  ['greffe','Greffe osseuse','par site',0,0],
+  ['sinus','Sinus lift','par côté',0,0],
+  ['ao4','All-on-4','une arcade, provisoire et définitif',0,0],
+  ['ao6','All-on-6','une arcade, provisoire et définitif',0,0]]],
  ['Prothèse et esthétique',[
-  ['cour','Couronne zircone','par dent',320,420],
-  ['fac','Facette céramique','e.max, par dent',300,420],
-  ['onlay','Inlay / onlay céramique','par dent',220,300],
-  ['blanc','Blanchiment au fauteuil','deux arcades',220,300]]],
+  ['cour','Couronne zircone','par dent',0,0],
+  ['fac','Facette céramique','e.max, par dent',0,0],
+  ['onlay','Inlay / onlay céramique','par dent',0,0],
+  ['blanc','Blanchiment au fauteuil','deux arcades',0,0]]],
  ['Soins',[
-  ['bilan','Bilan complet','consultation, panoramique, scanner 3D',60,80],
-  ['endo','Traitement de canal','par dent',120,180],
-  ['extr','Extraction','par dent',50,70],
-  ['detart','Détartrage et polissage','séance',50,60]]]];
+  ['bilan','Bilan complet','consultation, panoramique, scanner 3D',0,0],
+  ['endo','Traitement de canal','par dent',0,0],
+  ['extr','Extraction','par dent',0,0],
+  ['detart','Détartrage et polissage','séance',0,0]]]];
 const ALL=SOINS.flatMap(([,a])=>a);
 const GAM={m:'Confort : implants et céramiques de marques reconnues, excellent rapport qualité-prix.',h:'Prestige : implants premium de grandes marques européennes, céramiques multicouches, finitions esthétiques sur mesure.'};
 const TIERS=[
@@ -672,7 +672,7 @@ const TIERS=[
 let sim={g:'h',q:{impl:2,cour:4,bilan:1}};
 try{const v=JSON.parse(localStorage.getItem('fa-sim'));if(v&&v.q)sim=v}catch(e){}
 const simTotal=()=>ALL.reduce((a,t)=>a+(sim.q[t[0]]||0)*(sim.g==='h'?t[4]:t[3]),0);
-const tierOf=v=>{let r=null;for(const t of TIERS)if(v>=t.s)r=t;return r};
+const tierOf=v=>null;
 
 /* configurateur */
 const C={
@@ -707,7 +707,7 @@ const calc=()=>{
  for(const e of st.visit){const o=C.visit.find(x=>x[0]===e);if(e==='kruje'&&st.plan==='prem')continue;L.push([`${o[1]} × ${pax}`,o[2]*pax])}
  const sub=L.reduce((a,[,v])=>a+(typeof v==='number'?v:0),0),sv=simTotal(),T=tierOf(sv);
  if(T)L.push([`Offert, palier ${T.n}`,-Math.min(T.v,sub)]);
- L.push(['Soins dentaires',sv?`≈ ${eur(sv)}, sur devis`:'Sur devis']);
+ L.push(['Soins dentaires','Sur devis']);
  return L};
 const soin=document.getElementById('soin');
 const render=()=>{
@@ -727,7 +727,7 @@ form.addEventListener('click',e=>{const bt=e.target.closest('button[data-k]');if
 document.getElementById('reset').addEventListener('click',()=>{st=JSON.parse(JSON.stringify(def));sync();render()});
 document.getElementById('plans').addEventListener('click',e=>{const a=e.target.closest('[data-plan]');if(!a)return;st.plan=a.dataset.plan;st.hotel={ess:'h3',conf:'h4',prem:'h5'}[st.plan];sync();render()});
 document.getElementById('toContact').addEventListener('click',()=>{const {L,t}=render();
- document.getElementById('c-msg').value=`Soins envisagés : ${soin.value}\nNuits : ${st.nights}, accompagnants : ${st.comp}\n`+L.map(([a,v])=>`- ${a} : ${typeof v==='number'?eur(v):v}`).join('\n')+`\nTotal séjour estimé : ${eur(t)}\n\nSoins simulés (gamme ${sim.g==='h'?'Prestige':'Confort'}) :\n`+ALL.filter(x=>sim.q[x[0]]).map(x=>`- ${x[1]} × ${sim.q[x[0]]}`).join('\n')+`\nEstimation soins : ${eur(simTotal())}`});
+ document.getElementById('c-msg').value=`Soins envisagés : ${soin.value}\nNuits : ${st.nights}, accompagnants : ${st.comp}\n`+L.map(([a,v])=>`- ${a} : ${typeof v==='number'?eur(v):v}`).join('\n')+`\nTotal séjour estimé : ${eur(t)}\n\nSoins simulés (gamme ${sim.g==='h'?'Prestige':'Confort'}) :\n`+ALL.filter(x=>sim.q[x[0]]).map(x=>`- ${x[1]} × ${sim.q[x[0]]}`).join('\n')});
 sync();render();
 
 /* simulateur */
@@ -735,18 +735,17 @@ const PRE=[['2 implants',{impl:2,bilan:1}],['Sourire facettes',{fac:10,blanc:1,b
 document.getElementById('presets').innerHTML=PRE.map(([n],i)=>`<button type="button" data-p="${i}">${n}</button>`).join('');
 const trList=document.getElementById('trList');
 const drawList=()=>{trList.innerHTML=SOINS.map(([c,a])=>`<div class="cat">${c}</div>`+a.map(t=>{const q=sim.q[t[0]]||0,p=sim.g==='h'?t[4]:t[3];
- return `<div class="tr${q?' on':''}"><div><b>${t[1]}</b><small>${t[2]}</small></div><div class="pu">${eur(p)}${q?`<small>× ${q} = ${eur(p*q)}</small>`:''}</div><div class="num"><button type="button" data-s="${t[0]}" data-d="-1" aria-label="Retirer ${t[1]}">−</button><output>${q}</output><button type="button" data-s="${t[0]}" data-d="1" aria-label="Ajouter ${t[1]}">+</button></div></div>`}).join('')).join('')};
+ return `<div class="tr${q?' on':''}"><div><b>${t[1]}</b><small>${t[2]}</small></div><div class="pu"><small>Sur devis</small></div><div class="num"><button type="button" data-s="${t[0]}" data-d="-1" aria-label="Retirer ${t[1]}">−</button><output>${q}</output><button type="button" data-s="${t[0]}" data-d="1" aria-label="Ajouter ${t[1]}">+</button></div></div>`}).join('')).join('')};
 const MAX=14000,pos=v=>{const pts=[0,...TIERS.map(t=>t.s),MAX];const seg=100/(pts.length-1);for(let i=1;i<pts.length;i++)if(v<=pts[i])return (i-1)*seg+seg*(v-pts[i-1])/(pts[i]-pts[i-1]);return 100};
 const simRender=()=>{
  for(const b of document.querySelectorAll('.gam button'))b.setAttribute('aria-pressed',b.dataset.g===sim.g);
  document.getElementById('gamtxt').textContent=GAM[sim.g];
  drawList();
- const v=simTotal(),T=tierOf(v),nx=TIERS.find(t=>v<t.s);
- document.getElementById('simTot').textContent=eur(v);
- document.getElementById('simSub').textContent=T?`Palier ${T.n} atteint : environ ${eur(T.v)} de séjour offerts.`+(nx?` Plus que ${eur(nx.s-v)} pour le palier ${nx.n}.`:''):(nx?`Dès ${eur(nx.s)} de soins, votre accueil à Tirana est offert.`:'');
- document.getElementById('sbT').textContent=T?`Palier ${T.n}`:'Estimation';document.getElementById('sbV').textContent=eur(v);
- document.getElementById('fil').innerHTML=`<div class="tk"></div><div class="fill" style="width:${pos(v)}%"></div>`+TIERS.map(t=>`<span class="kn${v>=t.s?' got':''}" style="left:${pos(t.s)}%"></span><span class="kl" style="left:${pos(t.s)}%">${(t.s/1000).toLocaleString('fr-FR')} k€</span>`).join('');
- document.getElementById('tiers').innerHTML=TIERS.map(t=>{const ok=v>=t.s,isN=t===nx;return `<li class="${ok?'got':isN?'next':''}"><div class="hd"><b>${t.n} · dès ${eur(t.s)}</b><span class="st">${ok?'Offert':isN?'Encore '+eur(t.s-v):'À débloquer'}</span></div><ul>${t.l.map(x=>`<li>${x}</li>`).join('')}</ul></li>`}).join('');
+ const sel=ALL.filter(x=>sim.q[x[0]]),nb=sel.reduce((a,x)=>a+sim.q[x[0]],0);
+ document.getElementById('simTot').textContent='Sur devis';
+ document.getElementById('simSub').textContent=nb?`${nb} soin${nb>1?'s':''} sélectionné${nb>1?'s':''} : ${sel.map(x=>x[1]+' × '+sim.q[x[0]]).join(', ')}.`:'Ajoutez les soins envisagés pour préparer votre demande de devis.';
+ document.getElementById('sbT').textContent=nb?`${nb} soin${nb>1?'s':''}`:'Votre projet';document.getElementById('sbV').textContent='Sur devis';
+ document.getElementById('fil').style.display='none';document.getElementById('tiers').style.display='none';
  try{localStorage.setItem('fa-sim',JSON.stringify(sim))}catch(e){}
  render()};
 document.getElementById('simulateur').addEventListener('click',e=>{
