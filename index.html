@@ -539,12 +539,12 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(drawWire);
 
 /* parcours */
 const steps=[
- ['chat','Premier contact','Vous nous envoyez votre radio panoramique et vos attentes, en français.'],
- ['tooth','Devis du cabinet','Le Dr Budo étudie votre dossier et propose un plan de traitement chiffré.'],
- ['plane','Vol réservé','Nous trouvons le vol adapté aux dates des rendez-vous, ou vous réservez vous-même.'],
- ['car','Accueil à Tirana','Un coordinateur francophone vous attend à l\'aéroport et vous conduit à l\'hôtel.'],
- ['hotel','Soins et séjour','Rendez-vous accompagnés, repas et visites entre deux séances, à votre rythme.'],
- ['map','Retour et suivi','Compte rendu de soins, conseils post-opératoires et suivi à distance depuis la Belgique.']];
+ ['chat','Premier contact','Vous nous appelez ou nous écrivez sur WhatsApp ou par e-mail, puis vous nous envoyez votre radio panoramique et vos attentes, en français.'],
+ ['tooth','Devis du cabinet','Notre chirurgien-dentiste référent, le Dr Budo, étudie votre dossier et vous propose un plan de traitement et un devis initial, à partir des éléments que vous nous avez envoyés. À votre arrivée, un examen au cabinet permet d\'établir un diagnostic précis de vos besoins.'],
+ ['plane','Rendez-vous, vol et hôtel','Nous fixons pour vous les dates de vos rendez-vous au cabinet, puis nous réservons votre vol et votre hôtel. Si vous le souhaitez, vous pouvez aussi réserver vos billets d\'avion vous-même, directement sur <a href="#pays">notre site</a>.'],
+ ['car','Accueil à Tirana','Un coordinateur francophone vous attend à l\'aéroport et vous conduit à l\'hôtel. Selon votre heure d\'arrivée, une première consultation au cabinet peut avoir lieu dès le premier jour.'],
+ ['hotel','Soins et séjour','Pendant vos rendez-vous au cabinet, votre coordinateur francophone vous accompagne. Les interventions chirurgicales, pose des implants puis des prothèses, se font toujours en deux phases, espacées d\'au moins 3 mois ; dans certains cas complexes ou spécifiques, une troisième phase peut être nécessaire. Pendant votre temps libre, si vous le souhaitez, des activités touristiques sont possibles en supplément : visites de villes et des sites les plus remarquables d\'Albanie.'],
+ ['map','Retour et suivi','À la fin de votre séjour, nous vous remettons un compte rendu de soins et des conseils post-opératoires, puis nous assurons votre suivi à distance. Nous vous accompagnons à l\'aéroport pour votre départ, et restons à vos côtés jusqu\'à votre prochain rendez-vous.']];
 document.getElementById('steps').innerHTML=steps.map(([i,t,p])=>`<li><span class="dot">${svg(i)}</span><div><h3>${t}</h3><p>${p}</p></div></li>`).join('');
 
 /* pays */
@@ -741,11 +741,11 @@ simRender();
 const faq=[
  ['Quels documents pour entrer en Albanie ?','Pour un court séjour, les résidents de France, Belgique, Luxembourg, Monaco et Suisse voyagent en général avec leur carte d\'identité ou leur passeport ; depuis le Canada, le passeport est nécessaire. Vérifiez les conditions à jour auprès des autorités de votre pays avant le départ.'],
  ['Je viens de Suisse ou du Canada : dans quelle monnaie est le devis ?','Nos prestations sont établies en euros. Nous indiquons l\'équivalent en francs suisses ou en dollars canadiens sur votre devis, au taux du jour.'],
- ['Combien de séjours pour des implants ?','En général deux : une première venue pour la pose, puis une seconde après la cicatrisation pour les dents définitives. Le plan exact est fixé par le chirurgien.'],
+ ['Combien de séjours pour des implants ?','Toujours au moins deux : une première venue pour la pose des implants, puis une seconde, au moins 3 mois plus tard, pour les prothèses définitives. Dans certains cas complexes, une troisième phase peut être nécessaire. Le plan exact est fixé par le chirurgien.'],
  ['Puis-je venir accompagné ?','Oui. Ajoutez vos accompagnants dans le configurateur : ils profitent des transferts, de l\'hôtel et des visites.'],
  ['Qui parle français sur place ?','Votre coordinateur à Tirana vous accompagne à chaque rendez-vous et traduit les échanges avec l\'équipe médicale.'],
  ['Comment se passe le paiement ?','Les soins sont réglés au cabinet selon le devis accepté. Les prestations de séjour et les suppléments sont facturés séparément par Le Fil d\'Ariane.'],
- ['Et si j\'ai besoin d\'un suivi après mon retour ?','Le Dr Karamelo assure le lien depuis la Belgique et le cabinet reste joignable pour toute question post-opératoire.']];
+ ['Et si j\'ai besoin d\'un suivi après mon retour ?','Le Dr Karamelo assure votre suivi à distance, en français, et le cabinet reste joignable pour toute question post-opératoire.']];
 document.getElementById('faqList').innerHTML=faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 
 /* contact */
