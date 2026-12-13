@@ -887,7 +887,7 @@ window.addEventListener('hashchange',show);show();})();
 .fa-wa{display:inline-block;margin-top:8px;background:#25d366;color:#fff!important;text-decoration:none!important;padding:7px 12px;border-radius:999px;font-weight:700}
 @media(max-width:600px){#fa-chat{right:0;bottom:0;width:100vw;height:100dvh;border-radius:0;border:0}#fa-chat-btn,#fa-chat-btn .fa-av{width:64px;height:64px}#fa-chat-btn{right:14px;bottom:14px}#fa-chat-btn.up{bottom:78px}#fa-bubble{right:88px;bottom:28px;font-size:13px}#fa-bubble.up{bottom:92px}body.fa-lock{overflow:hidden}}
 </style>
-<button id="fa-chat-btn" type="button" aria-haspopup="dialog" aria-controls="fa-chat"><svg class="fa-av" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Assistante Le Fil d'Ariane">
+<button id="fa-chat-btn" type="button" aria-haspopup="dialog" aria-controls="fa-chat"><svg class="fa-av" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Charlotte, Le Fil d'Ariane">
   <defs>
     <clipPath id="fa-av-c"><circle cx="60" cy="60" r="58"/></clipPath>
     <linearGradient id="fa-av-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14567f"/><stop offset="1" stop-color="#0b3d5c"/></linearGradient>
@@ -942,7 +942,7 @@ window.addEventListener('hashchange',show);show();})();
 <span class="on"></span></button>
 <div id="fa-bubble" role="button" tabindex="0"></div>
 <div id="fa-chat" role="dialog" aria-modal="false" aria-labelledby="fa-title">
- <header><div class="av"><svg class="fa-av" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Assistante Le Fil d'Ariane">
+ <header><div class="av"><svg class="fa-av" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Charlotte, Le Fil d'Ariane">
   <defs>
     <clipPath id="fa-av-c2"><circle cx="60" cy="60" r="58"/></clipPath>
     <linearGradient id="fa-av-bg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14567f"/><stop offset="1" stop-color="#0b3d5c"/></linearGradient>
@@ -1005,22 +1005,22 @@ window.addEventListener('hashchange',show);show();})();
 const API='https://fil-ariane-chat.lelakrori.workers.dev/';
 const L=(document.documentElement.lang||'fr').slice(0,2);
 const T={
-fr:{lbl:'Une question ?',title:'Assistant Le Fil d’Ariane',sub:'Réponse immédiate · assistant IA',ph:'Écrivez votre question…',send:'Envoyer',close:'Fermer',
- hi:'Bonjour 👋 Je suis l’assistant du Fil d’Ariane. Je réponds à vos questions sur le parcours, les formules, les vols et le séjour à Tirana. Pour un devis, l’équipe vous répond sur WhatsApp.',
+fr:{lbl:'Une question ?',title:'Charlotte',sub:'Assistante virtuelle du Fil d’Ariane · IA',ph:'Écrivez votre question…',send:'Envoyer',close:'Fermer',
+ hi:'Bonjour 👋 Je suis Charlotte, l’assistante virtuelle du Fil d’Ariane. Je réponds à vos questions sur le parcours, les formules, les vols et le séjour à Tirana. Pour un devis, l’équipe vous répond sur WhatsApp.',
  chips:['Comment se passe le parcours ?','Combien coûtent les formules ?','Combien de séjours pour des implants ?','D’où partir pour Tirana ?'],
- note:'Assistant IA, il peut se tromper. Pas de données médicales ici.',err:'Je ne peux pas répondre pour le moment. L’équipe vous répond directement sur WhatsApp :',wa:'Écrire sur WhatsApp',waMsg:'Bonjour, j’ai une question : '},
-en:{lbl:'Any questions?',title:'Le Fil d’Ariane assistant',sub:'Instant answers · AI assistant',ph:'Type your question…',send:'Send',close:'Close',
- hi:'Hello 👋 I’m the Le Fil d’Ariane assistant. I can answer your questions about the journey, our packages, flights and your stay in Tirana. For a quote, our team replies on WhatsApp.',
+ note:'Assistante IA, elle peut se tromper. Pas de données médicales ici.',err:'Je ne peux pas répondre pour le moment. L’équipe vous répond directement sur WhatsApp :',wa:'Écrire sur WhatsApp',waMsg:'Bonjour, j’ai une question : '},
+en:{lbl:'Any questions?',title:'Charlotte',sub:'Le Fil d’Ariane virtual assistant · AI',ph:'Type your question…',send:'Send',close:'Close',
+ hi:'Hello 👋 I’m Charlotte, Le Fil d’Ariane’s virtual assistant. I can answer your questions about the journey, our packages, flights and your stay in Tirana. For a quote, our team replies on WhatsApp.',
  chips:['How does the process work?','How much are the packages?','How many trips for implants?','Where can I fly from?'],
  note:'AI assistant, it can make mistakes. No medical data here, please.',err:'I can’t answer right now. Our team will reply directly on WhatsApp:',wa:'Message us on WhatsApp',waMsg:'Hello, I have a question: '},
-de:{lbl:'Fragen?',title:'Assistent von Le Fil d’Ariane',sub:'Sofortige Antwort · KI-Assistent',ph:'Ihre Frage…',send:'Senden',close:'Schließen',
- hi:'Hallo 👋 Ich bin der Assistent von Le Fil d’Ariane. Ich beantworte Ihre Fragen zu Ablauf, Paketen, Flügen und Ihrem Aufenthalt in Tirana. Für ein Angebot antwortet Ihnen unser Team per WhatsApp.',
+de:{lbl:'Fragen?',title:'Charlotte',sub:'Virtuelle Assistentin von Le Fil d’Ariane · KI',ph:'Ihre Frage…',send:'Senden',close:'Schließen',
+ hi:'Hallo 👋 Ich bin Charlotte, die virtuelle Assistentin von Le Fil d’Ariane. Ich beantworte Ihre Fragen zu Ablauf, Paketen, Flügen und Ihrem Aufenthalt in Tirana. Für ein Angebot antwortet Ihnen unser Team per WhatsApp.',
  chips:['Wie läuft alles ab?','Was kosten die Pakete?','Wie viele Aufenthalte für Implantate?','Von wo kann ich fliegen?'],
- note:'KI-Assistent, Fehler sind möglich. Bitte keine Gesundheitsdaten hier.',err:'Ich kann gerade nicht antworten. Unser Team antwortet Ihnen direkt per WhatsApp:',wa:'Per WhatsApp schreiben',waMsg:'Hallo, ich habe eine Frage: '},
-nl:{lbl:'Een vraag?',title:'Assistent van Le Fil d’Ariane',sub:'Direct antwoord · AI-assistent',ph:'Typ uw vraag…',send:'Versturen',close:'Sluiten',
- hi:'Hallo 👋 Ik ben de assistent van Le Fil d’Ariane. Ik beantwoord uw vragen over het traject, de formules, de vluchten en uw verblijf in Tirana. Voor een offerte antwoordt ons team via WhatsApp.',
+ note:'KI-Assistentin, Fehler sind möglich. Bitte keine Gesundheitsdaten hier.',err:'Ich kann gerade nicht antworten. Unser Team antwortet Ihnen direkt per WhatsApp:',wa:'Per WhatsApp schreiben',waMsg:'Hallo, ich habe eine Frage: '},
+nl:{lbl:'Een vraag?',title:'Charlotte',sub:'Virtuele assistente van Le Fil d’Ariane · AI',ph:'Typ uw vraag…',send:'Versturen',close:'Sluiten',
+ hi:'Hallo 👋 Ik ben Charlotte, de virtuele assistente van Le Fil d’Ariane. Ik beantwoord uw vragen over het traject, de formules, de vluchten en uw verblijf in Tirana. Voor een offerte antwoordt ons team via WhatsApp.',
  chips:['Hoe verloopt het traject?','Wat kosten de formules?','Hoeveel verblijven voor implantaten?','Vanwaar kan ik vertrekken?'],
- note:'AI-assistent, kan zich vergissen. Geen medische gegevens hier.',err:'Ik kan nu niet antwoorden. Ons team antwoordt u rechtstreeks via WhatsApp:',wa:'Schrijf ons via WhatsApp',waMsg:'Hallo, ik heb een vraag: '}
+ note:'AI-assistente, kan zich vergissen. Geen medische gegevens hier.',err:'Ik kan nu niet antwoorden. Ons team antwoordt u rechtstreeks via WhatsApp:',wa:'Schrijf ons via WhatsApp',waMsg:'Hallo, ik heb een vraag: '}
 }[L]||null;if(!T)return;
 const $=id=>document.getElementById(id);
 const btn=$('fa-chat-btn'),box=$('fa-chat'),msgs=$('fa-msgs'),chips=$('fa-chips'),form=$('fa-form'),inp=$('fa-in'),send=$('fa-send');
