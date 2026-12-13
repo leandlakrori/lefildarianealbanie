@@ -355,7 +355,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);fl
   <p class="lead">Choisissez les soins envisagés : vous obtenez une estimation de votre projet, que nous transmettons au cabinet pour un devis personnalisé.</p>
   
   
-  <style>#trList .cbtn{display:flex;align-items:center;gap:10px;width:100%;margin:10px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:800 16.5px Manrope,system-ui,sans-serif;text-align:left;cursor:pointer}#trList .cbtn:hover{border-color:var(--sea)}#trList .cbtn span{flex:1}#trList .cbtn em{font-style:normal;font-size:13px;font-weight:800;background:var(--red);color:#fff;border-radius:999px;min-width:24px;padding:2px 8px;text-align:center}#trList .cbtn i{width:10px;height:10px;border-right:2.5px solid var(--sea);border-bottom:2.5px solid var(--sea);transform:rotate(45deg);transition:transform .2s;margin:0 4px 4px}#trList .cbtn[aria-expanded="true"]{border-color:var(--sea);border-bottom-left-radius:0;border-bottom-right-radius:0;background:color-mix(in srgb,var(--sea) 6%,var(--card))}#trList .cbtn[aria-expanded="true"] i{transform:rotate(-135deg);margin:4px 4px 0}#trList .cg{border:1px solid var(--sea);border-top:0;border-radius:0 0 14px 14px;padding:0 14px 6px}</style><div class="presets" id="presets"></div>
+  <style>#trList .cbtn{display:flex;align-items:center;gap:10px;width:100%;margin:10px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:800 16.5px Manrope,system-ui,sans-serif;text-align:left;cursor:pointer}#trList .cbtn:hover{border-color:var(--sea)}#trList .cbtn span{flex:1}#trList .cbtn em{font-style:normal;font-size:13px;font-weight:800;background:var(--red);color:#fff;border-radius:999px;min-width:24px;padding:2px 8px;text-align:center}#trList .cbtn i{width:10px;height:10px;border-right:2.5px solid var(--sea);border-bottom:2.5px solid var(--sea);transform:rotate(45deg);transition:transform .2s;margin:0 4px 4px}#trList .cbtn[aria-expanded="true"]{border-color:var(--sea);border-bottom-left-radius:0;border-bottom-right-radius:0;background:color-mix(in srgb,var(--sea) 6%,var(--card))}#trList .cbtn[aria-expanded="true"] i{transform:rotate(-135deg);margin:4px 4px 0}#trList .cg{border:1px solid var(--sea);border-top:0;border-radius:0 0 14px 14px;padding:0 14px 6px}#presets{display:none!important}</style><div class="presets" id="presets" hidden></div>
   <div class="sim">
     <div><div id="trList"></div><div class="simbar" aria-hidden="true"><span id="sbT"></span><b id="sbV"></b></div></div>
     <aside class="res" aria-live="polite">
@@ -754,8 +754,6 @@ document.getElementById('plans').innerHTML=plans.map(x=>`<div class="plan${x.bes
 /* barème soins (exemple) : [id, nom, détail, prix Confort, prix Prestige] */
 const SOINS=[
  ['Implants dentaires',[
-  ['impl','Implant complet Euroteknika','implant + couronne zircone-céramique',787,787,0],
-  ['implP','Implant complet Straumann','implant + couronne zircone intégrale',1180,1180,0],
   ['s1','Implant Euroteknika','implant seul',562,562,0],
   ['s2','Implant Swiss','implant seul',562,562,0],
   ['s3','Implant Schütz','implant seul',674,674,0],
@@ -827,7 +825,7 @@ const TIERS=[
  {n:'Séjour',s:3500,v:650,l:['Tout l\'Accueil','3 nuits en hôtel 4★','Trajets hôtel ⇄ cabinet']},
  {n:'Confort+',s:7000,v:1400,l:['Tout le Séjour','6 nuits en hôtel 4★ avec demi-pension','Vol remboursé jusqu\'à 250 €','Tour de Tirana avec guide']},
  {n:'Prestige',s:12000,v:2600,l:['Tout le Confort+','Hôtel 5★ pour vos deux séjours','Chauffeur privé et accompagnant hébergé','Vol remboursé jusqu\'à 400 €','Excursion à Berat']}];
-let sim={g:'h',q:{impl:2,cour:4,bilan:1}};
+let sim={g:'h',q:{}};
 try{const v=JSON.parse(localStorage.getItem('fa-sim'));if(v&&v.q)sim=v}catch(e){}
 const simTotal=()=>ALL.reduce((a,t)=>a+(sim.q[t[0]]||0)*(sim.g==='h'?t[4]:t[3]),0);
 const tierOf=v=>null;const SX={"fr": "dès", "q": "Sur devis", "sel": "{n} soin{s} sélectionné{s} : ", "add": "Ajoutez les soins envisagés pour estimer votre projet.", "proj": "Votre projet", "n": "{n} soin{s}", "plusq": "Sur devis : {l}.", "care": "Soins dentaires", "est": "Soins dentaires (estimation)", "gm": "Confort", "gh": "Prestige", "pl": "s"};const SXp=(t,n)=>t.replace(/\{n\}/g,n).replace(/\{s\}/g,n>1?SX.pl:'');
