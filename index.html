@@ -852,5 +852,111 @@ function show(){let id=(location.hash||(/[?&]flightSearch=/.test(location.search
 window.addEventListener('hashchange',show);show();})();
 </script>
 <script>document.querySelectorAll('.lang a').forEach(a=>a.addEventListener('click',e=>{if(location.hash){e.preventDefault();location.href=a.getAttribute('href')+location.hash}}));</script>
+<style>
+#fa-chat-btn{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;align-items:center;gap:10px;border:0;border-radius:999px;background:var(--red);color:#fff;font:700 15px Manrope,system-ui,sans-serif;padding:0 20px 0 16px;height:56px;box-shadow:0 8px 24px rgba(11,61,92,.28);cursor:pointer;transition:transform .2s,bottom .25s}
+#fa-chat-btn:hover{transform:translateY(-2px)}
+#fa-chat-btn svg{width:26px;height:26px;flex:none}
+#fa-chat-btn .dot{position:absolute;top:6px;right:8px;width:10px;height:10px;border-radius:50%;background:var(--sun);border:2px solid var(--red)}
+#fa-chat{position:fixed;right:18px;bottom:86px;z-index:61;width:min(390px,calc(100vw - 24px));height:min(620px,calc(100vh - 110px));background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 50px rgba(11,61,92,.3);display:none;flex-direction:column;overflow:hidden;font:15px/1.5 Manrope,system-ui,sans-serif}
+#fa-chat.open{display:flex}
+#fa-chat header{background:var(--sea);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px}
+#fa-chat header .av{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+#fa-chat header b{display:block;font-size:16px}
+#fa-chat header small{opacity:.8;font-size:12.5px}
+#fa-chat header button{margin-left:auto;background:none;border:0;color:#fff;font-size:26px;line-height:1;cursor:pointer;padding:4px 6px}
+#fa-msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.fa-m{max-width:86%;padding:10px 14px;border-radius:16px;white-space:pre-wrap;word-wrap:break-word}
+.fa-m a{color:inherit;text-decoration:underline;font-weight:700}
+.fa-b{background:color-mix(in srgb,var(--sea) 9%,var(--bg));border:1px solid var(--line);border-bottom-left-radius:4px;align-self:flex-start}
+.fa-u{background:var(--red);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.fa-typing{align-self:flex-start;display:flex;gap:5px;padding:14px}
+.fa-typing i{width:7px;height:7px;border-radius:50%;background:var(--soft);animation:fa-b 1s infinite}
+.fa-typing i:nth-child(2){animation-delay:.15s}.fa-typing i:nth-child(3){animation-delay:.3s}
+@keyframes fa-b{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-4px)}}
+#fa-chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 10px}
+#fa-chips button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:7px 12px;font:600 13px Manrope,system-ui,sans-serif;cursor:pointer}
+#fa-chips button:hover{border-color:var(--red);color:var(--red)}
+#fa-form{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
+#fa-in{flex:1;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:15px Manrope,system-ui,sans-serif;background:var(--bg);color:var(--ink);resize:none;max-height:110px}
+#fa-form button{border:0;border-radius:12px;background:var(--red);color:#fff;width:46px;cursor:pointer;flex:none}
+#fa-form button:disabled{opacity:.5}
+#fa-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 14px 10px;font-size:11.5px;color:var(--soft)}
+#fa-foot a{white-space:nowrap;color:#128c4a;font-weight:700;text-decoration:none;font-size:13px}
+.fa-wa{display:inline-block;margin-top:8px;background:#25d366;color:#fff!important;text-decoration:none!important;padding:7px 12px;border-radius:999px;font-weight:700}
+@media(max-width:600px){#fa-chat{right:0;bottom:0;width:100vw;height:100dvh;border-radius:0;border:0}#fa-chat-btn .lbl{display:none}#fa-chat-btn{padding:0;width:58px;justify-content:center;right:14px;bottom:14px}#fa-chat-btn.up{bottom:78px}body.fa-lock{overflow:hidden}}
+</style>
+<button id="fa-chat-btn" type="button" aria-haspopup="dialog" aria-controls="fa-chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-5A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg><span class="lbl"></span><span class="dot"></span></button>
+<div id="fa-chat" role="dialog" aria-modal="false" aria-labelledby="fa-title">
+ <header><div class="av"><svg width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><path d="M20 10c-7 0-12 6-12 14 0 9 4 14 6 22 1 5 2 10 6 10 5 0 4-12 8-12h8c4 0 3 12 8 12 4 0 5-5 6-10 2-8 6-13 6-22 0-8-5-14-12-14-5 0-8 3-12 3s-7-3-12-3z" fill="none" stroke="#d0142c" stroke-width="4"/></svg></div><div><b id="fa-title"></b><small id="fa-sub"></small></div><button type="button" id="fa-x" aria-label="×">×</button></header>
+ <div id="fa-msgs" aria-live="polite"></div>
+ <div id="fa-chips"></div>
+ <form id="fa-form"><textarea id="fa-in" rows="1" maxlength="600"></textarea><button type="submit" id="fa-send"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button></form>
+ <div id="fa-foot"><span id="fa-note"></span><a id="fa-wa" target="_blank" rel="noopener" href="https://wa.me/33614905492">WhatsApp</a></div>
+</div>
+<script>
+(()=>{
+const API='https://fil-ariane-chat.lelakrori.workers.dev/';
+const L=(document.documentElement.lang||'fr').slice(0,2);
+const T={
+fr:{lbl:'Une question ?',title:'Assistant Le Fil d’Ariane',sub:'Réponse immédiate · assistant IA',ph:'Écrivez votre question…',send:'Envoyer',close:'Fermer',
+ hi:'Bonjour 👋 Je suis l’assistant du Fil d’Ariane. Je réponds à vos questions sur le parcours, les formules, les vols et le séjour à Tirana. Pour un devis, l’équipe vous répond sur WhatsApp.',
+ chips:['Comment se passe le parcours ?','Combien coûtent les formules ?','Combien de séjours pour des implants ?','D’où partir pour Tirana ?'],
+ note:'Assistant IA, il peut se tromper. Pas de données médicales ici.',err:'Je ne peux pas répondre pour le moment. L’équipe vous répond directement sur WhatsApp :',wa:'Écrire sur WhatsApp',waMsg:'Bonjour, j’ai une question : '},
+en:{lbl:'Any questions?',title:'Le Fil d’Ariane assistant',sub:'Instant answers · AI assistant',ph:'Type your question…',send:'Send',close:'Close',
+ hi:'Hello 👋 I’m the Le Fil d’Ariane assistant. I can answer your questions about the journey, our packages, flights and your stay in Tirana. For a quote, our team replies on WhatsApp.',
+ chips:['How does the process work?','How much are the packages?','How many trips for implants?','Where can I fly from?'],
+ note:'AI assistant, it can make mistakes. No medical data here, please.',err:'I can’t answer right now. Our team will reply directly on WhatsApp:',wa:'Message us on WhatsApp',waMsg:'Hello, I have a question: '},
+de:{lbl:'Fragen?',title:'Assistent von Le Fil d’Ariane',sub:'Sofortige Antwort · KI-Assistent',ph:'Ihre Frage…',send:'Senden',close:'Schließen',
+ hi:'Hallo 👋 Ich bin der Assistent von Le Fil d’Ariane. Ich beantworte Ihre Fragen zu Ablauf, Paketen, Flügen und Ihrem Aufenthalt in Tirana. Für ein Angebot antwortet Ihnen unser Team per WhatsApp.',
+ chips:['Wie läuft alles ab?','Was kosten die Pakete?','Wie viele Aufenthalte für Implantate?','Von wo kann ich fliegen?'],
+ note:'KI-Assistent, Fehler sind möglich. Bitte keine Gesundheitsdaten hier.',err:'Ich kann gerade nicht antworten. Unser Team antwortet Ihnen direkt per WhatsApp:',wa:'Per WhatsApp schreiben',waMsg:'Hallo, ich habe eine Frage: '},
+nl:{lbl:'Een vraag?',title:'Assistent van Le Fil d’Ariane',sub:'Direct antwoord · AI-assistent',ph:'Typ uw vraag…',send:'Versturen',close:'Sluiten',
+ hi:'Hallo 👋 Ik ben de assistent van Le Fil d’Ariane. Ik beantwoord uw vragen over het traject, de formules, de vluchten en uw verblijf in Tirana. Voor een offerte antwoordt ons team via WhatsApp.',
+ chips:['Hoe verloopt het traject?','Wat kosten de formules?','Hoeveel verblijven voor implantaten?','Vanwaar kan ik vertrekken?'],
+ note:'AI-assistent, kan zich vergissen. Geen medische gegevens hier.',err:'Ik kan nu niet antwoorden. Ons team antwoordt u rechtstreeks via WhatsApp:',wa:'Schrijf ons via WhatsApp',waMsg:'Hallo, ik heb een vraag: '}
+}[L]||null;if(!T)return;
+const $=id=>document.getElementById(id);
+const btn=$('fa-chat-btn'),box=$('fa-chat'),msgs=$('fa-msgs'),chips=$('fa-chips'),form=$('fa-form'),inp=$('fa-in'),send=$('fa-send');
+btn.querySelector('.lbl').textContent=T.lbl;btn.setAttribute('aria-label',T.lbl);$('fa-title').textContent=T.title;$('fa-sub').textContent=T.sub;
+inp.placeholder=T.ph;inp.setAttribute('aria-label',T.ph);send.setAttribute('aria-label',T.send);$('fa-x').setAttribute('aria-label',T.close);$('fa-note').textContent=T.note;
+let hist=[];try{hist=JSON.parse(sessionStorage.getItem('fa-chat-'+L)||'[]')}catch(e){}
+const save=()=>{try{sessionStorage.setItem('fa-chat-'+L,JSON.stringify(hist.slice(-20)))}catch(e){}};
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function fmt(t){let h=esc(t);
+ h=h.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+ h=h.replace(/(https?:\/\/[^\s<)]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');
+ h=h.replace(/(^|[\s(])(lefildarianealbanie\.fr)(?![\w/])/g,'$1<a href="'+location.pathname+'">$2</a>');
+ h=h.replace(/(^|[\s(])#(parcours|services|formules|simulateur|pays|configurateur|equipe|temoignages|faq|contact)\b/g,'$1<a href="#$2">#$2</a>');
+ h=h.replace(/\+33 ?6 ?14 ?90 ?54 ?92/g,'<a href="https://wa.me/33614905492" target="_blank" rel="noopener">+33 6 14 90 54 92</a>');
+ h=h.replace(/\+355 ?68 ?476 ?17 ?67/g,'<a href="https://wa.me/355684761767" target="_blank" rel="noopener">+355 68 476 17 67</a>');
+ return h}
+function add(role,text,extra){const d=document.createElement('div');d.className='fa-m '+(role==='user'?'fa-u':'fa-b');d.innerHTML=role==='user'?esc(text):fmt(text);if(extra)d.insertAdjacentHTML('beforeend',extra);msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d}
+function render(){msgs.innerHTML='';add('assistant',T.hi);hist.forEach(m=>add(m.role,m.content));chips.innerHTML=hist.length?'':T.chips.map(c=>`<button type="button">${esc(c)}</button>`).join('')}
+render();
+const waLink=q=>`https://wa.me/33614905492?text=${encodeURIComponent(T.waMsg+(q||''))}`;
+$('fa-wa').href=waLink('');
+let busy=false;
+async function ask(q){q=q.trim();if(!q||busy)return;busy=true;send.disabled=true;chips.innerHTML='';
+ hist.push({role:'user',content:q});add('user',q);inp.value='';inp.style.height='';
+ const ty=document.createElement('div');ty.className='fa-typing';ty.innerHTML='<i></i><i></i><i></i>';msgs.appendChild(ty);msgs.scrollTop=msgs.scrollHeight;
+ try{const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),30000);
+  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lang:L,messages:hist.slice(-8)}),signal:ctl.signal});clearTimeout(to);
+  const j=await r.json().catch(()=>({}));ty.remove();
+  if(r.ok&&j.reply){hist.push({role:'assistant',content:j.reply});add('assistant',j.reply);save()}
+  else throw 0}
+ catch(e){ty.remove();hist.pop();save();add('assistant',T.err,`<br><a class="fa-wa" href="${waLink(q)}" target="_blank" rel="noopener">${esc(T.wa)}</a>`)}
+ busy=false;send.disabled=false;inp.focus()}
+function open(o){box.classList.toggle('open',o);document.body.classList.toggle('fa-lock',o&&innerWidth<=600);btn.style.display=o&&innerWidth<=600?'none':'';btn.setAttribute('aria-expanded',o);const d=btn.querySelector('.dot');if(o&&d)d.remove();if(o){msgs.scrollTop=msgs.scrollHeight;if(innerWidth>600)inp.focus()}}
+btn.addEventListener('click',()=>open(!box.classList.contains('open')));
+$('fa-x').addEventListener('click',()=>open(false));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&box.classList.contains('open'))open(false)});
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)ask(b.textContent)});
+form.addEventListener('submit',e=>{e.preventDefault();ask(inp.value)});
+inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();ask(inp.value)}});
+inp.addEventListener('input',()=>{inp.style.height='';inp.style.height=Math.min(inp.scrollHeight,110)+'px'});
+const sb=document.querySelector('.simbar');if(sb&&'IntersectionObserver'in window){new IntersectionObserver(es=>es.forEach(x=>btn.classList.toggle('up',x.isIntersecting&&getComputedStyle(sb).display!=='none'))).observe(sb)}
+})();
+</script>
+
 </body>
 </html>
