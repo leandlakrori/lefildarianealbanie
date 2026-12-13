@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" translate="no">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,6 +11,7 @@
 <link rel="alternate" hreflang="de" href="https://lefildarianealbanie.fr/de">
 <link rel="alternate" hreflang="nl-BE" href="https://lefildarianealbanie.fr/nl">
 <link rel="alternate" hreflang="x-default" href="https://lefildarianealbanie.fr/">
+<meta name="google" content="notranslate">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lefildarianealbanie.fr/">
@@ -601,7 +602,10 @@ const PAYS=[
  {id:'CH',n:'Suisse',f:vb('<rect width="30" height="20" fill="#d52b1e"/><path d="M13 4h4v4h4v4h-4v4h-4v-4H9V8h4z" fill="#fff"/>'),ap:'Genève, Zurich, Bâle',t:'Devis indiqué en euros avec équivalent en francs suisses.',note:'Montants affichés en euros, équivalent en CHF précisé sur le devis.'},
  {id:'LU',n:'Luxembourg',f:vb('<rect width="30" height="7" fill="#ed2939"/><rect y="7" width="30" height="6" fill="#fff"/><rect y="13" width="30" height="7" fill="#00a1de"/>'),ap:'Luxembourg-Findel, ou Charleroi',t:'Nous combinons au besoin un transfert vers un aéroport voisin.',note:''},
  {id:'MC',n:'Monaco',f:vb('<rect width="30" height="10" fill="#ce1126"/><rect y="10" width="30" height="10" fill="#fff"/>'),ap:'Nice Côte d\'Azur, à 30 minutes',t:'Départ depuis Nice, accompagnement possible dès l\'aéroport.',note:''},
- {id:'CA',n:'Canada',f:vb('<rect width="30" height="20" fill="#fff"/><rect width="7.5" height="20" fill="#d52b1e"/><rect x="22.5" width="7.5" height="20" fill="#d52b1e"/><path d="M15 4l1.2 2.6 1.8-.8-.6 4 2.4-1.6.6 1.4 1.6-.4-1 2.4 1 .6-4 2.6.4 1.4-3-.4V18h-.8v-2.2l-3 .4.4-1.4-4-2.6 1-.6-1-2.4 1.6.4.6-1.4 2.4 1.6-.6-4 1.8.8z" fill="#d52b1e"/>'),ap:'Toronto en direct l\'été, Montréal, Ottawa, Québec, Vancouver, Calgary avec escale',t:'Voyage plus long : nous conseillons au moins 7 nuits et regroupons les soins sur un minimum de séjours.',note:'Depuis le Canada, prévoyez au moins 7 nuits. Montants en euros, équivalent en CAD sur le devis.'}];
+ {id:'CA',n:'Canada',f:vb('<rect width="30" height="20" fill="#fff"/><rect width="7.5" height="20" fill="#d52b1e"/><rect x="22.5" width="7.5" height="20" fill="#d52b1e"/><path d="M15 4l1.2 2.6 1.8-.8-.6 4 2.4-1.6.6 1.4 1.6-.4-1 2.4 1 .6-4 2.6.4 1.4-3-.4V18h-.8v-2.2l-3 .4.4-1.4-4-2.6 1-.6-1-2.4 1.6.4.6-1.4 2.4 1.6-.6-4 1.8.8z" fill="#d52b1e"/>'),ap:'Toronto en direct l\'été, Montréal, Ottawa, Québec, Vancouver, Calgary avec escale',t:'Voyage plus long : nous conseillons au moins 7 nuits et regroupons les soins sur un minimum de séjours.',note:'Depuis le Canada, prévoyez au moins 7 nuits. Montants en euros, équivalent en CAD sur le devis.'},
+ {id:'DE',n:'Allemagne',f:vb('<rect width="30" height="7" fill="#000"/><rect y="7" width="30" height="6" fill="#dd0000"/><rect y="13" width="30" height="7" fill="#ffce00"/>'),ap:'Francfort, Munich, Berlin, Hambourg, Cologne-Bonn, Düsseldorf, Stuttgart et 6 autres aéroports',t:'Le pays le mieux relié à Tirana : vols directs depuis 13 aéroports.',note:''},
+ {id:'NL',n:'Pays-Bas',f:vb('<rect width="30" height="7" fill="#ae1c28"/><rect y="7" width="30" height="6" fill="#fff"/><rect y="13" width="30" height="7" fill="#21468b"/>'),ap:'Eindhoven, et Amsterdam en saison',t:'Vols directs depuis Eindhoven toute l\'année, et depuis Amsterdam en saison.',note:''},
+ {id:'AT',n:'Autriche',f:vb('<rect width="30" height="7" fill="#c8102e"/><rect y="7" width="30" height="6" fill="#fff"/><rect y="13" width="30" height="7" fill="#c8102e"/>'),ap:'Vienne',t:'Vols directs depuis Vienne ; depuis l\'ouest du pays, Munich ou Memmingen sont souvent plus proches.',note:''}];
 const D='d',E1='e1',E2='e2';
 const VOLS={
  FR:[
@@ -633,7 +637,28 @@ const VOLS={
   {c:'Montréal',a:'Trudeau (YUL)',k:'YUL',l:[['Lufthansa via Francfort ou Munich',E1],['Swiss via Zurich',E1],['Turkish Airlines via Istanbul',E1]]},
   {c:'Vancouver',a:'YVR',k:'YVR',l:[['Lufthansa via Francfort',E1],['Turkish Airlines via Istanbul',E1]]},
   {c:'Calgary',a:'YYC',k:'YYC',l:[['Lufthansa via Francfort',E1],['Via Toronto ou Montréal puis l\'Europe',E2]]},
-  {c:'Ottawa, Québec, Halifax, Winnipeg…',a:'Autres aéroports',l:[['Via Montréal ou Toronto, puis Paris, Francfort, Munich, Zurich ou Istanbul',E2]],tip:'Comptez une journée de voyage : nous choisissons les correspondances les plus courtes.'}]};
+  {c:'Ottawa, Québec, Halifax, Winnipeg…',a:'Autres aéroports',l:[['Via Montréal ou Toronto, puis Paris, Francfort, Munich, Zurich ou Istanbul',E2]],tip:'Comptez une journée de voyage : nous choisissons les correspondances les plus courtes.'}],
+ DE:[
+  {c:'Francfort',a:'Frankfurt am Main (FRA)',k:'FRA',l:[['Lufthansa',D]]},
+  {c:'Francfort-Hahn',a:'Hahn (HHN), environ 1 h 30 de Francfort',k:'HHN',l:[['Wizz Air',D]]},
+  {c:'Munich',a:'Franz-Josef-Strauss (MUC)',k:'MUC',l:[['Lufthansa',D,1],['Austrian via Vienne',E1]]},
+  {c:'Memmingen',a:'Allgäu Airport (FMM), environ 1 h 15 de Munich',k:'FMM',l:[['Ryanair',D],['Wizz Air',D]],tip:'Souvent la solution la moins chère pour la Bavière et le Bade-Wurtemberg.'},
+  {c:'Berlin',a:'Brandebourg (BER)',k:'BER',l:[['Wizz Air',D]]},
+  {c:'Hambourg',a:'Helmut Schmidt (HAM)',k:'HAM',l:[['Wizz Air',D]]},
+  {c:'Cologne-Bonn',a:'Konrad Adenauer (CGN)',k:'CGN',l:[['Eurowings',D],['Ryanair',D],['Wizz Air',D]]},
+  {c:'Düsseldorf',a:'Düsseldorf (DUS)',k:'DUS',l:[['Eurowings',D,1]]},
+  {c:'Weeze',a:'Niederrhein (NRN)',k:'NRN',l:[['Ryanair',D]],tip:'Pratique depuis la Ruhr et l\'est des Pays-Bas.'},
+  {c:'Dortmund',a:'Dortmund (DTM)',k:'DTM',l:[['Wizz Air',D]]},
+  {c:'Stuttgart',a:'Stuttgart (STR)',k:'STR',l:[['Wizz Air',D],['Eurowings',D,1]]},
+  {c:'Nuremberg',a:'Albrecht Dürer (NUE)',k:'NUE',l:[['Wizz Air',D]]},
+  {c:'Karlsruhe / Baden-Baden',a:'Baden-Airpark (FKB)',k:'FKB',l:[['Ryanair',D],['Wizz Air',D]],tip:'Proche aussi de Strasbourg.'}],
+ NL:[
+  {c:'Eindhoven',a:'Eindhoven (EIN)',k:'EIN',l:[['Ryanair',D],['Wizz Air',D]]},
+  {c:'Amsterdam',a:'Schiphol (AMS)',k:'AMS',l:[['Transavia',D,1],['TUI fly',D,1],['Lufthansa via Francfort ou Munich',E1],['Austrian via Vienne',E1]]},
+  {c:'Rotterdam, Groningue, Maastricht…',a:'Autres aéroports',l:[['Via Amsterdam, Francfort, Munich ou Vienne',E1]],tip:'Ou départ en direct depuis l\'aéroport le plus proche : Eindhoven, Weeze ou Charleroi.'}],
+ AT:[
+  {c:'Vienne',a:'Schwechat (VIE)',k:'VIE',l:[['Austrian',D],['Wizz Air',D]]},
+  {c:'Salzbourg, Innsbruck, Graz, Linz…',a:'Autres aéroports',l:[['Austrian via Vienne',E1]],tip:'Depuis l\'ouest, un vol direct depuis Munich ou Memmingen est souvent plus simple.'}]};
 const TAGT={d:'Vol direct',e1:'1 escale',e2:'2 escales'};
 const SITES={'Ryanair':'https://www.ryanair.com/fr/fr','Wizz Air':'https://wizzair.com/fr-fr','Transavia':'https://www.transavia.com/fr-FR/accueil/','easyJet':'https://www.easyjet.com/fr','Swiss':'https://www.swiss.com/fr/fr','Chair Airlines':'https://www.flychair.com/fr','TUI fly':'https://www.tuifly.be/fr','Luxair':'https://www.luxair.lu/fr','Lufthansa':'https://www.lufthansa.com/fr/fr','Austrian':'https://www.austrian.com/fr/fr','Turkish Airlines':'https://www.turkishairlines.com/fr-fr/','Air Transat':'https://www.airtransat.com/fr-CA'};
 const linkAl=n=>n;
@@ -783,7 +808,7 @@ simRender();
 
 /* FAQ */
 const faq=[
- ['Quels documents pour entrer en Albanie ?','Pour un court séjour, les résidents de France, Belgique, Luxembourg, Monaco et Suisse voyagent en général avec leur carte d\'identité ou leur passeport ; depuis le Canada, le passeport est nécessaire. Vérifiez les conditions à jour auprès des autorités de votre pays avant le départ.'],
+ ['Quels documents pour entrer en Albanie ?','Pour un court séjour, les résidents de l\'Union européenne, de Suisse et de Monaco voyagent en général avec leur carte d\'identité ou leur passeport ; depuis le Canada, le passeport est nécessaire. Vérifiez les conditions à jour auprès des autorités de votre pays avant le départ.'],
  ['Je viens de Suisse ou du Canada : dans quelle monnaie est le devis ?','Nos prestations sont établies en euros. Nous indiquons l\'équivalent en francs suisses ou en dollars canadiens sur votre devis, au taux du jour.'],
  ['Combien de séjours pour des implants ?','Toujours au moins deux : une première venue pour la pose des implants, puis une seconde, au moins 3 mois plus tard, pour les prothèses définitives. Dans certains cas complexes, une troisième phase peut être nécessaire. Le plan exact est fixé par le chirurgien.'],
  ['Puis-je venir accompagné ?','Oui. Ajoutez vos accompagnants dans le configurateur : ils profitent des transferts, de l\'hôtel et des visites.'],
