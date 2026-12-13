@@ -853,14 +853,16 @@ window.addEventListener('hashchange',show);show();})();
 </script>
 <script>document.querySelectorAll('.lang a').forEach(a=>a.addEventListener('click',e=>{if(location.hash){e.preventDefault();location.href=a.getAttribute('href')+location.hash}}));</script>
 <style>
-#fa-chat-btn{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;align-items:center;gap:10px;border:0;border-radius:999px;background:var(--red);color:#fff;font:700 15px Manrope,system-ui,sans-serif;padding:0 20px 0 16px;height:56px;box-shadow:0 8px 24px rgba(11,61,92,.28);cursor:pointer;transition:transform .2s,bottom .25s}
-#fa-chat-btn:hover{transform:translateY(-2px)}
-#fa-chat-btn svg{width:26px;height:26px;flex:none}
-#fa-chat-btn .dot{position:absolute;top:6px;right:8px;width:10px;height:10px;border-radius:50%;background:var(--sun);border:2px solid var(--red)}
-#fa-chat{position:fixed;right:18px;bottom:86px;z-index:61;width:min(390px,calc(100vw - 24px));height:min(600px,calc(100vh - 170px));background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 50px rgba(11,61,92,.3);display:none;flex-direction:column;overflow:hidden;font:15px/1.5 Manrope,system-ui,sans-serif}
+#fa-chat-btn{position:fixed;right:18px;bottom:18px;z-index:60;width:74px;height:74px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;filter:drop-shadow(0 8px 18px rgba(11,61,92,.35));transition:transform .2s,bottom .25s}
+#fa-chat-btn:hover{transform:translateY(-3px) scale(1.04)}
+#fa-chat-btn .fa-av{width:74px;height:74px;display:block;border-radius:50%;box-shadow:0 0 0 3px var(--red)}
+#fa-chat-btn .on{position:absolute;right:3px;bottom:5px;width:15px;height:15px;border-radius:50%;background:#22c55e;border:3px solid #fff}
+#fa-bubble{position:fixed;right:102px;bottom:36px;z-index:60;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:16px 16px 4px 16px;padding:9px 14px;font:700 14px Manrope,system-ui,sans-serif;box-shadow:0 8px 22px rgba(11,61,92,.18);cursor:pointer;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s;pointer-events:none;white-space:nowrap}
+#fa-bubble.show{opacity:1;transform:none;pointer-events:auto}
+#fa-chat header .av{width:44px;height:44px;flex:none;background:none}#fa-chat header .av .fa-av{width:44px;height:44px;display:block}
+#fa-chat{position:fixed;right:18px;bottom:104px;z-index:61;width:min(390px,calc(100vw - 24px));height:min(600px,calc(100vh - 170px));background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 50px rgba(11,61,92,.3);display:none;flex-direction:column;overflow:hidden;font:15px/1.5 Manrope,system-ui,sans-serif}
 #fa-chat.open{display:flex}
 #fa-chat header{background:var(--sea);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px}
-#fa-chat header .av{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
 #fa-chat header b{display:block;font-size:16px}
 #fa-chat header small{opacity:.8;font-size:12.5px}
 #fa-chat header button{margin-left:auto;background:none;border:0;color:#fff;font-size:26px;line-height:1;cursor:pointer;padding:4px 6px}
@@ -883,11 +885,116 @@ window.addEventListener('hashchange',show);show();})();
 #fa-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 14px 10px;font-size:11.5px;color:var(--soft)}
 #fa-foot a{white-space:nowrap;color:#128c4a;font-weight:700;text-decoration:none;font-size:13px}
 .fa-wa{display:inline-block;margin-top:8px;background:#25d366;color:#fff!important;text-decoration:none!important;padding:7px 12px;border-radius:999px;font-weight:700}
-@media(max-width:600px){#fa-chat{right:0;bottom:0;width:100vw;height:100dvh;border-radius:0;border:0}#fa-chat-btn .lbl{display:none}#fa-chat-btn{padding:0;width:58px;justify-content:center;right:14px;bottom:14px}#fa-chat-btn.up{bottom:78px}body.fa-lock{overflow:hidden}}
+@media(max-width:600px){#fa-chat{right:0;bottom:0;width:100vw;height:100dvh;border-radius:0;border:0}#fa-chat-btn,#fa-chat-btn .fa-av{width:64px;height:64px}#fa-chat-btn{right:14px;bottom:14px}#fa-chat-btn.up{bottom:78px}#fa-bubble{right:88px;bottom:28px;font-size:13px}#fa-bubble.up{bottom:92px}body.fa-lock{overflow:hidden}}
 </style>
-<button id="fa-chat-btn" type="button" aria-haspopup="dialog" aria-controls="fa-chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-5A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg><span class="lbl"></span><span class="dot"></span></button>
+<button id="fa-chat-btn" type="button" aria-haspopup="dialog" aria-controls="fa-chat"><svg class="fa-av" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Assistante Le Fil d'Ariane">
+  <defs>
+    <clipPath id="fa-av-c"><circle cx="60" cy="60" r="58"/></clipPath>
+    <linearGradient id="fa-av-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14567f"/><stop offset="1" stop-color="#0b3d5c"/></linearGradient>
+  </defs>
+  <circle cx="60" cy="60" r="60" fill="#fff"/>
+  <g clip-path="url(#fa-av-c)">
+    <rect width="120" height="120" fill="url(#fa-av-bg)"/>
+    <g transform="translate(-6 -9) scale(1.1)">
+    <!-- hair back -->
+    <path d="M33 58c-2-22 10-36 27-36s30 13 28 35c-1 9-3 17-6 23H39c-4-7-6-14-6-22z" fill="#3a2620"/>
+    <circle cx="60" cy="21" r="10" fill="#3a2620"/>
+    <!-- neck -->
+    <path d="M51 78h18v14H51z" fill="#e8b48f"/>
+    <!-- coat -->
+    <path d="M14 120c2-20 14-30 30-33l16 9 16-9c16 3 28 13 30 33z" fill="#ffffff"/>
+    <!-- scrubs V-neck -->
+    <path d="M45 88l15 24 15-24-15 8z" fill="#d0142c"/>
+    <path d="M51 86l9 10 9-10" fill="none" stroke="#e8b48f" stroke-width="0"/>
+    <path d="M50 85l10 11 10-11 0 3-10 12-10-12z" fill="#e8b48f"/>
+    <!-- lapels -->
+    <path d="M44 87l16 25-6 8H40l-4-24z" fill="#f1f4f6"/>
+    <path d="M76 87l-16 25 6 8h14l4-24z" fill="#f1f4f6"/>
+    <path d="M44 87l16 25M76 87l-16 25" stroke="#cfd8de" stroke-width="1.2" fill="none"/>
+    <!-- badge with logo -->
+    <rect x="68" y="92" width="15" height="11" rx="2" fill="#fff" stroke="#d0142c" stroke-width="1.2"/>
+    <g transform="translate(71.7 93.3) scale(.064)"><path d="M60 24 C 42 12, 20 16, 20 42 C 20 64, 28 74, 32 98 C 34 112, 42 114, 46 100 L52 80 C 54 72, 66 72, 68 80 L74 100 C 78 114, 86 112, 88 98 C 92 74, 100 64, 100 42 C 100 16, 78 12, 60 24 C 56 28, 54 34, 56 40" fill="none" stroke="#d0142c" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <!-- pocket mirror -->
+    <path d="M39 94v12" stroke="#9fb3c0" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="39" cy="93" r="2.6" fill="#c9d6de" stroke="#9fb3c0" stroke-width="1"/>
+    <!-- face -->
+    <ellipse cx="60" cy="56" rx="20" ry="23" fill="#f2c4a0"/>
+    <ellipse cx="40.5" cy="58" rx="3" ry="4.5" fill="#e8b48f"/>
+    <ellipse cx="79.5" cy="58" rx="3" ry="4.5" fill="#e8b48f"/>
+    <!-- fringe -->
+    <path d="M39 52c1-15 10-22 22-22 12 0 20 8 20 20-6-1-13-5-17-11-4 7-14 12-25 13z" fill="#3a2620"/>
+    <!-- eyes -->
+    <ellipse cx="52" cy="57" rx="2.3" ry="2.8" fill="#1d2b36"/>
+    <ellipse cx="68" cy="57" rx="2.3" ry="2.8" fill="#1d2b36"/>
+    <circle cx="52.8" cy="56" r=".8" fill="#fff"/><circle cx="68.8" cy="56" r=".8" fill="#fff"/>
+    <path d="M48 51.5q4-2.5 8 0M64 51.5q4-2.5 8 0" stroke="#3a2620" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+    <!-- cheeks -->
+    <ellipse cx="47" cy="65" rx="3.6" ry="2.2" fill="#f08f8f" opacity=".45"/>
+    <ellipse cx="73" cy="65" rx="3.6" ry="2.2" fill="#f08f8f" opacity=".45"/>
+    <!-- smile -->
+    <path d="M52 67q8 8 16 0q-8 3-16 0z" fill="#fff" stroke="#b5474f" stroke-width="1.3" stroke-linejoin="round"/>
+    <!-- mask around neck -->
+    <path d="M47 82q13 8 26 0l-1 5q-12 6-24 0z" fill="#9fd8e8"/>
+    <path d="M47 82c-5-2-7-6-6-10M73 82c5-2 7-6 6-10" stroke="#9fd8e8" stroke-width="1" fill="none"/>
+  </g></g>
+  <circle cx="60" cy="60" r="58" fill="none" stroke="#fff" stroke-width="3"/>
+</svg>
+<span class="on"></span></button>
+<div id="fa-bubble" role="button" tabindex="0"></div>
 <div id="fa-chat" role="dialog" aria-modal="false" aria-labelledby="fa-title">
- <header><div class="av"><svg width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><path d="M20 10c-7 0-12 6-12 14 0 9 4 14 6 22 1 5 2 10 6 10 5 0 4-12 8-12h8c4 0 3 12 8 12 4 0 5-5 6-10 2-8 6-13 6-22 0-8-5-14-12-14-5 0-8 3-12 3s-7-3-12-3z" fill="none" stroke="#d0142c" stroke-width="4"/></svg></div><div><b id="fa-title"></b><small id="fa-sub"></small></div><button type="button" id="fa-x" aria-label="×">×</button></header>
+ <header><div class="av"><svg class="fa-av" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Assistante Le Fil d'Ariane">
+  <defs>
+    <clipPath id="fa-av-c2"><circle cx="60" cy="60" r="58"/></clipPath>
+    <linearGradient id="fa-av-bg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14567f"/><stop offset="1" stop-color="#0b3d5c"/></linearGradient>
+  </defs>
+  <circle cx="60" cy="60" r="60" fill="#fff"/>
+  <g clip-path="url(#fa-av-c2)">
+    <rect width="120" height="120" fill="url(#fa-av-bg2)"/>
+    <g transform="translate(-6 -9) scale(1.1)">
+    <!-- hair back -->
+    <path d="M33 58c-2-22 10-36 27-36s30 13 28 35c-1 9-3 17-6 23H39c-4-7-6-14-6-22z" fill="#3a2620"/>
+    <circle cx="60" cy="21" r="10" fill="#3a2620"/>
+    <!-- neck -->
+    <path d="M51 78h18v14H51z" fill="#e8b48f"/>
+    <!-- coat -->
+    <path d="M14 120c2-20 14-30 30-33l16 9 16-9c16 3 28 13 30 33z" fill="#ffffff"/>
+    <!-- scrubs V-neck -->
+    <path d="M45 88l15 24 15-24-15 8z" fill="#d0142c"/>
+    <path d="M51 86l9 10 9-10" fill="none" stroke="#e8b48f" stroke-width="0"/>
+    <path d="M50 85l10 11 10-11 0 3-10 12-10-12z" fill="#e8b48f"/>
+    <!-- lapels -->
+    <path d="M44 87l16 25-6 8H40l-4-24z" fill="#f1f4f6"/>
+    <path d="M76 87l-16 25 6 8h14l4-24z" fill="#f1f4f6"/>
+    <path d="M44 87l16 25M76 87l-16 25" stroke="#cfd8de" stroke-width="1.2" fill="none"/>
+    <!-- badge with logo -->
+    <rect x="68" y="92" width="15" height="11" rx="2" fill="#fff" stroke="#d0142c" stroke-width="1.2"/>
+    <g transform="translate(71.7 93.3) scale(.064)"><path d="M60 24 C 42 12, 20 16, 20 42 C 20 64, 28 74, 32 98 C 34 112, 42 114, 46 100 L52 80 C 54 72, 66 72, 68 80 L74 100 C 78 114, 86 112, 88 98 C 92 74, 100 64, 100 42 C 100 16, 78 12, 60 24 C 56 28, 54 34, 56 40" fill="none" stroke="#d0142c" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <!-- pocket mirror -->
+    <path d="M39 94v12" stroke="#9fb3c0" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="39" cy="93" r="2.6" fill="#c9d6de" stroke="#9fb3c0" stroke-width="1"/>
+    <!-- face -->
+    <ellipse cx="60" cy="56" rx="20" ry="23" fill="#f2c4a0"/>
+    <ellipse cx="40.5" cy="58" rx="3" ry="4.5" fill="#e8b48f"/>
+    <ellipse cx="79.5" cy="58" rx="3" ry="4.5" fill="#e8b48f"/>
+    <!-- fringe -->
+    <path d="M39 52c1-15 10-22 22-22 12 0 20 8 20 20-6-1-13-5-17-11-4 7-14 12-25 13z" fill="#3a2620"/>
+    <!-- eyes -->
+    <ellipse cx="52" cy="57" rx="2.3" ry="2.8" fill="#1d2b36"/>
+    <ellipse cx="68" cy="57" rx="2.3" ry="2.8" fill="#1d2b36"/>
+    <circle cx="52.8" cy="56" r=".8" fill="#fff"/><circle cx="68.8" cy="56" r=".8" fill="#fff"/>
+    <path d="M48 51.5q4-2.5 8 0M64 51.5q4-2.5 8 0" stroke="#3a2620" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+    <!-- cheeks -->
+    <ellipse cx="47" cy="65" rx="3.6" ry="2.2" fill="#f08f8f" opacity=".45"/>
+    <ellipse cx="73" cy="65" rx="3.6" ry="2.2" fill="#f08f8f" opacity=".45"/>
+    <!-- smile -->
+    <path d="M52 67q8 8 16 0q-8 3-16 0z" fill="#fff" stroke="#b5474f" stroke-width="1.3" stroke-linejoin="round"/>
+    <!-- mask around neck -->
+    <path d="M47 82q13 8 26 0l-1 5q-12 6-24 0z" fill="#9fd8e8"/>
+    <path d="M47 82c-5-2-7-6-6-10M73 82c5-2 7-6 6-10" stroke="#9fd8e8" stroke-width="1" fill="none"/>
+  </g></g>
+  <circle cx="60" cy="60" r="58" fill="none" stroke="#fff" stroke-width="3"/>
+</svg>
+</div><div><b id="fa-title"></b><small id="fa-sub"></small></div><button type="button" id="fa-x" aria-label="×">×</button></header>
  <div id="fa-msgs" aria-live="polite"></div>
  <div id="fa-chips"></div>
  <form id="fa-form"><textarea id="fa-in" rows="1" maxlength="600"></textarea><button type="submit" id="fa-send"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button></form>
@@ -917,7 +1024,7 @@ nl:{lbl:'Een vraag?',title:'Assistent van Le Fil d’Ariane',sub:'Direct antwoor
 }[L]||null;if(!T)return;
 const $=id=>document.getElementById(id);
 const btn=$('fa-chat-btn'),box=$('fa-chat'),msgs=$('fa-msgs'),chips=$('fa-chips'),form=$('fa-form'),inp=$('fa-in'),send=$('fa-send');
-btn.querySelector('.lbl').textContent=T.lbl;btn.setAttribute('aria-label',T.lbl);$('fa-title').textContent=T.title;$('fa-sub').textContent=T.sub;
+btn.setAttribute('aria-label',T.lbl+' – '+T.title);const bub=$('fa-bubble');bub.textContent=T.lbl+' 👋';let bubT=setTimeout(()=>{bub.classList.add('show');setTimeout(()=>bub.classList.remove('show'),12000)},2500);bub.addEventListener('click',()=>open(true));$('fa-title').textContent=T.title;$('fa-sub').textContent=T.sub;
 inp.placeholder=T.ph;inp.setAttribute('aria-label',T.ph);send.setAttribute('aria-label',T.send);$('fa-x').setAttribute('aria-label',T.close);$('fa-note').textContent=T.note;
 let hist=[];try{hist=JSON.parse(sessionStorage.getItem('fa-chat-'+L)||'[]')}catch(e){}
 const save=()=>{try{sessionStorage.setItem('fa-chat-'+L,JSON.stringify(hist.slice(-20)))}catch(e){}};
@@ -946,7 +1053,7 @@ async function ask(q){q=q.trim();if(!q||busy)return;busy=true;send.disabled=true
   else throw 0}
  catch(e){ty.remove();hist.pop();save();add('assistant',T.err,`<br><a class="fa-wa" href="${waLink(q)}" target="_blank" rel="noopener">${esc(T.wa)}</a>`)}
  busy=false;send.disabled=false;inp.focus()}
-function open(o){box.classList.toggle('open',o);document.body.classList.toggle('fa-lock',o&&innerWidth<=600);btn.style.display=o&&innerWidth<=600?'none':'';btn.setAttribute('aria-expanded',o);const d=btn.querySelector('.dot');if(o&&d)d.remove();if(o){msgs.scrollTop=msgs.scrollHeight;if(innerWidth>600)inp.focus()}}
+function open(o){box.classList.toggle('open',o);document.body.classList.toggle('fa-lock',o&&innerWidth<=600);btn.style.display=o&&innerWidth<=600?'none':'';btn.setAttribute('aria-expanded',o);if(o){clearTimeout(bubT);bub.classList.remove('show')}if(o){msgs.scrollTop=msgs.scrollHeight;if(innerWidth>600)inp.focus()}}
 btn.addEventListener('click',()=>open(!box.classList.contains('open')));
 $('fa-x').addEventListener('click',()=>open(false));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&box.classList.contains('open'))open(false)});
@@ -954,7 +1061,7 @@ chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)ask(b
 form.addEventListener('submit',e=>{e.preventDefault();ask(inp.value)});
 inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();ask(inp.value)}});
 inp.addEventListener('input',()=>{inp.style.height='';inp.style.height=Math.min(inp.scrollHeight,110)+'px'});
-const sb=document.querySelector('.simbar');if(sb&&'IntersectionObserver'in window){new IntersectionObserver(es=>es.forEach(x=>btn.classList.toggle('up',x.isIntersecting&&getComputedStyle(sb).display!=='none'))).observe(sb)}
+const sb=document.querySelector('.simbar');if(sb&&'IntersectionObserver'in window){new IntersectionObserver(es=>es.forEach(x=>{const u=x.isIntersecting&&getComputedStyle(sb).display!=='none';btn.classList.toggle('up',u);bub.classList.toggle('up',u)})).observe(sb)}
 })();
 </script>
 
