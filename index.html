@@ -152,6 +152,14 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);fl
 .sd-hd{display:flex;align-items:center;gap:12px}.sd-ic{width:46px;height:46px;border-radius:50%;border:3px solid var(--red);display:grid;place-items:center}
 .sd-ic svg{width:24px;height:24px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .sd-n{font-size:13px;font-weight:700;color:var(--soft)}
+.sd-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.sd-nav button{font:700 14.5px Manrope,sans-serif;color:var(--red);background:none;border:1.5px solid var(--red);border-radius:999px;padding:9px 14px;cursor:pointer;white-space:nowrap}
+.sd-nav button:hover:not(:disabled){background:var(--red);color:#fff}
+.sd-nav button:disabled{opacity:.3;cursor:default}
+.sd-dots{display:flex;gap:6px}.sd-dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}.sd-dots i.on{background:var(--red)}
+.sd-anim{animation:sdIn .25s ease}@keyframes sdIn{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+.stepdlg{touch-action:pan-y}
+@media(max-width:520px){.sd-nav button{padding:9px 11px;font-size:13px}.sd-nav{gap:6px}.sd-dots{display:none}}
 .sd-x{position:absolute;top:10px;right:12px;width:40px;height:40px;border-radius:50%;border:0;background:none;font:400 28px/1 Manrope,sans-serif;color:var(--soft);cursor:pointer}
 .sd-x:hover{color:var(--red)}
 @media(max-width:900px){.stepbtn{display:contents}.steps li{cursor:pointer}}
@@ -160,7 +168,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);fl
   <h2>Un seul fil, six étapes</h2>
   <p class="lead">Vous parlez à la même équipe francophone du premier échange jusqu'au suivi après votre retour.</p>
   <ol class="steps" id="steps"></ol>
-  <dialog class="stepdlg" id="stepDlg" aria-labelledby="sdT"><button type="button" class="sd-x" aria-label="Fermer">×</button><div class="sd-hd"><span class="sd-ic"></span><span class="sd-n"></span></div><h3 id="sdT"></h3><p></p></dialog>
+  <dialog class="stepdlg" id="stepDlg" aria-labelledby="sdT"><button type="button" class="sd-x" aria-label="Fermer">×</button><div class="sd-body"><div class="sd-hd"><span class="sd-ic"></span><span class="sd-n"></span></div><h3 id="sdT"></h3><p></p></div><div class="sd-nav"><button type="button" class="sd-prev">← Étape précédente</button><span class="sd-dots" aria-hidden="true"></span><button type="button" class="sd-next">Étape suivante →</button></div></dialog>
 </div></section>
 
 <style>
@@ -560,9 +568,22 @@ const steps=[
  ['hotel','Soins et séjour','Soins accompagnés, en deux phases pour les implants.','Pendant vos rendez-vous au cabinet, votre coordinateur francophone vous accompagne. Les interventions chirurgicales, pose des implants puis des prothèses, se font toujours en deux phases, espacées d\'au moins 3 mois ; dans certains cas complexes ou spécifiques, une troisième phase peut être nécessaire. Pendant votre temps libre, si vous le souhaitez, des activités touristiques sont possibles en supplément : visites de villes et des sites les plus remarquables d\'Albanie.'],
  ['map','Retour et suivi','Compte rendu, conseils et suivi à distance.','À la fin de votre séjour, nous vous remettons un compte rendu de soins et des conseils post-opératoires, puis nous assurons votre suivi à distance. Nous vous accompagnons à l\'aéroport pour votre départ, et restons à vos côtés jusqu\'à votre prochain rendez-vous.']];
 document.getElementById('steps').innerHTML=steps.map(([i,t,sh,p],n)=>`<li><button type="button" class="stepbtn" data-n="${n}" aria-haspopup="dialog"><span class="dot">${svg(i)}</span><span class="stx"><h3>${t}</h3><p>${sh}</p><span class="more">En savoir plus →</span></span></button></li>`).join('');
-{const dlg=document.getElementById('stepDlg');
- document.getElementById('steps').addEventListener('click',e=>{const b=e.target.closest('.stepbtn');if(!b)return;const [i,t,,p]=steps[+b.dataset.n];
-  dlg.querySelector('.sd-ic').innerHTML=svg(i);dlg.querySelector('.sd-n').textContent='Étape '+(+b.dataset.n+1)+' sur '+steps.length;dlg.querySelector('h3').textContent=t;dlg.querySelector('p').innerHTML=p;dlg.showModal()});
+{const dlg=document.getElementById('stepDlg');let cur=0;
+ const openStep=n=>{cur=(n+steps.length)%steps.length;const [i,t,,p]=steps[cur];
+  dlg.querySelector('.sd-ic').innerHTML=svg(i);dlg.querySelector('.sd-n').textContent='Étape '+(cur+1)+' sur '+steps.length;dlg.querySelector('h3').textContent=t;dlg.querySelector('p').innerHTML=p;
+  dlg.querySelector('.sd-prev').disabled=cur===0;dlg.querySelector('.sd-next').disabled=cur===steps.length-1;
+  dlg.querySelectorAll('.sd-dots i').forEach((d,k)=>d.classList.toggle('on',k===cur));
+  const b=dlg.querySelector('.sd-body');b.classList.remove('sd-anim');void b.offsetWidth;b.classList.add('sd-anim');
+  if(!dlg.open)dlg.showModal()};
+ dlg.querySelector('.sd-dots').innerHTML=steps.map(()=>'<i></i>').join('');
+ document.getElementById('steps').addEventListener('click',e=>{const b=e.target.closest('.stepbtn');if(b)openStep(+b.dataset.n)});
+ dlg.querySelector('.sd-prev').addEventListener('click',()=>{if(cur>0)openStep(cur-1)});
+ dlg.querySelector('.sd-next').addEventListener('click',()=>{if(cur<steps.length-1)openStep(cur+1)});
+ dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'&&cur>0)openStep(cur-1);if(e.key==='ArrowRight'&&cur<steps.length-1)openStep(cur+1)});
+ let x0=null,y0=null;
+ dlg.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+ dlg.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;
+  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3){if(dx<0&&cur<steps.length-1)openStep(cur+1);else if(dx>0&&cur>0)openStep(cur-1)}},{passive:true});
  dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('.sd-x')||e.target.closest('a'))dlg.close()});}
 
 /* pays */
