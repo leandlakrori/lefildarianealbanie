@@ -211,8 +211,8 @@ const SEJ = {
   vol: 150, hotel: 50, nuits: 4, transf: 15, interp: 90, s1: 3500, s2: 5000, remMax: 10,
   form: {
     ess: { n: 'Formule Essentiel', p: 290, h: 200, inc: 'hôtel 3★, 4 nuits (chambre pour 2) et interprète au cabinet' },
-    conf: { n: 'Formule Confort', p: 490, h: 200, inc: 'hôtel 4★, 4 nuits (chambre pour 2), interprète au cabinet et tour de Tirana avec guide' },
-    prem: { n: 'Formule Premium', p: 890, h: 200, inc: 'hôtel 5★, 4 nuits (chambre pour 2), interprète au cabinet, tour de Tirana, excursion à Krujë et dîner albanais pour 2, réservation du vol' }
+    conf: { n: 'Formule Confort', p: 490, h: 200, inc: 'hôtel 4★, 4 nuits (chambre pour 2), interprète au cabinet et visite guidée de Tirana' },
+    prem: { n: 'Formule Premium', p: 890, h: 200, inc: 'hôtel 5★, 4 nuits (chambre pour 2), interprète au cabinet, visite guidée de Tirana, excursion à Krujë et dîner albanais pour 2, réservation du vol' }
   },
   opts: [['volres', 'Réservation du vol par nos soins', 'pers.', 40], ['bag', 'Bagage en soute', 'pers.', 50], ['diner', 'Dîner traditionnel albanais', 'pers.', 45], ['kruje', 'Excursion à Krujë (demi-journée)', 'pers.', 45], ['berat', 'Excursion à Berat (journée)', 'pers.', 75], ['riv', 'Riviera albanaise et Ksamil (2 jours)', 'pers.', 190]]
 };
@@ -222,23 +222,34 @@ function devisCalc(d) {
   const g = Math.min(SEJ.remMax, Math.max(0, +d.rPct || 0)), rem = Math.round(soins * g / 100), net = soins - rem;
   const se = Math.min(3, Math.max(1, Math.round(+d.seances || 1))), pax = 1 + Math.max(0, Math.round(+d.acc || 0));
   const p1 = net >= SEJ.s1, p2 = net >= SEJ.s2, stay = [], gift = [];
-  if (d.vol) { const pv = Math.max(0, +d.volPrix || 0); stay.push({ n: "Billet d'avion aller-retour, 1re séance", q: pax, p: pv, u: 'pers.' }); if (p1 && pv) gift.push({ n: "Billet d'avion du patient offert (jusqu'à 150 €, 1re séance)", v: Math.min(pv, SEJ.vol) }); }
+  if (d.vol) { const pv = Math.max(0, +d.volPrix || 0); stay.push({ k: 'vol', n: "Billet d'avion aller-retour", d: '1re séance' + (pax > 1 ? ', patient et accompagnant' + (pax > 2 ? 's' : '') : ''), q: pax, p: pv, u: 'pers.' }); if (p1 && pv) gift.push({ k: 'vol', n: "Billet du patient offert (jusqu'à 150 €)", v: Math.min(pv, SEJ.vol) }); }
   const f = SEJ.form[d.form];
-  if (f) { stay.push({ n: f.n + ' : ' + f.inc, q: se, p: f.p, u: 'séance' }); if (p2) gift.push({ n: 'Hébergement offert (4 nuits × 50 €, par séance)', v: f.h * se }); }
+  if (f) { stay.push({ k: 'form', n: f.n, d: f.inc, q: se, p: f.p, u: 'séance' }); if (p2) gift.push({ k: 'form', n: 'Hébergement offert (4 nuits × 50 € par séance)', v: f.h * se }); }
   else {
-    if (d.hotel) { stay.push({ n: 'Hôtel partenaire, chambre pour 2 personnes (4 nuits par séance)', q: SEJ.nuits * se, p: SEJ.hotel, u: 'nuit' }); if (p2) gift.push({ n: 'Hébergement offert (jusqu\'à 50 € la nuit)', v: SEJ.nuits * se * SEJ.hotel }); }
-    if (d.interp) stay.push({ n: 'Interprète au cabinet', q: se, p: SEJ.interp, u: 'séance' });
+    if (d.hotel) { stay.push({ k: 'hotel', n: 'Hôtel partenaire', d: 'chambre pour 2 personnes, 4 nuits par séance', q: SEJ.nuits * se, p: SEJ.hotel, u: 'nuit' }); if (p2) gift.push({ k: 'hotel', n: 'Hébergement offert', v: SEJ.nuits * se * SEJ.hotel }); }
+    if (d.interp) stay.push({ k: 'interp', n: 'Interprète au cabinet', d: 'à chaque rendez-vous', q: se, p: SEJ.interp, u: 'séance' });
   }
-  if (d.transf !== false) { stay.push({ n: 'Transferts aéroport ⇄ hôtel (aller et retour)', q: 2 * se, p: SEJ.transf, u: 'trajet' }); if (p2) gift.push({ n: 'Transferts aéroport ⇄ hôtel offerts', v: 2 * se * SEJ.transf }); }
+  if (d.transf !== false) { stay.push({ k: 'transf', n: 'Transferts aéroport ⇄ hôtel', d: 'aller et retour, à chaque séance', q: 2 * se, p: SEJ.transf, u: 'trajet' }); if (p2) gift.push({ k: 'transf', n: 'Transferts offerts', v: 2 * se * SEJ.transf }); }
   const tc = Math.max(0, Math.round(+d.trajets || 0));
-  if (tc) { stay.push({ n: 'Trajets hôtel ⇄ clinique', q: tc, p: SEJ.transf, u: 'trajet' }); if (p2) gift.push({ n: 'Trajets hôtel ⇄ clinique offerts', v: tc * SEJ.transf }); }
-  SEJ.opts.forEach(([k, n, u, p]) => { const q = Math.max(0, +((d.opts || {})[k]) || 0); if (q) stay.push({ n, q, p, u }); });
+  if (tc) { stay.push({ k: 'traj', n: 'Trajets hôtel ⇄ clinique', d: '', q: tc, p: SEJ.transf, u: 'trajet' }); if (p2) gift.push({ k: 'traj', n: 'Trajets offerts', v: tc * SEJ.transf }); }
+  SEJ.opts.forEach(([k, n, u, p]) => { const q = Math.max(0, +((d.opts || {})[k]) || 0); if (q) stay.push({ k: k, n, d: '', q, p, u }); });
   const sej = stay.reduce((s, l) => s + l.q * l.p, 0), offerts = gift.reduce((s, x) => s + x.v, 0);
   const avant = soins + sej, total = net + sej - offerts, eco = rem + offerts + off;
   const next = !p1 ? { s: SEJ.s1, manque: SEJ.s1 - net, txt: "billet d'avion offert" } : !p2 ? { s: SEJ.s2, manque: SEJ.s2 - net, txt: 'hébergement et transferts offerts' } : null;
   const perdu = [];
   if (rem) { if (soins >= SEJ.s1 && !p1) perdu.push("le billet d'avion offert"); if (soins >= SEJ.s2 && !p2) perdu.push("l'hébergement et les transferts offerts"); }
   return { soins, off, g, rem, net, se, pax, stay, gift, sej, offerts, avant, total, eco, next, perdu, p1, p2 };
+}
+/* Lignes « Séjour et accompagnement » : même présentation que les soins, avantage offert juste en dessous */
+function stayRows(c, esc, eur, cols) {
+  const UN = { 'pers.': 'personne', 'séance': 'séance', 'trajet': 'trajet', 'nuit': 'nuit' };
+  let h = '';
+  c.stay.forEach(l => {
+    const nm = l.n + (l.d ? ' – ' + l.d : '') + (UN[l.u] ? ' (par ' + UN[l.u] + ')' : '');
+    h += `<tr><td>${esc(nm)}</td><td class="n">${l.q}</td><td class="n">${eur(l.p)}</td><td class="n">${eur(l.q * l.p)}</td>${cols > 4 ? '<td></td>' : ''}</tr>`;
+    c.gift.filter(x => x.k === l.k).forEach(x => { h += `<tr class="gift"><td>↳ ${esc(x.n)}</td><td></td><td></td><td class="n">– ${eur(x.v)}</td>${cols > 4 ? '<td></td>' : ''}</tr>`; });
+  });
+  return h;
 }
 /* Conditions Le Fil d'Ariane (affichées en bas de chaque devis) */
 const COND_FA = `<div class="cfa"><h4>Conditions – Le Fil d'Ariane</h4>
@@ -296,7 +307,7 @@ function render(){
  if(st.lines.length){groups.forEach(g=>{h+=`<tr class="sec"><td colspan="5">${esc(g)}</td></tr>`;st.lines.forEach((l,i)=>{if(l.cat!==g)return;
   h+=`<tr data-i="${i}"><td><input data-f="n" value="${esc(l.n)}"><label class="noprint" style="display:inline;font-size:11px;margin:0 0 0 4px"><input type="checkbox" data-f="off" ${l.off?'checked':''} style="width:auto"> offert</label>${l.off?'<span class="off"> · OFFERT</span>':''}</td><td class="n"><input class="n" data-f="q" type="number" min="0" value="${l.q}"></td><td class="n"><span style="display:inline-flex;align-items:center;gap:2px"><input class="n" data-f="p" type="number" min="0" step="1" value="${l.p}" style="width:80px"> €</span></td><td class="n" data-t>${l.off?'<span class="off">Offert</span>':eur(l.q*l.p)}</td><td><button class="x" title="Retirer">×</button></td></tr>`})})}
  else h='<tr><td colspan="5" class="empty">Ajoutez des soins depuis la grille à gauche.</td></tr>';
- const C0=calc(),S=C0.stay;if(S.length){h+=`<tr class="sec"><td colspan="5">Séjour et accompagnement</td></tr>`+S.map(l=>`<tr><td>${esc(l.n)}</td><td class="n">${l.q} <span style="color:var(--soft);font-size:11px">${esc(l.u)}</span></td><td class="n">${eur(l.p)}</td><td class="n">${eur(l.q*l.p)}</td><td></td></tr>`).join('')}
+ const C0=calc();if(C0.stay.length){h+=`<tr class="sec"><td colspan="5">Séjour et accompagnement</td></tr>`+stayRows(C0,esc,eur,5)}
  $('lines').innerHTML=h;
  SEJ.opts.forEach(([k,,,p])=>{const q=st.opts[k]||0;$('ov_'+k).textContent=q?eur(q*p):''});
  $('volBox').style.display=st.vol?'':'none';$('carte').style.display=st.form?'none':'';
@@ -304,7 +315,7 @@ function render(){
  $('cond').innerHTML=(st.note?`<p><b>Note :</b> ${esc(st.note).replace(/\n/g,'<br>')}</p>`:'')+`<p><b>Conditions.</b> Devis établi d'après les informations transmises (radio panoramique). Le plan de traitement et le montant des soins sont confirmés par notre chirurgien lors de l'examen au cabinet, à votre arrivée à Tirana. Les soins sont réglés au cabinet selon le devis accepté ; le séjour et les suppléments sont facturés séparément par Le Fil d'Ariane. Montants en euros.</p>`+COND_FA+``}
 function renderTotals(){const c=calc();
  document.querySelectorAll('#lines tr[data-i]').forEach(r=>{const l=st.lines[+r.dataset.i];r.querySelector('[data-t]').innerHTML=l.off?'<span class="off">Offert</span>':(l.p?eur(l.q*l.p):'<span style="color:var(--soft);font-style:italic">À définir</span>')});
- const gb=$('gifts');if(gb)gb.innerHTML=c.gift.length?`<tr class="sec"><td colspan="5">Avantages offerts</td></tr>`+c.gift.map(x=>`<tr class="gift"><td>${esc(x.n)}</td><td></td><td></td><td class="n">– ${eur(x.v)}</td><td></td></tr>`).join(''):'';
+ 
  let h=`<div><span>Soins dentaires</span><b>${eur(c.soins)}</b></div>`;
  if(c.off)h+=`<div><span>Soins offerts</span><span class="off">${eur(c.off)} offerts</span></div>`;
  if(c.rem)h+=`<div><span>Remise ${String(c.g).replace('.',',')} %</span><b>– ${eur(c.rem)}</b></div>`;
