@@ -741,9 +741,9 @@ document.getElementById('paysSel').innerHTML=popts;document.getElementById('c-pa
 const svcs=[
  ['plane','Plane ticket','Direct or connecting flights from your country to Tirana airport, chosen around your appointments. Covered up to €150 from €3,500 of treatment.',[['Advice on flights and dates',0],['Booking handled by us','+ €40 / person'],['Checked baggage added','+ €50 / person']]],
  ['hotel','Hotel','Selected quiet hotels a few minutes from the clinic, with breakfast. Free from €5,000 of treatment (up to €50 per night).',[['3★ hotel, room for 2','€50 / night'],['Comfort 4★ hotel','+ €35 / night'],['Premium 5★ hotel','+ €85 / night']]],
- ['car','Transport','Every journey you need during your stay, with no taxi haggling. Free from €5,000 of treatment.',[['Airport ⇄ hotel','€15 / trip'],['Hotel ⇄ clinic','€15 / trip'],['Private driver for the day','+ €70 / day']]],
+ ['car','Transport','Every journey you need during your stay, with no taxi haggling. Free from €5,000 of treatment.',[['Airport ⇄ hotel','€15 / trip'],['Hotel ⇄ clinic','€15 / trip']]],
  ['tooth','Dental treatment','Partner clinic in Tirana. Consultation, imaging, implants, crowns, veneers, full-mouth restorations.',[['Interpreter at the clinic','€90 / session'],['Written treatment plan in English',0],['Treatment','On quote']]],
- ['food','Restaurants','Tried and tested places, also suited to soft meals after a procedure.',[['Our list of good addresses',0],['Half board at partner restaurants','+ €25 / day / person'],['Albanian gourmet dinner','+ €45 / person']]],
+ ['food','Restaurants','Tried and tested places, also suited to soft meals after a procedure.',[['Our list of good addresses',0],['Traditional Albanian dinner','+ €45 / person']]],
  ['map','Sightseeing','Between two sessions, discover Albania with a guide.',[['Tirana walking tour',0],['Krujë and its bazaar, half day','+ €45 / person'],['Berat, the city of a thousand windows','+ €75 / person'],['Albanian Riviera and Ksamil, 2 days','+ €190 / person']]]];
 document.getElementById('svc').innerHTML=svcs.map(([i,t,p,l])=>`<article><div class="ic">${svg(i)}</div><h3>${t}</h3><p style="font-size:15px;color:var(--soft)">${p}</p><ul>${l.map(([a,v])=>`<li><span>${a}</span>${v===0?'<span class="tag in">Included</span>':`<span class="tag plus">${v}</span>`}</li>`).join('')}</ul></article>`).join('');
 
@@ -751,7 +751,7 @@ document.getElementById('svc').innerHTML=svcs.map(([i,t,p,l])=>`<article><div cl
 const plans=[
  {id:'ess',n:'Essential',p:290,d:['3★ hotel, 4 nights, room for 2 – €200','Interpreter at every clinic appointment – €90','Coordination and 7-day phone assistance included']},
  {id:'conf',n:'Comfort',p:490,best:1,d:['4★ hotel, 4 nights, room for 2 – €340','Interpreter at every clinic appointment – €90','Guided tour of Tirana – €60','Coordination and 7-day phone assistance included']},
- {id:'prem',n:'Premium',p:890,d:['5★ hotel, 4 nights, room for 2 – €540','Interpreter at every clinic appointment – €90','Guided tour of Tirana – €60','Excursion to Krujë for 2 – €90','Traditional Albanian dinner for 2 – €90','Flight booking – €40','Value of services: €910']}];
+ {id:'prem',n:'Premium',p:890,d:['5★ hotel, 4 nights, room for 2 – €540','Interpreter at every clinic appointment – €90','Guided tour of Tirana – €60','Excursion to Krujë for 2 – €90','Traditional Albanian dinner for 2 – €90','Flight booking – €40','Coordination and 7-day phone assistance included','Value of services: €910']}];
 document.getElementById('plans').innerHTML=plans.map(x=>`<div class="plan${x.best?' best':''}">${x.best?'<span class="flag">Most popular</span>':''}<h3>${x.n}</h3><div class="price">${eur(x.p)} <small>/ session</small></div><ul>${x.d.map(e=>`<li>${e}</li>`).join('')}</ul><a class="btn${x.best?' red':''}" href="#configurateur" data-plan="${x.id}">Choose ${x.n}</a></div>`).join('');
 
 /* barème soins (exemple) : [id, nom, détail, prix Confort, prix Prestige] */
@@ -833,10 +833,10 @@ const simOpen=new Set([0]);const simFrom=()=>ALL.some(t=>sim.q[t[0]]&&t[5]);
 /* configurateur */
 const C={
  flight:[['self','I’ll book it myself',0],['book','Booking handled by us',40,'pers'],['bag','Booking + checked baggage',90,'pers']],
- hotel:[['h3','Standard 3★',0],['h4','Comfort 4★',35,'nuit'],['h5','Premium 5★',85,'nuit']],
- extra:[['driver','Private driver',70,'jour'],['meals','Half board, restaurants',25,'jourpers'],['gastro','Gourmet dinner',45,'pers']],
+ hotel:[['h3','Standard 3★, included in the package',0],['h4','Comfort 4★',35,'nuit'],['h5','Premium 5★',85,'nuit']],
+ extra:[['gastro','Traditional Albanian dinner',45,'pers']],
  visit:[['kruje','Krujë and its bazaar',45,'pers'],['berat','Berat, full day',75,'pers'],['riviera','Riviera and Ksamil, 2 days',190,'pers']]};
-const def={pays:'FR',plan:'conf',nights:4,comp:0,flight:'self',hotel:'h4',extra:['meals'],visit:[]};
+const def={pays:'FR',plan:'conf',nights:4,comp:0,flight:'self',hotel:'h4',extra:[],visit:[]};
 let st=JSON.parse(JSON.stringify(def));
 try{const v=JSON.parse(localStorage.getItem('fa-cfg'));if(v&&v.plan)st=Object.assign(st,v)}catch(e){}
 const unit={pers:'/ person',nuit:'/ night',jour:'/ day',jourpers:'/ day / person'};
@@ -852,17 +852,17 @@ const paysSel=document.getElementById('paysSel');
 const sync=()=>{paysSel.value=st.pays;for(const i of form.querySelectorAll('input')){i.checked=Array.isArray(st[i.name])?st[i.name].includes(i.value):st[i.name]===i.value}};
 const calc=()=>{
  const pax=1+st.comp,n=(st.nights=4),days=n+1,L=[];
- const pl=plans.find(x=>x.id===st.plan);L.push([`Departure: ${PAYS.find(p=>p.id===st.pays).n}`,'']);L.push([`${pl.n} package (patient)`,pl.p]);
+ const pl=plans.find(x=>x.id===st.plan);L.push([`Departure: ${PAYS.find(p=>p.id===st.pays).n}`,'']);L.push([`${pl.n} package (per session)`,pl.p]);L.push(['Airport ⇄ hotel transfers, 2 × €15',30]);
  if(n>5){const base={ess:60,conf:95,prem:145}[st.plan];L.push([`Extra nights × ${n-5}`,(n-5)*base])}
  const f=C.flight.find(x=>x[0]===st.flight);if(f[2]&&st.plan!=='prem')L.push([`${f[1]} × ${pax}`,f[2]*pax]);
  const tier={h3:0,h4:1,h5:2},pt={ess:0,conf:1,prem:2}[st.plan],h=C.hotel.find(x=>x[0]===st.hotel);
  if(tier[st.hotel]>pt){const diff=h[2]-C.hotel[pt][2];L.push([`Upgrade to ${h[1]} × ${n} nights`,diff*n])}
- for(const e of st.extra){const o=C.extra.find(x=>x[0]===e);if(e==='driver'&&st.plan==='prem')continue;if(e==='meals'&&st.plan!=='ess')continue;
+ for(const e of st.extra){const o=C.extra.find(x=>x[0]===e);if(!o)continue;
   const q=o[3]==='jour'?days:o[3]==='jourpers'?days*pax:pax;L.push([`${o[1]} × ${q}`,o[2]*q])}
  for(const e of st.visit){const o=C.visit.find(x=>x[0]===e);if(e==='kruje'&&st.plan==='prem')continue;L.push([`${o[1]} × ${pax}`,o[2]*pax])}
  const sub=L.reduce((a,[,v])=>a+(typeof v==='number'?v:0),0),sv=simTotal(),T=tierOf(sv);
  if(T)L.push([`Free, ${T.n} level`,-Math.min(T.v,sub)]);
- L.push(sv?[SX.est.replace('{g}',sim.g==='h'?SX.gh:SX.gm),sv]:[SX.care,SX.q]);
+ L.push(sv?[SX.est.replace('{g}',sim.g==='h'?SX.gh:SX.gm),sv]:[SX.care,SX.q]);L.push(['Travel offer: flight from €3,500, accommodation and transfers from €5,000 of treatment','Deducted on the quote']);
  return L};
 const soin=document.getElementById('soin');
 const render=()=>{
