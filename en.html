@@ -748,7 +748,7 @@ document.getElementById('svc').innerHTML=svcs.map(([i,t,p,l])=>`<article><div cl
 
 /* formules */
 const plans=[
- {id:'ess',n:'Essential',p:290,d:['Coordination of your file','Airport ⇄ hotel transfers','Escort and interpreter at the clinic','Standard 3★ hotel (5 nights)','Phone assistance 7 days a week']},
+ {id:'ess',n:'Essential',p:290,d:['Coordination of your file','Airport ⇄ hotel transfers','Escort and interpreter at the clinic','Standard 3★ hotel (5 nights)','Phone assistance 7 days a week during your stay']},
  {id:'conf',n:'Comfort',p:490,best:1,d:['Everything in Essential','Comfort 4★ hotel (5 nights)','Hotel ⇄ clinic journeys','Half board at partner restaurants','Guided tour of Tirana']},
  {id:'prem',n:'Premium',p:890,d:['Everything in Comfort','Premium 5★ hotel (5 nights)','Private driver for the whole stay','Flight booking included','Krujë excursion included']}];
 document.getElementById('plans').innerHTML=plans.map(x=>`<div class="plan${x.best?' best':''}">${x.best?'<span class="flag">Most popular</span>':''}<h3>${x.n}</h3><div class="price">${eur(x.p)} <small>/ patient</small></div><ul>${x.d.map(e=>`<li>${e}</li>`).join('')}</ul><a class="btn${x.best?' red':''}" href="#configurateur" data-plan="${x.id}">Choose ${x.n}</a></div>`).join('');
