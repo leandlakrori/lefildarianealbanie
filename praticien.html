@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Espace praticien – Le Fil d'Ariane</title>
+<style>
+:root{--sea:#0b3d5c;--red:#d0142c;--soft:#6b7f8c;--line:#dde5eb;--bg:#f3f6f8;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--sea);background:var(--bg);font-size:14px}
+button,input,select,textarea{font:inherit;color:inherit}
+.top{display:flex;align-items:center;gap:12px;padding:10px 18px;background:var(--sea);color:#fff;position:sticky;top:0;z-index:5}
+.top b{font-size:16px}.top .tag{background:var(--red);border-radius:999px;padding:2px 10px;font-size:11px;font-weight:700;letter-spacing:.04em}
+.top .sp{flex:1}
+.btn{border:1px solid var(--line);background:#fff;color:var(--sea);border-radius:10px;padding:8px 14px;font-weight:700;cursor:pointer}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.btn.sm{padding:4px 9px;font-size:12px;border-radius:8px}
+.wrap{display:grid;grid-template-columns:minmax(330px,430px) 1fr;gap:18px;padding:18px;align-items:start}
+@media(max-width:980px){.wrap{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+.panel h3{margin:0 0 10px;font-size:15px}
+label{display:block;font-size:12px;color:var(--soft);margin:6px 0 3px}
+input[type=text],input[type=email],input[type=password],input[type=tel],input[type=number],input[type=date],select,textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:7px 9px;background:#fff}
+textarea{min-height:60px;resize:vertical}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cat{border:1px solid var(--line);border-radius:10px;margin:6px 0;overflow:hidden}
+.cat>summary{cursor:pointer;padding:8px 10px;font-weight:700;list-style:none;display:flex;justify-content:space-between;background:#f8fafb}
+.cat>summary::-webkit-details-marker{display:none}
+.it{display:flex;align-items:center;gap:8px;padding:6px 10px;border-top:1px solid var(--line)}
+.it .nm{flex:1}.it .pr{white-space:nowrap;font-weight:700;color:var(--red);font-size:13px}.it .lk{white-space:nowrap;color:var(--soft);font-size:11px}
+.it .pr.q{color:var(--soft);font-style:italic;font-weight:400}
+.search{margin-bottom:6px}
+.opt{display:grid;grid-template-columns:1fr 70px 64px;gap:6px;align-items:center;padding:4px 0;border-bottom:1px solid var(--line);font-size:13px}
+.opt input{padding:4px 6px}
+.saved li{display:flex;gap:6px;align-items:center;padding:4px 0;border-bottom:1px solid var(--line);font-size:13px}
+.saved li span{flex:1}
+ul.saved{list-style:none;margin:0;padding:0}
+/* devis */
+.paper{background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 6px 30px rgba(11,61,92,.08);max-width:820px;margin:0 auto;padding:34px 38px;color:#123}
+.dh{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid var(--red);padding-bottom:12px}
+.dh img{height:58px}.dh .r{text-align:right}.dh h1{margin:0;font-size:24px;color:var(--sea)}.dh .m{font-size:12px;color:var(--soft);margin-top:4px;line-height:1.5}
+.parties{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:16px 0;font-size:12.5px;line-height:1.5}
+.parties .k{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--soft);font-weight:700;margin-bottom:3px}
+table.d{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px}
+table.d th{background:var(--sea);color:#fff;text-align:left;padding:7px 8px;font-size:11.5px}
+table.d th.n,table.d td.n{text-align:right;white-space:nowrap}
+table.d td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+table.d tr.sec td{background:#eef3f6;font-weight:700;color:var(--sea);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em}
+table.d input{border:1px solid transparent;background:transparent;padding:3px 4px;border-radius:6px;width:100%}
+table.d input:hover,table.d input:focus{border-color:var(--line);background:#fff}
+table.d input.n{text-align:right}
+.off{color:#1b8a4b;font-weight:700;font-size:11px}
+.x{border:0;background:none;color:var(--soft);cursor:pointer;font-size:15px;line-height:1}
+.tot{margin-left:auto;width:320px;margin-top:12px;font-size:13px}
+.tot div{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--line)}
+.tot .g{font-size:17px;font-weight:800;color:var(--sea);border-bottom:3px solid var(--red)}
+.cond{margin-top:18px;font-size:11px;color:#445;line-height:1.55}
+.sign{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:22px;font-size:11.5px;color:var(--soft)}
+.sign div{border-top:1px solid #9aabb6;padding-top:6px;height:60px}
+.foot{margin-top:18px;border-top:1px solid var(--line);padding-top:8px;font-size:10.5px;color:var(--soft);text-align:center}
+.empty{color:var(--soft);font-style:italic;text-align:center;padding:16px}
+.noprint{}
+@media print{
+ @page{size:A4;margin:12mm}
+ body{background:#fff}
+ .top,.edit,.noprint{display:none!important}
+ .wrap{display:block;padding:0}
+ .paper{box-shadow:none;border:0;padding:0;max-width:none}
+ table.d input{border:0!important;padding:0}
+ .x{display:none}
+ tr{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div id="auth" style="max-width:420px;margin:60px auto;padding:0 18px">
+ <div class="panel"><img src="/pro-logo.png" alt="Le Fil d'Ariane" style="height:54px"><h3 style="margin-top:10px">Espace praticien</h3>
+ <p style="font-size:13px;color:var(--soft);margin:0 0 6px">Accès privé. Chaque compte est validé par Le Fil d'Ariane avant la première connexion.</p>
+ <div id="fLogin"><label>E-mail</label><input type="email" id="aMail" autocomplete="username"><label>Mot de passe</label><input type="password" id="aPw" autocomplete="current-password">
+ <div style="display:flex;gap:8px;margin-top:12px"><button class="btn red" id="bLogin">Se connecter</button><button class="btn" id="toReg">Créer un compte</button></div></div>
+ <div id="fReg" hidden><label>Nom et prénom</label><input type="text" id="rName" autocomplete="name"><label>E-mail</label><input type="email" id="rMail" autocomplete="username"><label>Mot de passe (8 caractères minimum)</label><input type="password" id="rPw" autocomplete="new-password">
+ <div style="display:flex;gap:8px;margin-top:12px"><button class="btn red" id="bReg">Demander l'accès</button><button class="btn" id="toLog">J'ai déjà un compte</button></div></div>
+ <p id="aMsg" style="font-size:13px;margin:12px 0 0"></p></div></div>
+<div id="app" hidden>
+
+<div class="top">
+  <b>Espace praticien · Devis</b><span class="tag">ACCÈS PRIVÉ</span><span class="sp"></span>
+  <span id="who" style="font-size:13px;opacity:.85"></span>
+  <button class="btn ghost" id="bNew">Nouveau</button>
+  <button class="btn ghost" id="bPrint">Imprimer / PDF</button>
+  <button class="btn red" id="bSend">Enregistrer et envoyer</button>
+  <button class="btn ghost" id="bOut">Déconnexion</button>
+</div>
+<div class="wrap">
+  <div class="edit">
+    <div class="panel">
+      <h3>Patient</h3>
+      <label>Nom et prénom</label><input type="text" id="pNom">
+      <div class="g2"><div><label>Téléphone / WhatsApp</label><input type="tel" id="pTel"></div><div><label>E-mail</label><input type="email" id="pMail"></div></div>
+      <div class="g2"><div><label>Pays</label><input type="text" id="pPays" value="France"></div><div><label>Date du devis</label><input type="date" id="dDate"></div></div>
+      <div class="g2"><div><label>N° de devis</label><input type="text" id="dNum"></div><div><label>Validité (jours)</label><input type="number" id="dVal" value="30" min="1"></div></div>
+    </div>
+    <div class="panel">
+      <h3>Soins</h3>
+      <input type="text" class="search" id="q" placeholder="Rechercher un soin…">
+      <div id="catalog"></div>
+    </div>
+    <div class="panel">
+      <h3>Séjour et accompagnement</h3>
+      <div class="g2">
+        <div><label>Formule</label><select id="sForm"><option value="">Aucune</option><option value="ess">Essentiel – 290 €</option><option value="conf">Confort – 490 €</option><option value="prem">Premium – 890 €</option></select></div>
+        <div><label>Patients</label><input type="number" id="sPat" value="1" min="0"></div>
+      </div>
+      <div class="g2">
+        <div><label>Accompagnants (40 %)</label><input type="number" id="sAcc" value="0" min="0"></div>
+        <div><label>Nuits supplémentaires</label><input type="number" id="sNuit" value="0" min="0"></div>
+      </div>
+      <label style="margin-top:10px">Options (quantité)</label>
+      <div id="opts"></div>
+    </div>
+    <div class="panel">
+      <h3>Remise et notes</h3>
+      <div class="g2">
+        <div><label>Remise sur les soins (%)</label><input type="number" id="rPct" value="0" min="0" max="100" step="0.5"></div>
+        <div><label>Remise fixe (€)</label><input type="number" id="rEur" value="0" min="0" step="1"></div>
+      </div>
+      <label>Note sur le devis (visible par le patient)</label><textarea id="note" placeholder="Ex. : plan établi d'après la radio panoramique du 10/12/2026."></textarea>
+    </div>
+    <div class="panel">
+      <h3>Mes devis envoyés</h3>
+      <ul class="saved" id="saved"></ul>
+    </div>
+  </div>
+
+  <div>
+    <div class="paper" id="paper">
+      <div class="dh">
+        <img src="/pro-logo.png" alt="Le Fil d'Ariane">
+        <div class="r"><h1>Devis</h1><div class="m" id="mHead"></div></div>
+      </div>
+      <div class="parties">
+        <div><div class="k">Émis par</div><b>Le Fil d'Ariane</b><br>Coordination de soins dentaires<br>Rruga Durresit, 1001 Tirana, Albanie<br>contact@lefildarianealbanie.fr · +33 6 14 90 54 92</div>
+        <div><div class="k">Patient</div><div id="mPat"></div></div>
+      </div>
+      <table class="d">
+        <thead><tr><th style="width:52%">Désignation</th><th class="n" style="width:10%">Qté</th><th class="n" style="width:16%">Prix unit.</th><th class="n" style="width:17%">Total</th><th style="width:5%"></th></tr></thead>
+        <tbody id="lines"></tbody>
+      </table>
+      <div class="tot" id="tot"></div>
+      <div class="cond" id="cond"></div>
+      <div class="sign"><div>Bon pour accord – date et signature du patient</div><div>Le Fil d'Ariane – Leand Lakrori, coordinateur</div></div>
+      <div class="foot">Le Fil d'Ariane · Le spécialiste français des soins dentaires en Albanie · lefildarianealbanie.fr</div>
+    </div>
+  </div>
+</div>
+</div>
+<script>
+let DATA={cats:[]};const API='https://fil-ariane-chat.lelakrori.workers.dev/pro/';
+const FORM={ess:{n:'Formule Essentiel',p:290,nuit:60},conf:{n:'Formule Confort',p:490,nuit:95},prem:{n:'Formule Premium',p:890,nuit:145}};
+const OPTS=[['vol','Réservation du vol par nos soins','pers.',40],['bag','Bagage en soute','pers.',50],['h4','Surclassement hôtel 4★','nuit',35],['h5','Surclassement hôtel 5★','nuit',85],['chauf','Chauffeur privé','jour',70],['demi','Demi-pension','jour/pers.',25],['diner','Dîner gastronomique albanais','pers.',45],['kruje','Excursion Krujë (demi-journée)','pers.',45],['berat','Excursion Berat (journée)','pers.',75],['riv','Riviera albanaise et Ksamil (2 jours)','pers.',190]];
+const $=id=>document.getElementById(id);
+const eur=v=>(Math.round(v*100)/100).toLocaleString('fr-FR',{minimumFractionDigits:0,maximumFractionDigits:2})+' €';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let st;
+function blank(){const d=new Date();const p=n=>String(n).padStart(2,'0');
+ return {id:'d'+Date.now(),num:`FA-${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}`,date:d.toISOString().slice(0,10),val:30,nom:'',tel:'',mail:'',pays:'France',lines:[],form:'',pat:1,acc:0,nuit:0,opts:{},rPct:0,rEur:0,note:''}}
+st=blank();
+/* catalogue */
+function drawCatalog(){const q=$('q').value.trim().toLowerCase();
+ $('catalog').innerHTML=DATA.cats.map((c,ci)=>{const its=c.items.map((t,ti)=>({t,ti})).filter(({t})=>!q||t.n.toLowerCase().includes(q)||c.c.toLowerCase().includes(q));if(!its.length)return'';
+  return `<details class="cat"${q||ci===0?' open':''}><summary>${esc(c.c)}<span style="color:var(--soft);font-weight:400">${c.items.length}</span></summary>${c.note?`<div class="it" style="font-size:12px;color:var(--soft);font-style:italic">${esc(c.note)}</div>`:''}`+its.map(({t,ti})=>{
+   const pr=t.lo==null?'<span class="pr q">Sur devis</span>':`<span class="pr">${t.lo===t.hi?eur(t.lo):eur(t.lo)+'–'+eur(t.hi)}${t.u?' / '+t.u:''}</span>`;
+   const lk='';
+   return `<div class="it"><span class="nm">${esc(t.n)}</span>${lk}${pr}<button class="btn sm" data-add="${ci}:${ti}" title="Ajouter au devis">+</button></div>`}).join('')+'</details>'}).join('')||'<p class="empty">Aucun soin trouvé.</p>'}
+$('q').addEventListener('input',drawCatalog);
+$('catalog').addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(!b)return;const [ci,ti]=b.dataset.add.split(':').map(Number);const t=DATA.cats[ci].items[ti];
+ const ex=st.lines.find(l=>l.ref===b.dataset.add&&!l.off);if(ex){ex.q++}else st.lines.push({ref:b.dataset.add,cat:DATA.cats[ci].c,n:t.n+(t.u?' (par '+t.u+')':''),q:1,p:t.lo??0,off:false});
+ render()});
+/* options */
+$('opts').innerHTML=OPTS.map(([k,n,u,p])=>`<div class="opt"><span>${esc(n)} <span style="color:var(--soft)">+${p} €/${u}</span></span><input type="number" min="0" value="0" data-opt="${k}"><span style="text-align:right;color:var(--soft)" id="ov_${k}"></span></div>`).join('');
+$('opts').addEventListener('input',e=>{const i=e.target.closest('[data-opt]');if(!i)return;st.opts[i.dataset.opt]=Math.max(0,+i.value||0);render()});
+/* bind simple fields */
+const F=[['pNom','nom'],['pTel','tel'],['pMail','mail'],['pPays','pays'],['dDate','date'],['dNum','num'],['dVal','val',1],['sForm','form'],['sPat','pat',1],['sAcc','acc',1],['sNuit','nuit',1],['rPct','rPct',1],['rEur','rEur',1],['note','note']];
+F.forEach(([id,k,num])=>$(id).addEventListener('input',()=>{st[k]=num?Math.max(0,+$(id).value||0):$(id).value;render()}));
+function fill(){F.forEach(([id,k])=>$(id).value=st[k]??'');document.querySelectorAll('[data-opt]').forEach(i=>i.value=st.opts[i.dataset.opt]||0)}
+/* lines editing */
+$('lines').addEventListener('input',e=>{const i=e.target;const r=i.closest('tr');if(!r||r.dataset.i==null)return;const l=st.lines[+r.dataset.i];
+ if(i.dataset.f==='n')l.n=i.value;if(i.dataset.f==='q')l.q=Math.max(0,+i.value||0);if(i.dataset.f==='p')l.p=Math.max(0,+String(i.value).replace(',','.')||0);if(i.dataset.f==='off')l.off=i.checked;
+ renderTotals()});
+$('lines').addEventListener('click',e=>{const b=e.target.closest('.x');if(!b)return;st.lines.splice(+b.closest('tr').dataset.i,1);render()});
+function stayLines(){const L=[];const f=FORM[st.form];
+ if(f){if(st.pat)L.push({n:f.n+' (5 nuits incluses)',q:st.pat,p:f.p,u:'patient'});if(st.acc)L.push({n:f.n+' – accompagnant (40 %)',q:st.acc,p:Math.round(f.p*0.4),u:'pers.'});
+  if(st.nuit)L.push({n:'Nuit supplémentaire ('+f.n.replace('Formule ','')+')',q:st.nuit*(st.pat+st.acc||1),p:f.nuit,u:'nuit'})}
+ OPTS.forEach(([k,n,u,p])=>{const q=st.opts[k]||0;if(q)L.push({n:n,q,p,u})});return L}
+function calc(){let soins=0,off=0;st.lines.forEach(l=>{const v=l.q*l.p;if(l.off)off+=v;else soins+=v});
+ const rem=Math.round(Math.min(soins,soins*(st.rPct||0)/100+(st.rEur||0)));const sej=stayLines().reduce((s,l)=>s+l.q*l.p,0);
+ return {soins,off,rem,sej,total:soins-rem+sej}}
+function render(){
+ const d=st.date?new Date(st.date+'T12:00'):new Date();const v=new Date(d);v.setDate(v.getDate()+(+st.val||30));
+ $('mHead').innerHTML=`N° <b>${esc(st.num)}</b><br>Date : ${d.toLocaleDateString('fr-FR')}<br>Valable jusqu'au ${v.toLocaleDateString('fr-FR')}`;
+ $('mPat').innerHTML=st.nom||st.tel||st.mail?`<b>${esc(st.nom)}</b><br>${esc(st.tel)}<br>${esc(st.mail)}<br>${esc(st.pays)}`:'<span style="color:var(--soft)">—</span>';
+ let h='';const groups=[...new Set(st.lines.map(l=>l.cat))];
+ if(st.lines.length){groups.forEach(g=>{h+=`<tr class="sec"><td colspan="5">${esc(g)}</td></tr>`;st.lines.forEach((l,i)=>{if(l.cat!==g)return;
+  h+=`<tr data-i="${i}"><td><input data-f="n" value="${esc(l.n)}"><label class="noprint" style="display:inline;font-size:11px;margin:0 0 0 4px"><input type="checkbox" data-f="off" ${l.off?'checked':''} style="width:auto"> offert</label>${l.off?'<span class="off"> · OFFERT</span>':''}</td><td class="n"><input class="n" data-f="q" type="number" min="0" value="${l.q}"></td><td class="n"><span style="display:inline-flex;align-items:center;gap:2px"><input class="n" data-f="p" type="number" min="0" step="1" value="${l.p}" style="width:80px"> €</span></td><td class="n" data-t>${l.off?'<span class="off">Offert</span>':eur(l.q*l.p)}</td><td><button class="x" title="Retirer">×</button></td></tr>`})})}
+ else h='<tr><td colspan="5" class="empty">Ajoutez des soins depuis la grille à gauche.</td></tr>';
+ const S=stayLines();if(S.length){h+=`<tr class="sec"><td colspan="5">Séjour et accompagnement</td></tr>`+S.map(l=>`<tr><td>${esc(l.n)}</td><td class="n">${l.q} <span style="color:var(--soft);font-size:11px">${esc(l.u)}</span></td><td class="n">${eur(l.p)}</td><td class="n">${eur(l.q*l.p)}</td><td></td></tr>`).join('')}
+ $('lines').innerHTML=h;
+ OPTS.forEach(([k,,,p])=>{const q=st.opts[k]||0;$('ov_'+k).textContent=q?eur(q*p):''});
+ renderTotals();
+ $('cond').innerHTML=(st.note?`<p><b>Note :</b> ${esc(st.note).replace(/\n/g,'<br>')}</p>`:'')+`<p><b>Conditions.</b> Devis établi d'après les informations transmises (radio panoramique). Le plan de traitement et le montant des soins sont confirmés par notre chirurgien lors de l'examen au cabinet, à votre arrivée à Tirana. Les soins sont réglés au cabinet selon le devis accepté ; le séjour et les suppléments sont facturés séparément par Le Fil d'Ariane. Montants en euros. Hors vols, sauf mention contraire.</p>`}
+function renderTotals(){const c=calc();
+ document.querySelectorAll('#lines tr[data-i]').forEach(r=>{const l=st.lines[+r.dataset.i];r.querySelector('[data-t]').innerHTML=l.off?'<span class="off">Offert</span>':(l.p?eur(l.q*l.p):'<span style="color:var(--soft);font-style:italic">À définir</span>')});
+ let h=`<div><span>Soins dentaires</span><b>${eur(c.soins)}</b></div>`;
+ if(c.off)h+=`<div><span>Soins offerts</span><span class="off">${eur(c.off)} offerts</span></div>`;
+ if(c.rem)h+=`<div><span>Remise</span><b>– ${eur(c.rem)}</b></div>`;
+ if(c.sej)h+=`<div><span>Séjour et accompagnement</span><b>${eur(c.sej)}</b></div>`;
+ h+=`<div class="g"><span>Total</span><span>${eur(c.total)}</span></div>`;$('tot').innerHTML=h;save()}
+/* session + API */
+let TOK=null;try{TOK=localStorage.getItem('fa_pro_tok')}catch(_){}
+const api=async(p,b)=>{const r=await fetch(API+p,{method:b?'POST':'GET',headers:{'Content-Type':'application/json',...(TOK?{Authorization:'Bearer '+TOK}:{})},body:b?JSON.stringify(b):undefined});let j={};try{j=await r.json()}catch(_){}if(r.status===401&&p!=='login'){logout();throw new Error('auth')}return {s:r.status,j}};
+function save(){try{localStorage.setItem('fa_pro_cur',JSON.stringify(st))}catch(_){}}
+async function drawSaved(){try{const {j}=await api('list');const a=j.items||[];$('saved').innerHTML=a.length?a.map(x=>`<li><span><b>${esc(x.num)}</b> · ${esc(x.patient||'sans nom')}</span><a class="btn sm" href="${API}d/${x.id}" target="_blank" rel="noopener">Ouvrir</a></li>`).join(''):'<li><span style="color:var(--soft)">Aucun devis envoyé.</span></li>'}catch(_){}}
+$('bNew').onclick=()=>{st=blank();fill();render()};
+$('bPrint').onclick=()=>{const t=document.title;document.title=(st.num+' '+(st.nom||'')).trim();window.print();setTimeout(()=>document.title=t,500)};
+$('bSend').onclick=async()=>{if(!st.lines.length){alertBox('Ajoutez au moins un soin.');return}if(!st.nom){alertBox('Indiquez le nom du patient.');return}
+ const b=$('bSend');b.disabled=true;b.textContent='Envoi…';
+ try{const {s,j}=await api('devis',{devis:{num:st.num,date:st.date,val:st.val,patient:{nom:st.nom,tel:st.tel,mail:st.mail,pays:st.pays},lines:st.lines,form:st.form,pat:st.pat,acc:st.acc,nuit:st.nuit,opts:st.opts,rPct:st.rPct,rEur:st.rEur,note:st.note}});
+  if(s===200){alertBox(`Devis ${esc(st.num)} enregistré et envoyé à Le Fil d'Ariane. <a href="${j.link}" target="_blank" rel="noopener">Voir le devis</a>`);drawSaved()}else alertBox('Envoi impossible ('+esc(j.error||s)+').')}catch(e){alertBox('Envoi impossible. Vérifiez la connexion.')}
+ b.disabled=false;b.textContent='Enregistrer et envoyer'};
+function alertBox(h){let d=$('flash');if(!d){d=document.createElement('div');d.id='flash';d.style.cssText='position:fixed;right:18px;bottom:18px;max-width:380px;background:#0b3d5c;color:#fff;padding:12px 16px;border-radius:12px;z-index:50;font-size:13.5px;box-shadow:0 8px 30px rgba(0,0,0,.2)';document.body.appendChild(d)}d.innerHTML=h+' <a href="#" style="color:#fff;margin-left:6px" onclick="this.parentNode.remove();return false">×</a>';d.querySelectorAll('a[target]').forEach(a=>a.style.color='#ffd4da')}
+function logout(){if(TOK)fetch(API+'logout',{headers:{Authorization:'Bearer '+TOK}}).catch(()=>{});TOK=null;try{localStorage.removeItem('fa_pro_tok')}catch(_){}$('app').hidden=true;$('auth').hidden=false}
+$('bOut').onclick=logout;
+async function start(){const {s,j}=await api('catalog');if(s!==200)return logout();DATA={cats:j.catalog};$('who').textContent=j.name;$('auth').hidden=true;$('app').hidden=false;
+ try{const c=JSON.parse(localStorage.getItem('fa_pro_cur')||'null');if(c&&c.lines)st=c}catch(_){}drawCatalog();drawSaved();fill();render()}
+const msg=t=>$('aMsg').innerHTML=t;
+$('toReg').onclick=()=>{$('fLogin').hidden=true;$('fReg').hidden=false;msg('')};$('toLog').onclick=()=>{$('fReg').hidden=true;$('fLogin').hidden=false;msg('')};
+$('bLogin').onclick=async()=>{msg('Connexion…');try{const {s,j}=await api('login',{email:$('aMail').value,password:$('aPw').value});
+ if(s===200){TOK=j.token;try{localStorage.setItem('fa_pro_tok',TOK)}catch(_){}msg('');start()}else msg(s===403?'Votre compte attend encore la validation de Le Fil d\'Ariane.':'E-mail ou mot de passe incorrect.')}catch(_){msg('Connexion impossible.')}};
+$('aPw').addEventListener('keydown',e=>{if(e.key==='Enter')$('bLogin').click()});
+$('bReg').onclick=async()=>{msg('Envoi de la demande…');try{const {s,j}=await api('register',{name:$('rName').value,email:$('rMail').value,password:$('rPw').value});
+ if(s===200){msg('Demande envoyée. Vous pourrez vous connecter dès que Le Fil d\'Ariane aura validé votre accès.');$('fReg').hidden=true;$('fLogin').hidden=false;$('aMail').value=$('rMail').value}
+ else msg(s===409?'Ce compte existe déjà : connectez-vous.':'Vérifiez le nom, l\'e-mail et le mot de passe (8 caractères minimum).')}catch(_){msg('Envoi impossible.')}};
+if(TOK)start().catch(()=>logout());
+
+</script>
+</body>
+</html>
