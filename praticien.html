@@ -103,6 +103,9 @@ table.d input.n{text-align:right}
 }
 body:not(.app) #mbar{display:none!important}
 @media print{#mbar{display:none!important}body.app{padding-bottom:0}}
+.ck{display:flex!important;align-items:center;gap:8px;font-weight:500!important;margin:10px 0 2px!important;cursor:pointer}.ck input{width:auto!important;margin:0}
+tr.gift td{color:#1b8a4b}tr.gift td.n{font-weight:700}.tot .eco{background:#e9f7ef;color:#1b6b3c;border-radius:8px;padding:8px 10px!important;margin-top:6px;border:0!important;font-weight:700}
+.hint{background:#eef6fb;border:1px solid #b9d7ea;border-radius:10px;padding:9px 12px;font-size:12.5px;margin-top:10px;color:#0b3d5c}
 </style>
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"></head>
 <body>
@@ -142,23 +145,30 @@ body:not(.app) #mbar{display:none!important}
     <div class="panel">
       <h3>Séjour et accompagnement</h3>
       <div class="g2">
-        <div><label>Formule</label><select id="sForm"><option value="">Aucune</option><option value="ess">Essentiel – 290 €</option><option value="conf">Confort – 490 €</option><option value="prem">Premium – 890 €</option></select></div>
-        <div><label>Patients</label><input type="number" id="sPat" value="1" min="0"></div>
+        <div><label>Nombre de séances (séjours)</label><select id="sSe"><option value="1">1 séance</option><option value="2">2 séances</option><option value="3">3 séances</option></select></div>
+        <div><label>Accompagnants</label><input type="number" id="sAcc" value="0" min="0"></div>
       </div>
-      <div class="g2">
-        <div><label>Accompagnants (40 %)</label><input type="number" id="sAcc" value="0" min="0"></div>
-        <div hidden><label>Nuits supplémentaires</label><input type="number" id="sNuit" value="0" min="0"></div>
+      <label class="ck"><input type="checkbox" id="sVol"> Billet d'avion aller-retour (1re séance)</label>
+      <div class="g2" id="volBox"><div><label>Prix du billet par personne (€)</label><input type="number" id="sVolPrix" value="150" min="0" step="1"></div><div></div></div>
+      <label>Formule</label><select id="sForm"><option value="">Sans formule (services à la carte)</option><option value="ess">Essentiel – 290 € / séance</option><option value="conf">Confort – 490 € / séance</option><option value="prem">Premium – 890 € / séance</option></select>
+      <div id="carte">
+        <label class="ck"><input type="checkbox" id="sHotel"> Hôtel partenaire, chambre pour 2 – 50 € / nuit (4 nuits par séance)</label>
+        <label class="ck"><input type="checkbox" id="sInterp"> Interprète au cabinet – 90 € / séance</label>
       </div>
+      <label class="ck"><input type="checkbox" id="sTransf" checked> Transferts aéroport ⇄ hôtel – 15 € / trajet</label>
+      <div class="g2"><div><label>Trajets hôtel ⇄ clinique (15 € / trajet)</label><input type="number" id="sTraj" value="0" min="0"></div><div></div></div>
       <label style="margin-top:10px">Options (quantité)</label>
       <div id="opts"></div>
     </div>
     <div class="panel">
       <h3>Remise et notes</h3>
-      <div class="g2">
-        <div><label>Remise sur les soins (%)</label><input type="number" id="rPct" value="0" min="0" max="100" step="0.5"></div>
-        <div><label>Remise fixe (€)</label><input type="number" id="rEur" value="0" min="0" step="1"></div>
-      </div>
+      <label>Remise globale sur les soins (%, 10 % maximum)</label><input type="number" id="rPct" value="0" min="0" max="10" step="0.5">
+      <div id="rWarn" style="display:none;background:#fff4e5;border:1px solid #e9a23b;color:#8a5a00;border-radius:10px;padding:9px 12px;font-size:13px;margin-top:8px"></div>
       <label>Note sur le devis (visible par le patient)</label><textarea id="note" placeholder="Ex. : plan établi d'après la radio panoramique du 10/12/2026."></textarea>
+    </div>
+    <div class="panel">
+      <h3>Tarifs séjour et avantages</h3>
+      <div id="tarifs" style="font-size:13px;line-height:1.55"></div>
     </div>
     <div class="panel">
       <h3>Mes devis envoyés</h3>
@@ -178,7 +188,7 @@ body:not(.app) #mbar{display:none!important}
       </div>
       <div class="tblw"><table class="d">
         <thead><tr><th style="width:52%">Désignation</th><th class="n" style="width:10%">Qté</th><th class="n" style="width:16%">Prix unit.</th><th class="n" style="width:17%">Total</th><th style="width:5%"></th></tr></thead>
-        <tbody id="lines"></tbody>
+        <tbody id="lines"></tbody><tbody id="gifts"></tbody>
       </table></div>
       <div class="tot" id="tot"></div>
       <div class="cond" id="cond"></div>
@@ -191,14 +201,47 @@ body:not(.app) #mbar{display:none!important}
 </div>
 <script>
 let DATA={cats:[]};const API='https://fil-ariane-chat.lelakrori.workers.dev/pro/';
-const FORM={ess:{n:'Formule Essentiel',p:290,nuit:60},conf:{n:'Formule Confort',p:490,nuit:95},prem:{n:'Formule Premium',p:890,nuit:145}};
-const OPTS=[['vol','Réservation du vol par nos soins','pers.',40],['bag','Bagage en soute','pers.',50],['h4','Surclassement hôtel 4★','nuit',35],['h5','Surclassement hôtel 5★','nuit',85],['chauf','Chauffeur privé','jour',70],['demi','Demi-pension','jour/pers.',25],['diner','Dîner gastronomique albanais','pers.',45],['kruje','Excursion Krujë (demi-journée)','pers.',45],['berat','Excursion Berat (journée)','pers.',75],['riv','Riviera albanaise et Ksamil (2 jours)','pers.',190]];
+/* Tarifs séjour Le Fil d'Ariane et calcul du devis (partagé : page praticien + serveur) */
+const SEJ = {
+  vol: 150, hotel: 50, nuits: 4, transf: 15, interp: 90, s1: 3000, s2: 5000, remMax: 10,
+  form: {
+    ess: { n: 'Formule Essentiel', p: 290, h: 200, inc: 'hôtel 3★, 4 nuits (chambre pour 2) et interprète au cabinet' },
+    conf: { n: 'Formule Confort', p: 490, h: 200, inc: 'hôtel 4★, 4 nuits (chambre pour 2), interprète au cabinet et tour de Tirana avec guide' },
+    prem: { n: 'Formule Premium', p: 890, h: 200, inc: 'hôtel 5★, 4 nuits (chambre pour 2), interprète au cabinet, tour de Tirana, excursion à Krujë et dîner albanais pour 2, réservation du vol' }
+  },
+  opts: [['volres', 'Réservation du vol par nos soins', 'pers.', 40], ['bag', 'Bagage en soute', 'pers.', 50], ['diner', 'Dîner traditionnel albanais', 'pers.', 45], ['kruje', 'Excursion à Krujë (demi-journée)', 'pers.', 45], ['berat', 'Excursion à Berat (journée)', 'pers.', 75], ['riv', 'Riviera albanaise et Ksamil (2 jours)', 'pers.', 190]]
+};
+function devisCalc(d) {
+  let soins = 0, off = 0;
+  (d.lines || []).forEach(l => { const v = (+l.q || 0) * (+l.p || 0); if (l.off) off += v; else soins += v; });
+  const g = Math.min(SEJ.remMax, Math.max(0, +d.rPct || 0)), rem = Math.round(soins * g / 100), net = soins - rem;
+  const se = Math.min(3, Math.max(1, Math.round(+d.seances || 1))), pax = 1 + Math.max(0, Math.round(+d.acc || 0));
+  const p1 = net >= SEJ.s1, p2 = net >= SEJ.s2, stay = [], gift = [];
+  if (d.vol) { const pv = Math.max(0, +d.volPrix || 0); stay.push({ n: "Billet d'avion aller-retour, 1re séance", q: pax, p: pv, u: 'pers.' }); if (p1 && pv) gift.push({ n: "Billet d'avion du patient offert (jusqu'à 150 €, 1re séance)", v: Math.min(pv, SEJ.vol) }); }
+  const f = SEJ.form[d.form];
+  if (f) { stay.push({ n: f.n + ' : ' + f.inc, q: se, p: f.p, u: 'séance' }); if (p2) gift.push({ n: 'Hébergement offert (4 nuits × 50 €, par séance)', v: f.h * se }); }
+  else {
+    if (d.hotel) { stay.push({ n: 'Hôtel partenaire, chambre pour 2 personnes (4 nuits par séance)', q: SEJ.nuits * se, p: SEJ.hotel, u: 'nuit' }); if (p2) gift.push({ n: 'Hébergement offert (jusqu\'à 50 € la nuit)', v: SEJ.nuits * se * SEJ.hotel }); }
+    if (d.interp) stay.push({ n: 'Interprète au cabinet', q: se, p: SEJ.interp, u: 'séance' });
+  }
+  if (d.transf !== false) { stay.push({ n: 'Transferts aéroport ⇄ hôtel (aller et retour)', q: 2 * se, p: SEJ.transf, u: 'trajet' }); if (p2) gift.push({ n: 'Transferts aéroport ⇄ hôtel offerts', v: 2 * se * SEJ.transf }); }
+  const tc = Math.max(0, Math.round(+d.trajets || 0));
+  if (tc) { stay.push({ n: 'Trajets hôtel ⇄ clinique', q: tc, p: SEJ.transf, u: 'trajet' }); if (p2) gift.push({ n: 'Trajets hôtel ⇄ clinique offerts', v: tc * SEJ.transf }); }
+  SEJ.opts.forEach(([k, n, u, p]) => { const q = Math.max(0, +((d.opts || {})[k]) || 0); if (q) stay.push({ n, q, p, u }); });
+  const sej = stay.reduce((s, l) => s + l.q * l.p, 0), offerts = gift.reduce((s, x) => s + x.v, 0);
+  const avant = soins + sej, total = net + sej - offerts, eco = rem + offerts + off;
+  const next = !p1 ? { s: SEJ.s1, manque: SEJ.s1 - net, txt: "billet d'avion offert" } : !p2 ? { s: SEJ.s2, manque: SEJ.s2 - net, txt: 'hébergement et transferts offerts' } : null;
+  const perdu = [];
+  if (rem) { if (soins >= SEJ.s1 && !p1) perdu.push("le billet d'avion offert"); if (soins >= SEJ.s2 && !p2) perdu.push("l'hébergement et les transferts offerts"); }
+  return { soins, off, g, rem, net, se, pax, stay, gift, sej, offerts, avant, total, eco, next, perdu, p1, p2 };
+}
+
 const $=id=>document.getElementById(id);
 const eur=v=>(Math.round(v*100)/100).toLocaleString('fr-FR',{minimumFractionDigits:0,maximumFractionDigits:2})+' €';
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let st;
 function blank(){const d=new Date();const p=n=>String(n).padStart(2,'0');
- return {id:'d'+Date.now(),num:`FA-${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}`,date:d.toISOString().slice(0,10),val:30,nom:'',tel:'',mail:'',pays:'France',lines:[],form:'',pat:1,acc:0,nuit:0,opts:{},rPct:0,rEur:0,note:''}}
+ return {id:'d'+Date.now(),num:`FA-${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}`,date:d.toISOString().slice(0,10),val:30,nom:'',tel:'',mail:'',pays:'France',lines:[],form:'',seances:1,acc:0,vol:false,volPrix:150,hotel:false,interp:false,transf:true,trajets:0,opts:{},rPct:0,note:''}}
 st=blank();
 /* catalogue */
 function drawCatalog(){const q=$('q').value.trim().toLowerCase();
@@ -212,24 +255,20 @@ $('catalog').addEventListener('click',e=>{const b=e.target.closest('[data-add]')
  const ex=st.lines.find(l=>l.ref===b.dataset.add&&!l.off);if(ex){ex.q++}else st.lines.push({ref:b.dataset.add,cat:DATA.cats[ci].c,n:t.n+(t.u?' (par '+t.u+')':''),q:1,p:t.lo??0,off:false});
  render()});
 /* options */
-$('opts').innerHTML=OPTS.map(([k,n,u,p])=>`<div class="opt"><span>${esc(n)} <span style="color:var(--soft)">+${p} €/${u}</span></span><input type="number" min="0" value="0" data-opt="${k}"><span style="text-align:right;color:var(--soft)" id="ov_${k}"></span></div>`).join('');
+$('opts').innerHTML=SEJ.opts.map(([k,n,u,p])=>`<div class="opt"><span>${esc(n)} <span style="color:var(--soft)">+${p} €/${u}</span></span><input type="number" min="0" value="0" data-opt="${k}"><span style="text-align:right;color:var(--soft)" id="ov_${k}"></span></div>`).join('');
 $('opts').addEventListener('input',e=>{const i=e.target.closest('[data-opt]');if(!i)return;st.opts[i.dataset.opt]=Math.max(0,+i.value||0);render()});
 /* bind simple fields */
-const F=[['pNom','nom'],['pTel','tel'],['pMail','mail'],['pPays','pays'],['dDate','date'],['dNum','num'],['dVal','val',1],['sForm','form'],['sPat','pat',1],['sAcc','acc',1],['sNuit','nuit',1],['rPct','rPct',1],['rEur','rEur',1],['note','note']];
-F.forEach(([id,k,num])=>$(id).addEventListener('input',()=>{st[k]=num?Math.max(0,+$(id).value||0):$(id).value;render()}));
-function fill(){F.forEach(([id,k])=>$(id).value=st[k]??'');document.querySelectorAll('[data-opt]').forEach(i=>i.value=st.opts[i.dataset.opt]||0)}
+const F=[['pNom','nom'],['pTel','tel'],['pMail','mail'],['pPays','pays'],['dDate','date'],['dNum','num'],['dVal','val',1],['sForm','form'],['sSe','seances',1],['sAcc','acc',1],['sVolPrix','volPrix',1],['sTraj','trajets',1],['rPct','rPct',1],['note','note']];
+const CK=[['sVol','vol'],['sHotel','hotel'],['sInterp','interp'],['sTransf','transf']];
+F.forEach(([id,k,num])=>{const ev=$(id).tagName==='SELECT'?'change':'input';$(id).addEventListener(ev,()=>{st[k]=num?Math.max(0,+$(id).value||0):$(id).value;if(k==='rPct'&&st.rPct>SEJ.remMax){st.rPct=SEJ.remMax;$(id).value=SEJ.remMax}render()})});
+CK.forEach(([id,k])=>$(id).addEventListener('change',()=>{st[k]=$(id).checked;render()}));
+function fill(){F.forEach(([id,k])=>$(id).value=st[k]??'');CK.forEach(([id,k])=>$(id).checked=k==='transf'?st[k]!==false:!!st[k]);document.querySelectorAll('[data-opt]').forEach(i=>i.value=st.opts[i.dataset.opt]||0)}
 /* lines editing */
 $('lines').addEventListener('input',e=>{const i=e.target;const r=i.closest('tr');if(!r||r.dataset.i==null)return;const l=st.lines[+r.dataset.i];
  if(i.dataset.f==='n')l.n=i.value;if(i.dataset.f==='q')l.q=Math.max(0,+i.value||0);if(i.dataset.f==='p')l.p=Math.max(0,+String(i.value).replace(',','.')||0);if(i.dataset.f==='off')l.off=i.checked;
  renderTotals()});
 $('lines').addEventListener('click',e=>{const b=e.target.closest('.x');if(!b)return;st.lines.splice(+b.closest('tr').dataset.i,1);render()});
-function stayLines(){const L=[];const f=FORM[st.form];
- if(f){if(st.pat)L.push({n:f.n+' (5 jours, 4 nuits)',q:st.pat,p:f.p,u:'patient'});if(st.acc)L.push({n:f.n+' – accompagnant (40 %)',q:st.acc,p:Math.round(f.p*0.4),u:'pers.'});
-  if(st.nuit)L.push({n:'Nuit supplémentaire ('+f.n.replace('Formule ','')+')',q:st.nuit*(st.pat+st.acc||1),p:f.nuit,u:'nuit'})}
- OPTS.forEach(([k,n,u,p])=>{const q=st.opts[k]||0;if(q)L.push({n:n,q,p,u})});return L}
-function calc(){let soins=0,off=0;st.lines.forEach(l=>{const v=l.q*l.p;if(l.off)off+=v;else soins+=v});
- const rem=Math.round(Math.min(soins,soins*(st.rPct||0)/100+(st.rEur||0)));const sej=stayLines().reduce((s,l)=>s+l.q*l.p,0);
- return {soins,off,rem,sej,total:soins-rem+sej}}
+function calc(){return devisCalc(st)}
 function render(){
  const d=st.date?new Date(st.date+'T12:00'):new Date();const v=new Date(d);v.setDate(v.getDate()+(+st.val||30));
  $('mHead').innerHTML=`N° <b>${esc(st.num)}</b><br>Date : ${d.toLocaleDateString('fr-FR')}<br>Valable jusqu'au ${v.toLocaleDateString('fr-FR')}`;
@@ -238,18 +277,26 @@ function render(){
  if(st.lines.length){groups.forEach(g=>{h+=`<tr class="sec"><td colspan="5">${esc(g)}</td></tr>`;st.lines.forEach((l,i)=>{if(l.cat!==g)return;
   h+=`<tr data-i="${i}"><td><input data-f="n" value="${esc(l.n)}"><label class="noprint" style="display:inline;font-size:11px;margin:0 0 0 4px"><input type="checkbox" data-f="off" ${l.off?'checked':''} style="width:auto"> offert</label>${l.off?'<span class="off"> · OFFERT</span>':''}</td><td class="n"><input class="n" data-f="q" type="number" min="0" value="${l.q}"></td><td class="n"><span style="display:inline-flex;align-items:center;gap:2px"><input class="n" data-f="p" type="number" min="0" step="1" value="${l.p}" style="width:80px"> €</span></td><td class="n" data-t>${l.off?'<span class="off">Offert</span>':eur(l.q*l.p)}</td><td><button class="x" title="Retirer">×</button></td></tr>`})})}
  else h='<tr><td colspan="5" class="empty">Ajoutez des soins depuis la grille à gauche.</td></tr>';
- const S=stayLines();if(S.length){h+=`<tr class="sec"><td colspan="5">Séjour et accompagnement</td></tr>`+S.map(l=>`<tr><td>${esc(l.n)}</td><td class="n">${l.q} <span style="color:var(--soft);font-size:11px">${esc(l.u)}</span></td><td class="n">${eur(l.p)}</td><td class="n">${eur(l.q*l.p)}</td><td></td></tr>`).join('')}
+ const C0=calc(),S=C0.stay;if(S.length){h+=`<tr class="sec"><td colspan="5">Séjour et accompagnement</td></tr>`+S.map(l=>`<tr><td>${esc(l.n)}</td><td class="n">${l.q} <span style="color:var(--soft);font-size:11px">${esc(l.u)}</span></td><td class="n">${eur(l.p)}</td><td class="n">${eur(l.q*l.p)}</td><td></td></tr>`).join('')}
  $('lines').innerHTML=h;
- OPTS.forEach(([k,,,p])=>{const q=st.opts[k]||0;$('ov_'+k).textContent=q?eur(q*p):''});
+ SEJ.opts.forEach(([k,,,p])=>{const q=st.opts[k]||0;$('ov_'+k).textContent=q?eur(q*p):''});
+ $('volBox').style.display=st.vol?'':'none';$('carte').style.display=st.form?'none':'';
  renderTotals();
- $('cond').innerHTML=(st.note?`<p><b>Note :</b> ${esc(st.note).replace(/\n/g,'<br>')}</p>`:'')+`<p><b>Conditions.</b> Devis établi d'après les informations transmises (radio panoramique). Le plan de traitement et le montant des soins sont confirmés par notre chirurgien lors de l'examen au cabinet, à votre arrivée à Tirana. Les soins sont réglés au cabinet selon le devis accepté ; le séjour et les suppléments sont facturés séparément par Le Fil d'Ariane. Montants en euros. Hors vols, sauf mention contraire.</p>`}
+ $('cond').innerHTML=(st.note?`<p><b>Note :</b> ${esc(st.note).replace(/\n/g,'<br>')}</p>`:'')+`<p><b>Conditions.</b> Devis établi d'après les informations transmises (radio panoramique). Le plan de traitement et le montant des soins sont confirmés par notre chirurgien lors de l'examen au cabinet, à votre arrivée à Tirana. Les soins sont réglés au cabinet selon le devis accepté ; le séjour et les suppléments sont facturés séparément par Le Fil d'Ariane. Montants en euros.</p><p><b>Avantages selon le montant des soins.</b> Dès 3 000 € : billet d'avion du patient pour la 1re séance offert, jusqu'à 150 €. Dès 5 000 € : en plus, hébergement pour 2 personnes offert jusqu'à 50 € la nuit (4 nuits par séance), transferts aéroport ⇄ hôtel et trajets hôtel ⇄ clinique offerts, pour toutes les séances. Les avantages sont calculés sur le montant des soins après remise. Les frais des accompagnants (vol, repas, visites) restent à leur charge. Séjour de 5 jours et 4 nuits.</p>`}
 function renderTotals(){const c=calc();
  document.querySelectorAll('#lines tr[data-i]').forEach(r=>{const l=st.lines[+r.dataset.i];r.querySelector('[data-t]').innerHTML=l.off?'<span class="off">Offert</span>':(l.p?eur(l.q*l.p):'<span style="color:var(--soft);font-style:italic">À définir</span>')});
+ const gb=$('gifts');if(gb)gb.innerHTML=c.gift.length?`<tr class="sec"><td colspan="5">Avantages offerts</td></tr>`+c.gift.map(x=>`<tr class="gift"><td>${esc(x.n)}</td><td></td><td></td><td class="n">– ${eur(x.v)}</td><td></td></tr>`).join(''):'';
  let h=`<div><span>Soins dentaires</span><b>${eur(c.soins)}</b></div>`;
  if(c.off)h+=`<div><span>Soins offerts</span><span class="off">${eur(c.off)} offerts</span></div>`;
- if(c.rem)h+=`<div><span>Remise</span><b>– ${eur(c.rem)}</b></div>`;
+ if(c.rem)h+=`<div><span>Remise ${String(c.g).replace('.',',')} %</span><b>– ${eur(c.rem)}</b></div>`;
  if(c.sej)h+=`<div><span>Séjour et accompagnement</span><b>${eur(c.sej)}</b></div>`;
- h+=`<div class="g"><span>Total</span><span>${eur(c.total)}</span></div>`;$('tot').innerHTML=h;const mt=$('mTot');if(mt)mt.textContent=eur(c.total);save()}
+ if(c.offerts)h+=`<div><span>Avantages offerts</span><b class="off">– ${eur(c.offerts)}</b></div>`;
+ h+=`<div class="g"><span>Total à payer</span><span>${eur(c.total)}</span></div>`;
+ if(c.eco)h+=`<div class="eco"><span>Vous économisez</span><span>${eur(c.eco)}</span></div>`;
+ $('tot').innerHTML=h;const mt=$('mTot');if(mt)mt.textContent=eur(c.total);
+ const w=$('rWarn');if(w){if(c.perdu.length){w.style.display='block';w.innerHTML='<b>Attention :</b> avec cette remise, les soins passent à '+eur(c.net)+' et le patient perd '+c.perdu.join(' et ')+'.'}else w.style.display='none'}
+ const t=$('tarifs');if(t)t.innerHTML=`<b>Tarifs séjour</b> (séjour de 5 jours, 4 nuits)<br>Billet d'avion aller-retour : prix réel · Hôtel partenaire, chambre pour 2 : 50 € / nuit · Transfert aéroport ⇄ hôtel : 15 € / trajet · Trajet hôtel ⇄ clinique : 15 € / trajet · Interprète au cabinet : 90 € / séance<br>Formules par séance : Essentiel 290 € · Confort 490 € · Premium 890 €<br><br><b>Avantages automatiques</b> (sur les soins après remise)<br>Dès 3 000 € : billet d'avion du patient offert jusqu'à 150 € (1re séance)<br>Dès 5 000 € : + hébergement offert jusqu'à 50 € / nuit, transferts et trajets hôtel ⇄ clinique offerts, pour toutes les séances<br>Remise globale : 10 % maximum.`+(c.next&&c.soins?`<div class="hint">Soins après remise : <b>${eur(c.net)}</b>. Encore <b>${eur(c.next.manque)}</b> pour débloquer : ${c.next.txt}.</div>`:(c.p2?`<div class="hint">Tous les avantages sont débloqués.</div>`:''));
+ save()}
 /* session + API */
 let TOK=null;try{TOK=localStorage.getItem('fa_pro_tok')}catch(_){}
 const api=async(p,b)=>{const r=await fetch(API+p,{method:b?'POST':'GET',headers:{'Content-Type':'application/json',...(TOK?{Authorization:'Bearer '+TOK}:{})},body:b?JSON.stringify(b):undefined});let j={};try{j=await r.json()}catch(_){}if(r.status===401&&p!=='login'){logout();throw new Error('auth')}return {s:r.status,j}};
@@ -265,7 +312,7 @@ $('bSend').onclick=async()=>{
  $('pWarn').style.display='none';
  if(!st.lines.length){alertBox('<b>Attention :</b> ajoutez au moins un soin au devis.',true);return}
  const b=$('bSend');b.disabled=true;b.textContent='Envoi…';
- try{const {s,j}=await api('devis',{devis:{num:st.num,date:st.date,val:st.val,patient:{nom:st.nom,tel:st.tel,mail:st.mail,pays:st.pays},lines:st.lines,form:st.form,pat:st.pat,acc:st.acc,nuit:st.nuit,opts:st.opts,rPct:st.rPct,rEur:st.rEur,note:st.note}});
+ try{const {s,j}=await api('devis',{devis:{num:st.num,date:st.date,val:st.val,patient:{nom:st.nom,tel:st.tel,mail:st.mail,pays:st.pays},lines:st.lines,form:st.form,seances:st.seances,acc:st.acc,vol:st.vol,volPrix:st.volPrix,hotel:st.hotel,interp:st.interp,transf:st.transf,trajets:st.trajets,opts:st.opts,rPct:st.rPct,note:st.note}});
   if(s===200){alertBox(`Devis ${esc(st.num)} enregistré et envoyé à Le Fil d'Ariane. <a href="${j.link}" target="_blank" rel="noopener">Voir le devis</a>`);drawSaved()}else alertBox('Envoi impossible ('+esc(j.error||s)+').')}catch(e){alertBox('Envoi impossible. Vérifiez la connexion.')}
  b.disabled=false;b.textContent='Enregistrer et envoyer'};
 function alertBox(h,warn){let d=$('flash');if(!d){d=document.createElement('div');d.id='flash';d.style.cssText='position:fixed;right:18px;bottom:18px;max-width:380px;background:#0b3d5c;color:#fff;padding:12px 16px;border-radius:12px;z-index:50;font-size:13.5px;box-shadow:0 8px 30px rgba(0,0,0,.2)';document.body.appendChild(d)}d.style.background=warn?'#d0142c':'#0b3d5c';d.innerHTML=h+' <a href="#" style="color:#fff;margin-left:6px" onclick="this.parentNode.remove();return false">×</a>';d.querySelectorAll('a[target]').forEach(a=>a.style.color='#ffd4da')}

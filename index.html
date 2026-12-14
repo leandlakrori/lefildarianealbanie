@@ -300,9 +300,9 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);fl
 <style>.sf-h{font-size:26px;margin:34px 0 6px}.sf-h+.lead{margin-top:6px}.sf-h.sp{margin-top:56px}#services .plans{margin-top:22px}</style><section class="band page" id="services"><div class="wrap">
   <h2>Services et formules</h2>
   <h3 class="sf-h">Trois formules d'accompagnement</h3>
-  <p class="lead">Hors soins dentaires et hors vol, par patient. Les accompagnants peuvent être ajoutés dans le configurateur.</p>
+  <p class="lead">Par séance (5 jours, 4 nuits), hors soins dentaires et hors vol. Chambre pour 2 : votre accompagnant partage votre chambre. Dès 5 000 € de soins, l'hébergement offert (200 € par séance) est déduit de la formule.</p>
   <div class="plans" id="plans"></div>
-  <style>.offre{margin-top:28px;border:2px solid var(--red);border-radius:18px;padding:24px 26px;background:color-mix(in srgb,var(--red) 5%,var(--card))}.offre .otag{display:inline-block;background:var(--red);color:#fff;font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;margin-bottom:10px}.offre h3{font-size:22px}.offre .og{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:8px 0 12px}.offre .og>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.offre .og b{font-size:18px;color:var(--red)}.offre .og p{margin:.3em 0 0}.offre .on{font-size:14px;color:var(--soft);margin:0}@media(max-width:700px){.offre .og{grid-template-columns:1fr}}button[data-k=nights]{display:none}</style><div class="offre"><span class="otag">Offre voyage</span><h3>Votre voyage offert selon votre plan de traitement</h3><div class="og"><div><b>Dès 3 000 € de soins</b><p>Votre billet d'avion aller-retour pour le premier séjour est pris en charge, jusqu'à 150 €.</p></div><div><b>Dès 5 000 € de soins</b><p>Billet d'avion jusqu'à 150 €, plus 4 nuits d'hôtel (séjour de 5 jours) pour le premier séjour, jusqu'à 50 € la nuit.</p></div></div><p class="on">Montant des soins dentaires du devis accepté. Offre réservée au patient : vous pouvez venir accompagné, les frais de votre accompagnant (vol, hôtel, repas, visites) restent à sa charge.</p></div>
+  <style>.offre{margin-top:28px;border:2px solid var(--red);border-radius:18px;padding:24px 26px;background:color-mix(in srgb,var(--red) 5%,var(--card))}.offre .otag{display:inline-block;background:var(--red);color:#fff;font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;margin-bottom:10px}.offre h3{font-size:22px}.offre .og{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:8px 0 12px}.offre .og>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.offre .og b{font-size:18px;color:var(--red)}.offre .og p{margin:.3em 0 0}.offre .on{font-size:14px;color:var(--soft);margin:0}@media(max-width:700px){.offre .og{grid-template-columns:1fr}}button[data-k=nights]{display:none}</style><div class="offre"><span class="otag">Offre voyage</span><h3>Votre voyage offert selon votre plan de traitement</h3><div class="og"><div><b>Dès 3 000 € de soins</b><p>Votre billet d'avion aller-retour pour la première séance est pris en charge, jusqu'à 150 €.</p></div><div><b>Dès 5 000 € de soins</b><p>En plus : hébergement pour 2 personnes jusqu'à 50 € la nuit (4 nuits par séance), transferts aéroport ⇄ hôtel et trajets hôtel ⇄ clinique offerts, pour toutes les séances.</p></div></div><p class="on">Calculé sur le montant des soins dentaires du devis accepté, après remise éventuelle. Les avantages apparaissent directement sur votre devis. Les frais de votre accompagnant (vol, repas, visites) restent à sa charge.</p></div>
 
   <h3 class="sf-h sp">Tous les services, réunis en un séjour</h3>
   <p class="lead">Chaque section précise ce qui est compris dans l'accompagnement et ce qui est proposé <b>en supplément</b>.</p>
@@ -739,20 +739,20 @@ document.getElementById('paysSel').innerHTML=popts;document.getElementById('c-pa
 
 /* services */
 const svcs=[
- ['plane','Billet d\'avion','Vols directs ou avec escale depuis votre pays vers l\'aéroport de Tirana, choisis selon vos rendez-vous.',[['Conseil sur les vols et les dates',0],['Réservation par nos soins','+ 40 € / pers.'],['Bagage soute ajouté','+ 50 € / pers.']]],
- ['hotel','Hôtel','Hôtels sélectionnés à quelques minutes du cabinet, au calme, avec petit-déjeuner.',[['Hôtel standard 3★',0],['Hôtel confort 4★','+ 35 € / nuit'],['Hôtel premium 5★','+ 85 € / nuit']]],
- ['car','Transport','Tous les trajets utiles du séjour, sans avoir à négocier un taxi.',[['Aéroport ⇄ hôtel',0],['Hôtel ⇄ cabinet à chaque séance',0],['Chauffeur privé à la journée','+ 70 € / jour']]],
- ['tooth','Soins dentaires','Budo Dental Studio, Tirana. Consultation, imagerie, implants, couronnes, facettes, réhabilitations.',[['Accompagnement et interprète au cabinet',0],['Plan de traitement écrit en français',0],['Soins','Sur devis']]],
+ ['plane','Billet d\'avion','Vols directs ou avec escale depuis votre pays vers l\'aéroport de Tirana, choisis selon vos rendez-vous. Remboursé à hauteur de 150 € dès 3 000 € de soins.',[['Conseil sur les vols et les dates',0],['Réservation par nos soins','+ 40 € / pers.'],['Bagage soute ajouté','+ 50 € / pers.']]],
+ ['hotel','Hôtel','Hôtels sélectionnés à quelques minutes du cabinet, au calme, avec petit-déjeuner. Offert dès 5 000 € de soins (50 € la nuit maximum).',[['Hôtel 3★, chambre pour 2','50 € / nuit'],['Hôtel confort 4★','+ 35 € / nuit'],['Hôtel premium 5★','+ 85 € / nuit']]],
+ ['car','Transport','Tous les trajets utiles du séjour, sans avoir à négocier un taxi. Offerts dès 5 000 € de soins.',[['Aéroport ⇄ hôtel','15 € / trajet'],['Hôtel ⇄ cabinet','15 € / trajet'],['Chauffeur privé à la journée','+ 70 € / jour']]],
+ ['tooth','Soins dentaires','Budo Dental Studio, Tirana. Consultation, imagerie, implants, couronnes, facettes, réhabilitations.',[['Interprète au cabinet','90 € / séance'],['Plan de traitement écrit en français',0],['Soins','Sur devis']]],
  ['food','Restaurants','Adresses testées, adaptées aussi aux repas mous après une intervention.',[['Carnet d\'adresses francophone',0],['Demi-pension restaurants partenaires','+ 25 € / jour / pers.'],['Dîner gastronomique albanais','+ 45 € / pers.']]],
  ['map','Visites touristiques','Entre deux séances, découvrez l\'Albanie avec un guide francophone.',[['Tour de Tirana à pied',0],['Krujë et son bazar, demi-journée','+ 45 € / pers.'],['Berat, ville aux mille fenêtres','+ 75 € / pers.'],['Riviera albanaise et Ksamil, 2 jours','+ 190 € / pers.']]]];
 document.getElementById('svc').innerHTML=svcs.map(([i,t,p,l])=>`<article><div class="ic">${svg(i)}</div><h3>${t}</h3><p style="font-size:15px;color:var(--soft)">${p}</p><ul>${l.map(([a,v])=>`<li><span>${a}</span>${v===0?'<span class="tag in">Inclus</span>':`<span class="tag plus">${v}</span>`}</li>`).join('')}</ul></article>`).join('');
 
 /* formules */
 const plans=[
- {id:'ess',n:'Essentiel',p:290,d:['Coordination du dossier en français','Transferts aéroport ⇄ hôtel','Accompagnement et interprète au cabinet','Hôtel standard 3★ (5 jours, 4 nuits)','Assistance téléphonique 7j/7 pendant votre séjour et la semaine suivant votre départ']},
- {id:'conf',n:'Confort',p:490,best:1,d:['Tout l\'Essentiel','Hôtel confort 4★ (5 jours, 4 nuits)','Trajets hôtel ⇄ cabinet','Demi-pension restaurants partenaires','Tour de Tirana avec guide']},
- {id:'prem',n:'Premium',p:890,d:['Tout le Confort','Hôtel premium 5★ (5 jours, 4 nuits)','Chauffeur privé pendant tout le séjour','Réservation du vol incluse','Excursion à Krujë incluse']}];
-document.getElementById('plans').innerHTML=plans.map(x=>`<div class="plan${x.best?' best':''}">${x.best?'<span class="flag">Le plus choisi</span>':''}<h3>${x.n}</h3><div class="price">${eur(x.p)} <small>/ patient</small></div><ul>${x.d.map(e=>`<li>${e}</li>`).join('')}</ul><a class="btn${x.best?' red':''}" href="#configurateur" data-plan="${x.id}">Choisir ${x.n}</a></div>`).join('');
+ {id:'ess',n:'Essentiel',p:290,d:['Hôtel 3★, 4 nuits, chambre pour 2 – 200 €','Interprète au cabinet à chaque rendez-vous – 90 €','Coordination et assistance 7j/7 incluses']},
+ {id:'conf',n:'Confort',p:490,best:1,d:['Hôtel 4★, 4 nuits, chambre pour 2 – 340 €','Interprète au cabinet à chaque rendez-vous – 90 €','Tour de Tirana avec guide – 60 €','Coordination et assistance 7j/7 incluses']},
+ {id:'prem',n:'Premium',p:890,d:['Hôtel 5★, 4 nuits, chambre pour 2 – 540 €','Interprète au cabinet à chaque rendez-vous – 90 €','Tour de Tirana avec guide – 60 €','Excursion à Krujë pour 2 – 90 €','Dîner traditionnel albanais pour 2 – 90 €','Réservation du vol – 40 €','Valeur des services : 910 €']}];
+document.getElementById('plans').innerHTML=plans.map(x=>`<div class="plan${x.best?' best':''}">${x.best?'<span class="flag">Le plus choisi</span>':''}<h3>${x.n}</h3><div class="price">${eur(x.p)} <small>/ séance</small></div><ul>${x.d.map(e=>`<li>${e}</li>`).join('')}</ul><a class="btn${x.best?' red':''}" href="#configurateur" data-plan="${x.id}">Choisir ${x.n}</a></div>`).join('');
 
 /* barème soins (exemple) : [id, nom, détail, prix Confort, prix Prestige] */
 const SOINS=[
@@ -842,7 +842,7 @@ try{const v=JSON.parse(localStorage.getItem('fa-cfg'));if(v&&v.plan)st=Object.as
 const unit={pers:'/ pers.',nuit:'/ nuit',jour:'/ jour',jourpers:'/ jour / pers.'};
 const opt=(name,type,[id,l,p,u])=>`<label class="opt"><input type="${type}" name="${name}" value="${id}"><span>${l}</span><em>${p?'+ '+eur(p)+' '+unit[u]:'Inclus'}</em></label>`;
 const fp=document.getElementById('f-plan');
-fp.insertAdjacentHTML('beforeend',plans.map(x=>`<label class="opt"><input type="radio" name="plan" value="${x.id}"><span>${x.n}</span><em>${eur(x.p)} / patient</em></label>`).join(''));
+fp.insertAdjacentHTML('beforeend',plans.map(x=>`<label class="opt"><input type="radio" name="plan" value="${x.id}"><span>${x.n}</span><em>${eur(x.p)} / séance</em></label>`).join(''));
 document.getElementById('f-flight').insertAdjacentHTML('beforeend',C.flight.map(o=>opt('flight','radio',o)).join(''));
 document.getElementById('f-hotel').insertAdjacentHTML('beforeend',C.hotel.map(o=>opt('hotel','radio',o)).join(''));
 document.getElementById('f-extra').insertAdjacentHTML('beforeend',C.extra.map(o=>opt('extra','checkbox',o)).join(''));
@@ -853,7 +853,6 @@ const sync=()=>{paysSel.value=st.pays;for(const i of form.querySelectorAll('inpu
 const calc=()=>{
  const pax=1+st.comp,n=(st.nights=4),days=n+1,L=[];
  const pl=plans.find(x=>x.id===st.plan);L.push([`Départ : ${PAYS.find(p=>p.id===st.pays).n}`,'']);L.push([`Formule ${pl.n} (patient)`,pl.p]);
- if(st.comp)L.push([`Accompagnant${st.comp>1?'s':''} × ${st.comp}`,st.comp*Math.round(pl.p*.4)]);
  if(n>5){const base={ess:60,conf:95,prem:145}[st.plan];L.push([`Nuits supplémentaires × ${n-5}`,(n-5)*base])}
  const f=C.flight.find(x=>x[0]===st.flight);if(f[2]&&st.plan!=='prem')L.push([`${f[1]} × ${pax}`,f[2]*pax]);
  const tier={h3:0,h4:1,h5:2},pt={ess:0,conf:1,prem:2}[st.plan],h=C.hotel.find(x=>x[0]===st.hotel);
@@ -914,7 +913,7 @@ const faq=[
  ['Je viens de Suisse ou du Canada : dans quelle monnaie est le devis ?','Nos prestations sont établies en euros. Nous indiquons l\'équivalent en francs suisses ou en dollars canadiens sur votre devis, au taux du jour.'],
  ['Combien de séjours pour des implants ?','Toujours au moins deux : une première venue pour la pose des implants, puis une seconde, au moins 3 mois plus tard, pour les prothèses définitives. Dans certains cas complexes, une troisième phase peut être nécessaire. Le plan exact est fixé par le chirurgien.'],
  ['Puis-je venir accompagné ?','Oui. Ajoutez vos accompagnants dans le configurateur : ils profitent des transferts, de l\'hôtel et des visites.'],
- ['Le voyage est-il offert ?','Dès 3 000 € de soins, votre billet d\'avion pour le premier séjour est pris en charge jusqu\'à 150 €. Dès 5 000 €, s\'ajoutent 4 nuits d\'hôtel (séjour de 5 jours) pour le premier séjour, jusqu\'à 50 € la nuit. L\'offre concerne le patient ; les frais de l\'accompagnant restent à sa charge.'],
+ ['Le voyage est-il offert ?','Dès 3 000 € de soins, votre billet d\'avion pour la première séance est pris en charge jusqu\'à 150 €. Dès 5 000 €, s\'ajoutent l\'hébergement pour 2 personnes (jusqu\'à 50 € la nuit, 4 nuits par séance), les transferts aéroport ⇄ hôtel et les trajets hôtel ⇄ clinique, pour toutes les séances. Les frais de l\'accompagnant restent à sa charge.'],
  ['Qui parle français sur place ?','Votre coordinateur à Tirana vous accompagne à chaque rendez-vous et traduit les échanges avec l\'équipe médicale.'],
  ['Comment se passe le paiement ?','Les soins sont réglés au cabinet selon le devis accepté. Les prestations de séjour et les suppléments sont facturés séparément par Le Fil d\'Ariane.'],
  ['Et si j\'ai besoin d\'un suivi après mon retour ?','Le Dr Karamelo assure votre suivi à distance, en français, et le cabinet reste joignable pour toute question post-opératoire.']];

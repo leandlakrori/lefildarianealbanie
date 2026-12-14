@@ -300,9 +300,9 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);fl
 <style>.sf-h{font-size:26px;margin:34px 0 6px}.sf-h+.lead{margin-top:6px}.sf-h.sp{margin-top:56px}#services .plans{margin-top:22px}</style><section class="band page" id="services"><div class="wrap">
   <h2>Leistungen und Pakete</h2>
   <h3 class="sf-h">Drei Begleitpakete</h3>
-  <p class="lead">Ohne Zahnbehandlung und ohne Flug, pro Patient. Begleitpersonen können im Konfigurator hinzugefügt werden.</p>
+  <p class="lead">Pro Behandlungsphase (5 Tage, 4 Nächte), ohne Zahnbehandlung und ohne Flug. Zimmer für 2: Ihre Begleitperson teilt Ihr Zimmer. Ab 5.000 € Behandlung wird die kostenlose Unterkunft (200 € pro Phase) vom Paket abgezogen.</p>
   <div class="plans" id="plans"></div>
-  <style>.offre{margin-top:28px;border:2px solid var(--red);border-radius:18px;padding:24px 26px;background:color-mix(in srgb,var(--red) 5%,var(--card))}.offre .otag{display:inline-block;background:var(--red);color:#fff;font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;margin-bottom:10px}.offre h3{font-size:22px}.offre .og{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:8px 0 12px}.offre .og>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.offre .og b{font-size:18px;color:var(--red)}.offre .og p{margin:.3em 0 0}.offre .on{font-size:14px;color:var(--soft);margin:0}@media(max-width:700px){.offre .og{grid-template-columns:1fr}}button[data-k=nights]{display:none}</style><div class="offre"><span class="otag">Reiseangebot</span><h3>Ihre Reise inklusive, je nach Behandlungsplan</h3><div class="og"><div><b>Ab 3.000 € Behandlung</b><p>Ihr Hin- und Rückflug für den ersten Aufenthalt wird übernommen, bis 150 €.</p></div><div><b>Ab 5.000 € Behandlung</b><p>Flug bis 150 € sowie 4 Hotelnächte (5-tägiger Aufenthalt) für den ersten Aufenthalt, bis 50 € pro Nacht.</p></div></div><p class="on">Maßgeblich ist der Betrag der Zahnbehandlung im angenommenen Kostenvoranschlag. Angebot nur für den Patienten: Sie können gern mit Begleitung kommen, deren Kosten (Flug, Hotel, Essen, Ausflüge) trägt die Begleitperson selbst.</p></div>
+  <style>.offre{margin-top:28px;border:2px solid var(--red);border-radius:18px;padding:24px 26px;background:color-mix(in srgb,var(--red) 5%,var(--card))}.offre .otag{display:inline-block;background:var(--red);color:#fff;font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;margin-bottom:10px}.offre h3{font-size:22px}.offre .og{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:8px 0 12px}.offre .og>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.offre .og b{font-size:18px;color:var(--red)}.offre .og p{margin:.3em 0 0}.offre .on{font-size:14px;color:var(--soft);margin:0}@media(max-width:700px){.offre .og{grid-template-columns:1fr}}button[data-k=nights]{display:none}</style><div class="offre"><span class="otag">Reiseangebot</span><h3>Ihre Reise inklusive, je nach Behandlungsplan</h3><div class="og"><div><b>Ab 3.000 € Behandlung</b><p>Ihr Hin- und Rückflug für die erste Phase wird übernommen, bis 150 €.</p></div><div><b>Ab 5.000 € Behandlung</b><p>Zusätzlich: Unterkunft für 2 bis 50 € pro Nacht (4 Nächte pro Phase), Transfers Flughafen ⇄ Hotel und Fahrten Hotel ⇄ Praxis kostenlos, für alle Phasen.</p></div></div><p class="on">Maßgeblich ist der Betrag der Zahnbehandlung im angenommenen Kostenvoranschlag, nach einem eventuellen Rabatt. Die Vorteile erscheinen direkt in Ihrem Angebot. Die Kosten Ihrer Begleitperson (Flug, Essen, Ausflüge) trägt sie selbst.</p></div>
 
   <h3 class="sf-h sp">Alle Leistungen in einem Aufenthalt</h3>
   <p class="lead">Jeder Bereich zeigt, was in der Begleitung enthalten ist und was <b>gegen Aufpreis</b> angeboten wird.</p>
@@ -739,20 +739,20 @@ document.getElementById('paysSel').innerHTML=popts;document.getElementById('c-pa
 
 /* services */
 const svcs=[
- ['plane','Flugticket','Direkt- oder Umsteigeflüge aus Ihrem Land zum Flughafen Tirana, passend zu Ihren Terminen.',[['Beratung zu Flügen und Reisedaten',0],['Buchung durch uns','+ 40 € / Pers.'],['Aufgabegepäck dazu','+ 50 € / Pers.']]],
- ['hotel','Hotel','Ausgewählte, ruhige Hotels wenige Minuten von der Praxis, mit Frühstück.',[['Standardhotel 3★',0],['Komforthotel 4★','+ 35 € / Nacht'],['Premiumhotel 5★','+ 85 € / Nacht']]],
- ['car','Transport','Alle nötigen Fahrten während des Aufenthalts, ohne Taxi-Verhandlungen.',[['Flughafen ⇄ Hotel',0],['Hotel ⇄ Praxis zu jedem Termin',0],['Privatfahrer für den Tag','+ 70 € / Tag']]],
- ['tooth','Zahnbehandlung','Budo Dental Studio, Tirana. Beratung, Bildgebung, Implantate, Kronen, Veneers, Komplettsanierungen.',[['Begleitung und Dolmetscher in der Praxis',0],['Schriftlicher Behandlungsplan (Englisch oder Französisch)',0],['Behandlung','Auf Anfrage']]],
+ ['plane','Flugticket','Direkt- oder Umsteigeflüge aus Ihrem Land zum Flughafen Tirana, passend zu Ihren Terminen. Bis 150 € übernommen ab 3.000 € Behandlung.',[['Beratung zu Flügen und Reisedaten',0],['Buchung durch uns','+ 40 € / Pers.'],['Aufgabegepäck dazu','+ 50 € / Pers.']]],
+ ['hotel','Hotel','Ausgewählte, ruhige Hotels wenige Minuten von der Praxis, mit Frühstück. Kostenlos ab 5.000 € Behandlung (bis 50 € pro Nacht).',[['Hotel 3★, Zimmer für 2','50 € / Nacht'],['Komforthotel 4★','+ 35 € / Nacht'],['Premiumhotel 5★','+ 85 € / Nacht']]],
+ ['car','Transport','Alle nötigen Fahrten während des Aufenthalts, ohne Taxi-Verhandlungen. Kostenlos ab 5.000 € Behandlung.',[['Flughafen ⇄ Hotel','15 € / Fahrt'],['Hotel ⇄ Praxis','15 € / Fahrt'],['Privatfahrer für den Tag','+ 70 € / Tag']]],
+ ['tooth','Zahnbehandlung','Budo Dental Studio, Tirana. Beratung, Bildgebung, Implantate, Kronen, Veneers, Komplettsanierungen.',[['Dolmetscher in der Praxis','90 € / Phase'],['Schriftlicher Behandlungsplan (Englisch oder Französisch)',0],['Behandlung','Auf Anfrage']]],
  ['food','Restaurants','Geprüfte Adressen, auch geeignet für weiche Kost nach einem Eingriff.',[['Unsere Restaurant-Tipps',0],['Halbpension in Partnerrestaurants','+ 25 € / Tag / Pers.'],['Albanisches Gourmet-Dinner','+ 45 € / Pers.']]],
  ['map','Ausflüge','Entdecken Sie Albanien zwischen zwei Terminen mit einem Reiseführer.',[['Stadtrundgang durch Tirana',0],['Kruja und sein Basar, halber Tag','+ 45 € / Pers.'],['Berat, Stadt der tausend Fenster','+ 75 € / Pers.'],['Albanische Riviera und Ksamil, 2 Tage','+ 190 € / Pers.']]]];
 document.getElementById('svc').innerHTML=svcs.map(([i,t,p,l])=>`<article><div class="ic">${svg(i)}</div><h3>${t}</h3><p style="font-size:15px;color:var(--soft)">${p}</p><ul>${l.map(([a,v])=>`<li><span>${a}</span>${v===0?'<span class="tag in">Inklusive</span>':`<span class="tag plus">${v}</span>`}</li>`).join('')}</ul></article>`).join('');
 
 /* formules */
 const plans=[
- {id:'ess',n:'Essential',p:290,d:['Koordination Ihrer Unterlagen','Transfers Flughafen ⇄ Hotel','Begleitung und Dolmetscher in der Praxis','Standardhotel 3★ (5 Tage, 4 Nächte)','Telefonische Hilfe 7 Tage die Woche während Ihres Aufenthalts und in der Woche nach Ihrer Abreise']},
- {id:'conf',n:'Komfort',p:490,best:1,d:['Alles aus Essential','Komforthotel 4★ (5 Tage, 4 Nächte)','Fahrten Hotel ⇄ Praxis','Halbpension in Partnerrestaurants','Stadtführung durch Tirana']},
- {id:'prem',n:'Premium',p:890,d:['Alles aus Komfort','Premiumhotel 5★ (5 Tage, 4 Nächte)','Privatfahrer während des ganzen Aufenthalts','Flugbuchung inklusive','Ausflug nach Kruja inklusive']}];
-document.getElementById('plans').innerHTML=plans.map(x=>`<div class="plan${x.best?' best':''}">${x.best?'<span class="flag">Am beliebtesten</span>':''}<h3>${x.n}</h3><div class="price">${eur(x.p)} <small>/ Patient</small></div><ul>${x.d.map(e=>`<li>${e}</li>`).join('')}</ul><a class="btn${x.best?' red':''}" href="#configurateur" data-plan="${x.id}">${x.n} wählen</a></div>`).join('');
+ {id:'ess',n:'Essential',p:290,d:['Hotel 3★, 4 Nächte, Zimmer für 2 – 200 €','Dolmetscher bei jedem Praxistermin – 90 €','Koordination und Telefonhilfe 7 Tage die Woche inklusive']},
+ {id:'conf',n:'Komfort',p:490,best:1,d:['Hotel 4★, 4 Nächte, Zimmer für 2 – 340 €','Dolmetscher bei jedem Praxistermin – 90 €','Stadtführung durch Tirana – 60 €','Koordination und Telefonhilfe 7 Tage die Woche inklusive']},
+ {id:'prem',n:'Premium',p:890,d:['Hotel 5★, 4 Nächte, Zimmer für 2 – 540 €','Dolmetscher bei jedem Praxistermin – 90 €','Stadtführung durch Tirana – 60 €','Ausflug nach Krujë für 2 – 90 €','Traditionelles albanisches Abendessen für 2 – 90 €','Flugbuchung – 40 €','Wert der Leistungen: 910 €']}];
+document.getElementById('plans').innerHTML=plans.map(x=>`<div class="plan${x.best?' best':''}">${x.best?'<span class="flag">Am beliebtesten</span>':''}<h3>${x.n}</h3><div class="price">${eur(x.p)} <small>/ Phase</small></div><ul>${x.d.map(e=>`<li>${e}</li>`).join('')}</ul><a class="btn${x.best?' red':''}" href="#configurateur" data-plan="${x.id}">${x.n} wählen</a></div>`).join('');
 
 /* barème soins (exemple) : [id, nom, détail, prix Confort, prix Prestige] */
 const SOINS=[
@@ -842,7 +842,7 @@ try{const v=JSON.parse(localStorage.getItem('fa-cfg'));if(v&&v.plan)st=Object.as
 const unit={pers:'/ Pers.',nuit:'/ Nacht',jour:'/ Tag',jourpers:'/ Tag / Pers.'};
 const opt=(name,type,[id,l,p,u])=>`<label class="opt"><input type="${type}" name="${name}" value="${id}"><span>${l}</span><em>${p?'+ '+eur(p)+' '+unit[u]:'Inklusive'}</em></label>`;
 const fp=document.getElementById('f-plan');
-fp.insertAdjacentHTML('beforeend',plans.map(x=>`<label class="opt"><input type="radio" name="plan" value="${x.id}"><span>${x.n}</span><em>${eur(x.p)} / Patient</em></label>`).join(''));
+fp.insertAdjacentHTML('beforeend',plans.map(x=>`<label class="opt"><input type="radio" name="plan" value="${x.id}"><span>${x.n}</span><em>${eur(x.p)} / Phase</em></label>`).join(''));
 document.getElementById('f-flight').insertAdjacentHTML('beforeend',C.flight.map(o=>opt('flight','radio',o)).join(''));
 document.getElementById('f-hotel').insertAdjacentHTML('beforeend',C.hotel.map(o=>opt('hotel','radio',o)).join(''));
 document.getElementById('f-extra').insertAdjacentHTML('beforeend',C.extra.map(o=>opt('extra','checkbox',o)).join(''));
@@ -853,7 +853,6 @@ const sync=()=>{paysSel.value=st.pays;for(const i of form.querySelectorAll('inpu
 const calc=()=>{
  const pax=1+st.comp,n=(st.nights=4),days=n+1,L=[];
  const pl=plans.find(x=>x.id===st.plan);L.push([`Abflug: ${PAYS.find(p=>p.id===st.pays).n}`,'']);L.push([`Paket ${pl.n} (Patient)`,pl.p]);
- if(st.comp)L.push([`Begleitperson${st.comp>1?'en':''} × ${st.comp}`,st.comp*Math.round(pl.p*.4)]);
  if(n>5){const base={ess:60,conf:95,prem:145}[st.plan];L.push([`Zusätzliche Nächte × ${n-5}`,(n-5)*base])}
  const f=C.flight.find(x=>x[0]===st.flight);if(f[2]&&st.plan!=='prem')L.push([`${f[1]} × ${pax}`,f[2]*pax]);
  const tier={h3:0,h4:1,h5:2},pt={ess:0,conf:1,prem:2}[st.plan],h=C.hotel.find(x=>x[0]===st.hotel);
@@ -914,7 +913,7 @@ const faq=[
  ['Ich komme aus der Schweiz oder aus Kanada: In welcher Währung ist das Angebot?','Unsere Leistungen werden in Euro berechnet. Den Gegenwert in Schweizer Franken oder kanadischen Dollar geben wir in Ihrem Angebot zum Tageskurs an.'],
  ['Wie viele Aufenthalte sind für Implantate nötig?','Immer mindestens zwei: ein erster Aufenthalt zum Setzen der Implantate, dann ein zweiter, mindestens 3 Monate später, für die definitiven Prothesen. In manchen komplexen Fällen kann eine dritte Phase nötig sein. Den genauen Plan legt der Chirurg fest.'],
  ['Kann mich jemand begleiten?','Ja. Fügen Sie Ihre Begleitpersonen im Konfigurator hinzu: Sie profitieren von Transfers, Hotel und Ausflügen.'],
- ['Ist die Reise inklusive?','Ab 3.000 € Behandlung übernehmen wir Ihren Flug für den ersten Aufenthalt bis 150 €. Ab 5.000 € kommen 4 Hotelnächte (5-tägiger Aufenthalt) für den ersten Aufenthalt hinzu, bis 50 € pro Nacht. Das Angebot gilt für den Patienten; Begleitpersonen tragen ihre Kosten selbst.'],
+ ['Ist die Reise inklusive?','Ab 3.000 € Behandlung übernehmen wir Ihren Flug für die erste Phase bis 150 €. Ab 5.000 € kommen die Unterkunft für 2 (bis 50 € pro Nacht, 4 Nächte pro Phase), die Transfers Flughafen ⇄ Hotel und die Fahrten Hotel ⇄ Praxis hinzu, für alle Phasen. Begleitpersonen tragen ihre Kosten selbst.'],
  ['Welche Sprachen werden vor Ort gesprochen?','Ihr Koordinator in Tirana spricht Französisch und Englisch, begleitet Sie zu jedem Termin und übersetzt die Gespräche mit dem medizinischen Team.'],
  ['Wie läuft die Bezahlung ab?','Die Behandlung wird in der Praxis gemäß dem angenommenen Angebot bezahlt. Aufenthaltsleistungen und Extras stellt Le Fil d’Ariane separat in Rechnung.'],
  ['Und wenn ich nach meiner Rückkehr Nachsorge brauche?','Dr. Karamelo übernimmt Ihre Nachsorge aus der Ferne, und die Praxis bleibt für alle Fragen nach dem Eingriff erreichbar.']];

@@ -300,9 +300,9 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);fl
 <style>.sf-h{font-size:26px;margin:34px 0 6px}.sf-h+.lead{margin-top:6px}.sf-h.sp{margin-top:56px}#services .plans{margin-top:22px}</style><section class="band page" id="services"><div class="wrap">
   <h2>Services and packages</h2>
   <h3 class="sf-h">Three support packages</h3>
-  <p class="lead">Excluding dental treatment and flights, per patient. Companions can be added in the stay builder.</p>
+  <p class="lead">Per session (5 days, 4 nights), excluding dental treatment and flights. Room for 2: your companion shares your room. From €5,000 of treatment, the free accommodation (€200 per session) is deducted from the package.</p>
   <div class="plans" id="plans"></div>
-  <style>.offre{margin-top:28px;border:2px solid var(--red);border-radius:18px;padding:24px 26px;background:color-mix(in srgb,var(--red) 5%,var(--card))}.offre .otag{display:inline-block;background:var(--red);color:#fff;font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;margin-bottom:10px}.offre h3{font-size:22px}.offre .og{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:8px 0 12px}.offre .og>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.offre .og b{font-size:18px;color:var(--red)}.offre .og p{margin:.3em 0 0}.offre .on{font-size:14px;color:var(--soft);margin:0}@media(max-width:700px){.offre .og{grid-template-columns:1fr}}button[data-k=nights]{display:none}</style><div class="offre"><span class="otag">Travel offer</span><h3>Your trip covered, depending on your treatment plan</h3><div class="og"><div><b>From €3,000 of treatment</b><p>Your return flight for the first stay is covered, up to €150.</p></div><div><b>From €5,000 of treatment</b><p>Flight up to €150, plus 4 hotel nights (5-day stay) for the first stay, up to €50 per night.</p></div></div><p class="on">Based on the dental treatment amount in the accepted quote. Offer reserved for the patient: you are welcome to come with someone, but your companion's costs (flight, hotel, meals, visits) are their own.</p></div>
+  <style>.offre{margin-top:28px;border:2px solid var(--red);border-radius:18px;padding:24px 26px;background:color-mix(in srgb,var(--red) 5%,var(--card))}.offre .otag{display:inline-block;background:var(--red);color:#fff;font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;margin-bottom:10px}.offre h3{font-size:22px}.offre .og{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:8px 0 12px}.offre .og>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.offre .og b{font-size:18px;color:var(--red)}.offre .og p{margin:.3em 0 0}.offre .on{font-size:14px;color:var(--soft);margin:0}@media(max-width:700px){.offre .og{grid-template-columns:1fr}}button[data-k=nights]{display:none}</style><div class="offre"><span class="otag">Travel offer</span><h3>Your trip covered, depending on your treatment plan</h3><div class="og"><div><b>From €3,000 of treatment</b><p>Your return flight for the first session is covered, up to €150.</p></div><div><b>From €5,000 of treatment</b><p>On top: accommodation for 2 up to €50 per night (4 nights per session), airport ⇄ hotel transfers and hotel ⇄ clinic journeys free, for every session.</p></div></div><p class="on">Based on the dental treatment amount in the accepted quote, after any discount. The benefits appear directly on your quote. Your companion's costs (flight, meals, visits) are their own.</p></div>
 
   <h3 class="sf-h sp">Every service, in one stay</h3>
   <p class="lead">Each section shows what is included in our support and what is offered <b>as an extra</b>.</p>
@@ -739,20 +739,20 @@ document.getElementById('paysSel').innerHTML=popts;document.getElementById('c-pa
 
 /* services */
 const svcs=[
- ['plane','Plane ticket','Direct or connecting flights from your country to Tirana airport, chosen around your appointments.',[['Advice on flights and dates',0],['Booking handled by us','+ €40 / person'],['Checked baggage added','+ €50 / person']]],
- ['hotel','Hotel','Selected quiet hotels a few minutes from the clinic, with breakfast.',[['Standard 3★ hotel',0],['Comfort 4★ hotel','+ €35 / night'],['Premium 5★ hotel','+ €85 / night']]],
- ['car','Transport','Every journey you need during your stay, with no taxi haggling.',[['Airport ⇄ hotel',0],['Hotel ⇄ clinic for every session',0],['Private driver for the day','+ €70 / day']]],
- ['tooth','Dental treatment','Budo Dental Studio, Tirana. Consultation, imaging, implants, crowns, veneers, full-mouth restorations.',[['Escort and interpreter at the clinic',0],['Written treatment plan in English',0],['Treatment','On quote']]],
+ ['plane','Plane ticket','Direct or connecting flights from your country to Tirana airport, chosen around your appointments. Covered up to €150 from €3,000 of treatment.',[['Advice on flights and dates',0],['Booking handled by us','+ €40 / person'],['Checked baggage added','+ €50 / person']]],
+ ['hotel','Hotel','Selected quiet hotels a few minutes from the clinic, with breakfast. Free from €5,000 of treatment (up to €50 per night).',[['3★ hotel, room for 2','€50 / night'],['Comfort 4★ hotel','+ €35 / night'],['Premium 5★ hotel','+ €85 / night']]],
+ ['car','Transport','Every journey you need during your stay, with no taxi haggling. Free from €5,000 of treatment.',[['Airport ⇄ hotel','€15 / trip'],['Hotel ⇄ clinic','€15 / trip'],['Private driver for the day','+ €70 / day']]],
+ ['tooth','Dental treatment','Budo Dental Studio, Tirana. Consultation, imaging, implants, crowns, veneers, full-mouth restorations.',[['Interpreter at the clinic','€90 / session'],['Written treatment plan in English',0],['Treatment','On quote']]],
  ['food','Restaurants','Tried and tested places, also suited to soft meals after a procedure.',[['Our list of good addresses',0],['Half board at partner restaurants','+ €25 / day / person'],['Albanian gourmet dinner','+ €45 / person']]],
  ['map','Sightseeing','Between two sessions, discover Albania with a guide.',[['Tirana walking tour',0],['Krujë and its bazaar, half day','+ €45 / person'],['Berat, the city of a thousand windows','+ €75 / person'],['Albanian Riviera and Ksamil, 2 days','+ €190 / person']]]];
 document.getElementById('svc').innerHTML=svcs.map(([i,t,p,l])=>`<article><div class="ic">${svg(i)}</div><h3>${t}</h3><p style="font-size:15px;color:var(--soft)">${p}</p><ul>${l.map(([a,v])=>`<li><span>${a}</span>${v===0?'<span class="tag in">Included</span>':`<span class="tag plus">${v}</span>`}</li>`).join('')}</ul></article>`).join('');
 
 /* formules */
 const plans=[
- {id:'ess',n:'Essential',p:290,d:['Coordination of your file','Airport ⇄ hotel transfers','Escort and interpreter at the clinic','Standard 3★ hotel (5 days, 4 nights)','Phone assistance 7 days a week during your stay and the week after you leave']},
- {id:'conf',n:'Comfort',p:490,best:1,d:['Everything in Essential','Comfort 4★ hotel (5 days, 4 nights)','Hotel ⇄ clinic journeys','Half board at partner restaurants','Guided tour of Tirana']},
- {id:'prem',n:'Premium',p:890,d:['Everything in Comfort','Premium 5★ hotel (5 days, 4 nights)','Private driver for the whole stay','Flight booking included','Krujë excursion included']}];
-document.getElementById('plans').innerHTML=plans.map(x=>`<div class="plan${x.best?' best':''}">${x.best?'<span class="flag">Most popular</span>':''}<h3>${x.n}</h3><div class="price">${eur(x.p)} <small>/ patient</small></div><ul>${x.d.map(e=>`<li>${e}</li>`).join('')}</ul><a class="btn${x.best?' red':''}" href="#configurateur" data-plan="${x.id}">Choose ${x.n}</a></div>`).join('');
+ {id:'ess',n:'Essential',p:290,d:['3★ hotel, 4 nights, room for 2 – €200','Interpreter at every clinic appointment – €90','Coordination and 7-day phone assistance included']},
+ {id:'conf',n:'Comfort',p:490,best:1,d:['4★ hotel, 4 nights, room for 2 – €340','Interpreter at every clinic appointment – €90','Guided tour of Tirana – €60','Coordination and 7-day phone assistance included']},
+ {id:'prem',n:'Premium',p:890,d:['5★ hotel, 4 nights, room for 2 – €540','Interpreter at every clinic appointment – €90','Guided tour of Tirana – €60','Excursion to Krujë for 2 – €90','Traditional Albanian dinner for 2 – €90','Flight booking – €40','Value of services: €910']}];
+document.getElementById('plans').innerHTML=plans.map(x=>`<div class="plan${x.best?' best':''}">${x.best?'<span class="flag">Most popular</span>':''}<h3>${x.n}</h3><div class="price">${eur(x.p)} <small>/ session</small></div><ul>${x.d.map(e=>`<li>${e}</li>`).join('')}</ul><a class="btn${x.best?' red':''}" href="#configurateur" data-plan="${x.id}">Choose ${x.n}</a></div>`).join('');
 
 /* barème soins (exemple) : [id, nom, détail, prix Confort, prix Prestige] */
 const SOINS=[
@@ -842,7 +842,7 @@ try{const v=JSON.parse(localStorage.getItem('fa-cfg'));if(v&&v.plan)st=Object.as
 const unit={pers:'/ person',nuit:'/ night',jour:'/ day',jourpers:'/ day / person'};
 const opt=(name,type,[id,l,p,u])=>`<label class="opt"><input type="${type}" name="${name}" value="${id}"><span>${l}</span><em>${p?'+ '+eur(p)+' '+unit[u]:'Included'}</em></label>`;
 const fp=document.getElementById('f-plan');
-fp.insertAdjacentHTML('beforeend',plans.map(x=>`<label class="opt"><input type="radio" name="plan" value="${x.id}"><span>${x.n}</span><em>${eur(x.p)} / patient</em></label>`).join(''));
+fp.insertAdjacentHTML('beforeend',plans.map(x=>`<label class="opt"><input type="radio" name="plan" value="${x.id}"><span>${x.n}</span><em>${eur(x.p)} / session</em></label>`).join(''));
 document.getElementById('f-flight').insertAdjacentHTML('beforeend',C.flight.map(o=>opt('flight','radio',o)).join(''));
 document.getElementById('f-hotel').insertAdjacentHTML('beforeend',C.hotel.map(o=>opt('hotel','radio',o)).join(''));
 document.getElementById('f-extra').insertAdjacentHTML('beforeend',C.extra.map(o=>opt('extra','checkbox',o)).join(''));
@@ -853,7 +853,6 @@ const sync=()=>{paysSel.value=st.pays;for(const i of form.querySelectorAll('inpu
 const calc=()=>{
  const pax=1+st.comp,n=(st.nights=4),days=n+1,L=[];
  const pl=plans.find(x=>x.id===st.plan);L.push([`Departure: ${PAYS.find(p=>p.id===st.pays).n}`,'']);L.push([`${pl.n} package (patient)`,pl.p]);
- if(st.comp)L.push([`Companion${st.comp>1?'s':''} × ${st.comp}`,st.comp*Math.round(pl.p*.4)]);
  if(n>5){const base={ess:60,conf:95,prem:145}[st.plan];L.push([`Extra nights × ${n-5}`,(n-5)*base])}
  const f=C.flight.find(x=>x[0]===st.flight);if(f[2]&&st.plan!=='prem')L.push([`${f[1]} × ${pax}`,f[2]*pax]);
  const tier={h3:0,h4:1,h5:2},pt={ess:0,conf:1,prem:2}[st.plan],h=C.hotel.find(x=>x[0]===st.hotel);
@@ -914,7 +913,7 @@ const faq=[
  ['I’m coming from Switzerland or Canada: what currency is the quote in?','Our services are priced in euros. We show the equivalent in Swiss francs or Canadian dollars on your quote, at the day’s exchange rate.'],
  ['How many stays do implants take?','Always at least two: a first visit to place the implants, then a second one, at least 3 months later, for the permanent prostheses. In some complex cases, a third phase may be needed. The exact plan is set by the surgeon.'],
  ['Can someone come with me?','Yes. Add your companions in the stay builder: they share the transfers, hotel and sightseeing.'],
- ['Is the trip included?','From €3,000 of treatment, your flight for the first stay is covered up to €150. From €5,000, 4 hotel nights (5-day stay) for the first stay are added, up to €50 per night. The offer is for the patient; companions pay their own costs.'],
+ ['Is the trip included?','From €3,000 of treatment, your flight for the first session is covered up to €150. From €5,000, accommodation for 2 (up to €50 per night, 4 nights per session), airport ⇄ hotel transfers and hotel ⇄ clinic journeys are added, for every session. Companions pay their own costs.'],
  ['Who speaks English on site?','Your coordinator in Tirana speaks English and French, accompanies you to every appointment and translates your conversations with the medical team.'],
  ['How does payment work?','Treatment is paid at the clinic according to the accepted quote. Stay services and extras are invoiced separately by Le Fil d’Ariane.'],
  ['What if I need follow-up after I return home?','Dr Karamelo provides your follow-up remotely, and the clinic remains available for any post-operative questions.']];

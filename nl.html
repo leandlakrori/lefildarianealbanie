@@ -300,9 +300,9 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);fl
 <style>.sf-h{font-size:26px;margin:34px 0 6px}.sf-h+.lead{margin-top:6px}.sf-h.sp{margin-top:56px}#services .plans{margin-top:22px}</style><section class="band page" id="services"><div class="wrap">
   <h2>Diensten en formules</h2>
   <h3 class="sf-h">Drie begeleidingsformules</h3>
-  <p class="lead">Exclusief tandzorg en vlucht, per patiënt. Begeleiders kunt u toevoegen in de configurator.</p>
+  <p class="lead">Per behandelfase (5 dagen, 4 nachten), exclusief tandzorg en vlucht. Kamer voor 2: uw begeleider deelt uw kamer. Vanaf € 5.000 aan behandeling wordt het gratis verblijf (€ 200 per fase) van de formule afgetrokken.</p>
   <div class="plans" id="plans"></div>
-  <style>.offre{margin-top:28px;border:2px solid var(--red);border-radius:18px;padding:24px 26px;background:color-mix(in srgb,var(--red) 5%,var(--card))}.offre .otag{display:inline-block;background:var(--red);color:#fff;font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;margin-bottom:10px}.offre h3{font-size:22px}.offre .og{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:8px 0 12px}.offre .og>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.offre .og b{font-size:18px;color:var(--red)}.offre .og p{margin:.3em 0 0}.offre .on{font-size:14px;color:var(--soft);margin:0}@media(max-width:700px){.offre .og{grid-template-columns:1fr}}button[data-k=nights]{display:none}</style><div class="offre"><span class="otag">Reisaanbod</span><h3>Uw reis vergoed, afhankelijk van uw behandelplan</h3><div class="og"><div><b>Vanaf € 3.000 aan behandeling</b><p>Uw retourvlucht voor het eerste verblijf wordt vergoed, tot € 150.</p></div><div><b>Vanaf € 5.000 aan behandeling</b><p>Vlucht tot € 150, plus 4 hotelnachten (verblijf van 5 dagen) voor het eerste verblijf, tot € 50 per nacht.</p></div></div><p class="on">Op basis van het bedrag van de tandheelkundige behandeling in de aanvaarde offerte. Aanbod voor de patiënt: u mag gerust iemand meenemen, maar de kosten van uw begeleider (vlucht, hotel, maaltijden, uitstappen) zijn voor eigen rekening.</p></div>
+  <style>.offre{margin-top:28px;border:2px solid var(--red);border-radius:18px;padding:24px 26px;background:color-mix(in srgb,var(--red) 5%,var(--card))}.offre .otag{display:inline-block;background:var(--red);color:#fff;font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;margin-bottom:10px}.offre h3{font-size:22px}.offre .og{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:8px 0 12px}.offre .og>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.offre .og b{font-size:18px;color:var(--red)}.offre .og p{margin:.3em 0 0}.offre .on{font-size:14px;color:var(--soft);margin:0}@media(max-width:700px){.offre .og{grid-template-columns:1fr}}button[data-k=nights]{display:none}</style><div class="offre"><span class="otag">Reisaanbod</span><h3>Uw reis vergoed, afhankelijk van uw behandelplan</h3><div class="og"><div><b>Vanaf € 3.000 aan behandeling</b><p>Uw retourvlucht voor de eerste fase wordt vergoed, tot € 150.</p></div><div><b>Vanaf € 5.000 aan behandeling</b><p>Daarbovenop: verblijf voor 2 tot € 50 per nacht (4 nachten per fase), transfers luchthaven ⇄ hotel en ritten hotel ⇄ praktijk gratis, voor alle fasen.</p></div></div><p class="on">Op basis van het bedrag van de tandheelkundige behandeling in de aanvaarde offerte, na eventuele korting. De voordelen staan rechtstreeks op uw offerte. De kosten van uw begeleider (vlucht, maaltijden, uitstappen) zijn voor eigen rekening.</p></div>
 
   <h3 class="sf-h sp">Alle diensten, in één verblijf</h3>
   <p class="lead">Elk onderdeel toont wat inbegrepen is in de begeleiding en wat <b>tegen meerprijs</b> wordt aangeboden.</p>
@@ -739,20 +739,20 @@ document.getElementById('paysSel').innerHTML=popts;document.getElementById('c-pa
 
 /* services */
 const svcs=[
- ['plane','Vliegticket','Rechtstreekse vluchten of met tussenstop vanuit uw land naar de luchthaven van Tirana, gekozen volgens uw afspraken.',[['Advies over vluchten en data',0],['Boeking door ons','+ € 40 / pers.'],['Ruimbagage toegevoegd','+ € 50 / pers.']]],
- ['hotel','Hotel','Geselecteerde, rustige hotels op enkele minuten van de praktijk, met ontbijt.',[['Standaardhotel 3★',0],['Comforthotel 4★','+ € 35 / nacht'],['Premiumhotel 5★','+ € 85 / nacht']]],
- ['car','Vervoer','Alle nodige verplaatsingen tijdens uw verblijf, zonder te onderhandelen met een taxi.',[['Luchthaven ⇄ hotel',0],['Hotel ⇄ praktijk bij elke afspraak',0],['Privéchauffeur per dag','+ € 70 / dag']]],
- ['tooth','Tandzorg','Budo Dental Studio, Tirana. Consultatie, beeldvorming, implantaten, kronen, facings, volledige rehabilitaties.',[['Begeleiding en tolk in de praktijk',0],['Schriftelijk behandelplan (Engels of Frans)',0],['Behandeling','Op offerte']]],
+ ['plane','Vliegticket','Rechtstreekse vluchten of met tussenstop vanuit uw land naar de luchthaven van Tirana, gekozen volgens uw afspraken. Vergoed tot € 150 vanaf € 3.000 aan behandeling.',[['Advies over vluchten en data',0],['Boeking door ons','+ € 40 / pers.'],['Ruimbagage toegevoegd','+ € 50 / pers.']]],
+ ['hotel','Hotel','Geselecteerde, rustige hotels op enkele minuten van de praktijk, met ontbijt. Gratis vanaf € 5.000 aan behandeling (tot € 50 per nacht).',[['Hotel 3★, kamer voor 2','€ 50 / nacht'],['Comforthotel 4★','+ € 35 / nacht'],['Premiumhotel 5★','+ € 85 / nacht']]],
+ ['car','Vervoer','Alle nodige verplaatsingen tijdens uw verblijf, zonder te onderhandelen met een taxi. Gratis vanaf € 5.000 aan behandeling.',[['Luchthaven ⇄ hotel','€ 15 / rit'],['Hotel ⇄ praktijk','€ 15 / rit'],['Privéchauffeur per dag','+ € 70 / dag']]],
+ ['tooth','Tandzorg','Budo Dental Studio, Tirana. Consultatie, beeldvorming, implantaten, kronen, facings, volledige rehabilitaties.',[['Tolk in de praktijk','€ 90 / fase'],['Schriftelijk behandelplan (Engels of Frans)',0],['Behandeling','Op offerte']]],
  ['food','Restaurants','Geteste adressen, ook geschikt voor zachte maaltijden na een ingreep.',[['Onze lijst met goede adressen',0],['Halfpension in partnerrestaurants','+ € 25 / dag / pers.'],['Albanees gastronomisch diner','+ € 45 / pers.']]],
  ['map','Uitstappen','Ontdek Albanië tussen twee afspraken door met een gids.',[['Wandeling door Tirana',0],['Krujë en zijn bazaar, halve dag','+ € 45 / pers.'],['Berat, stad van de duizend ramen','+ € 75 / pers.'],['Albanese Rivièra en Ksamil, 2 dagen','+ € 190 / pers.']]]];
 document.getElementById('svc').innerHTML=svcs.map(([i,t,p,l])=>`<article><div class="ic">${svg(i)}</div><h3>${t}</h3><p style="font-size:15px;color:var(--soft)">${p}</p><ul>${l.map(([a,v])=>`<li><span>${a}</span>${v===0?'<span class="tag in">Inbegrepen</span>':`<span class="tag plus">${v}</span>`}</li>`).join('')}</ul></article>`).join('');
 
 /* formules */
 const plans=[
- {id:'ess',n:'Essentieel',p:290,d:['Coördinatie van uw dossier','Transfers luchthaven ⇄ hotel','Begeleiding en tolk in de praktijk','Standaardhotel 3★ (5 dagen, 4 nachten)','Telefonische bijstand 7 dagen op 7 tijdens uw verblijf en de week na uw vertrek']},
- {id:'conf',n:'Comfort',p:490,best:1,d:['Alles van Essentieel','Comforthotel 4★ (5 dagen, 4 nachten)','Ritten hotel ⇄ praktijk','Halfpension in partnerrestaurants','Rondleiding in Tirana met gids']},
- {id:'prem',n:'Premium',p:890,d:['Alles van Comfort','Premiumhotel 5★ (5 dagen, 4 nachten)','Privéchauffeur tijdens het hele verblijf','Boeking van de vlucht inbegrepen','Uitstap naar Krujë inbegrepen']}];
-document.getElementById('plans').innerHTML=plans.map(x=>`<div class="plan${x.best?' best':''}">${x.best?'<span class="flag">Meest gekozen</span>':''}<h3>${x.n}</h3><div class="price">${eur(x.p)} <small>/ patiënt</small></div><ul>${x.d.map(e=>`<li>${e}</li>`).join('')}</ul><a class="btn${x.best?' red':''}" href="#configurateur" data-plan="${x.id}">${x.n} kiezen</a></div>`).join('');
+ {id:'ess',n:'Essentieel',p:290,d:['Hotel 3★, 4 nachten, kamer voor 2 – € 200','Tolk bij elke afspraak in de praktijk – € 90','Coördinatie en telefonische bijstand 7 dagen op 7 inbegrepen']},
+ {id:'conf',n:'Comfort',p:490,best:1,d:['Hotel 4★, 4 nachten, kamer voor 2 – € 340','Tolk bij elke afspraak in de praktijk – € 90','Rondleiding door Tirana met gids – € 60','Coördinatie en telefonische bijstand 7 dagen op 7 inbegrepen']},
+ {id:'prem',n:'Premium',p:890,d:['Hotel 5★, 4 nachten, kamer voor 2 – € 540','Tolk bij elke afspraak in de praktijk – € 90','Rondleiding door Tirana met gids – € 60','Uitstap naar Krujë voor 2 – € 90','Traditioneel Albanees diner voor 2 – € 90','Boeking van de vlucht – € 40','Waarde van de diensten: € 910']}];
+document.getElementById('plans').innerHTML=plans.map(x=>`<div class="plan${x.best?' best':''}">${x.best?'<span class="flag">Meest gekozen</span>':''}<h3>${x.n}</h3><div class="price">${eur(x.p)} <small>/ fase</small></div><ul>${x.d.map(e=>`<li>${e}</li>`).join('')}</ul><a class="btn${x.best?' red':''}" href="#configurateur" data-plan="${x.id}">${x.n} kiezen</a></div>`).join('');
 
 /* barème soins (exemple) : [id, nom, détail, prix Confort, prix Prestige] */
 const SOINS=[
@@ -842,7 +842,7 @@ try{const v=JSON.parse(localStorage.getItem('fa-cfg'));if(v&&v.plan)st=Object.as
 const unit={pers:'/ pers.',nuit:'/ nacht',jour:'/ dag',jourpers:'/ dag / pers.'};
 const opt=(name,type,[id,l,p,u])=>`<label class="opt"><input type="${type}" name="${name}" value="${id}"><span>${l}</span><em>${p?'+ '+eur(p)+' '+unit[u]:'Inbegrepen'}</em></label>`;
 const fp=document.getElementById('f-plan');
-fp.insertAdjacentHTML('beforeend',plans.map(x=>`<label class="opt"><input type="radio" name="plan" value="${x.id}"><span>${x.n}</span><em>${eur(x.p)} / patiënt</em></label>`).join(''));
+fp.insertAdjacentHTML('beforeend',plans.map(x=>`<label class="opt"><input type="radio" name="plan" value="${x.id}"><span>${x.n}</span><em>${eur(x.p)} / fase</em></label>`).join(''));
 document.getElementById('f-flight').insertAdjacentHTML('beforeend',C.flight.map(o=>opt('flight','radio',o)).join(''));
 document.getElementById('f-hotel').insertAdjacentHTML('beforeend',C.hotel.map(o=>opt('hotel','radio',o)).join(''));
 document.getElementById('f-extra').insertAdjacentHTML('beforeend',C.extra.map(o=>opt('extra','checkbox',o)).join(''));
@@ -853,7 +853,6 @@ const sync=()=>{paysSel.value=st.pays;for(const i of form.querySelectorAll('inpu
 const calc=()=>{
  const pax=1+st.comp,n=(st.nights=4),days=n+1,L=[];
  const pl=plans.find(x=>x.id===st.plan);L.push([`Vertrek: ${PAYS.find(p=>p.id===st.pays).n}`,'']);L.push([`Formule ${pl.n} (patiënt)`,pl.p]);
- if(st.comp)L.push([`Begeleider${st.comp>1?'s':''} × ${st.comp}`,st.comp*Math.round(pl.p*.4)]);
  if(n>5){const base={ess:60,conf:95,prem:145}[st.plan];L.push([`Extra nachten × ${n-5}`,(n-5)*base])}
  const f=C.flight.find(x=>x[0]===st.flight);if(f[2]&&st.plan!=='prem')L.push([`${f[1]} × ${pax}`,f[2]*pax]);
  const tier={h3:0,h4:1,h5:2},pt={ess:0,conf:1,prem:2}[st.plan],h=C.hotel.find(x=>x[0]===st.hotel);
@@ -914,7 +913,7 @@ const faq=[
  ['Ik kom uit Zwitserland of Canada: in welke munt is de offerte?','Onze diensten worden in euro berekend. Wij vermelden de tegenwaarde in Zwitserse frank of Canadese dollar op uw offerte, tegen de dagkoers.'],
  ['Hoeveel verblijven zijn nodig voor implantaten?','Altijd minstens twee: een eerste keer voor het plaatsen van de implantaten, daarna een tweede, minstens 3 maanden later, voor de definitieve prothesen. In sommige complexe gevallen kan een derde fase nodig zijn. Het precieze plan wordt door de chirurg bepaald.'],
  ['Mag ik iemand meebrengen?','Ja. Voeg uw begeleiders toe in de configurator: zij genieten mee van de transfers, het hotel en de uitstappen.'],
- ['Is de reis inbegrepen?','Vanaf € 3.000 aan behandeling vergoeden we uw vlucht voor het eerste verblijf tot € 150. Vanaf € 5.000 komen daar 4 hotelnachten (verblijf van 5 dagen) voor het eerste verblijf bij, tot € 50 per nacht. Het aanbod geldt voor de patiënt; begeleiders betalen hun eigen kosten.'],
+ ['Is de reis inbegrepen?','Vanaf € 3.000 aan behandeling vergoeden we uw vlucht voor de eerste fase tot € 150. Vanaf € 5.000 komen daar het verblijf voor 2 (tot € 50 per nacht, 4 nachten per fase), de transfers luchthaven ⇄ hotel en de ritten hotel ⇄ praktijk bij, voor alle fasen. Begeleiders betalen hun eigen kosten.'],
  ['Welke talen worden ter plaatse gesproken?','Uw coördinator in Tirana spreekt Frans en Engels, begeleidt u bij elke afspraak en vertaalt de gesprekken met het medisch team.'],
  ['Hoe verloopt de betaling?','De behandeling wordt in de praktijk betaald volgens de aanvaarde offerte. Verblijfsdiensten en extra’s worden apart gefactureerd door Le Fil d’Ariane.'],
  ['En als ik na mijn terugkeer opvolging nodig heb?','Dr. Karamelo verzorgt uw opvolging op afstand, en de praktijk blijft bereikbaar voor al uw postoperatieve vragen.']];
