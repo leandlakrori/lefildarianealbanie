@@ -19,7 +19,7 @@
 <meta property="og:description" content="Implantate, Kronen und Veneers in Tirana, mit Flug, Hotel, Transfers und Nachsorge für Sie organisiert.">
 <meta property="og:locale" content="de_DE">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"MedicalBusiness","name":"Le Fil d'Ariane","url":"https://lefildarianealbanie.fr/de","description":"Koordination von Zahnbehandlungen in Albanien für Patienten aus Europa und Kanada.","email":"contact@lefildarianealbanie.fr","telephone":"+355684761767","address":{"@type":"PostalAddress","streetAddress":"Rruga Durresit","postalCode":"1001","addressLocality":"Tirana","addressCountry":"AL"},"areaServed":["FR","BE","CH","LU","MC","CA"],"sameAs":["https://www.instagram.com/lefildarianealbanie/","https://www.facebook.com/profile.php?id=61589566101010"]}</script>
-<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#d0142c"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fil d'Ariane">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap">
 <style>
@@ -965,7 +965,7 @@ function show(){let id=(location.hash||(/[?&]flightSearch=/.test(location.search
  window.scrollTo(0,0);requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));}
 window.addEventListener('hashchange',show);show();})();
 </script>
-<script>document.querySelectorAll('.lang a').forEach(a=>a.addEventListener('click',e=>{if(location.hash){e.preventDefault();location.href=a.getAttribute('href')+location.hash}}));</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))</script><script>document.querySelectorAll('.lang a').forEach(a=>a.addEventListener('click',e=>{if(location.hash){e.preventDefault();location.href=a.getAttribute('href')+location.hash}}));</script>
 <style>
 #fa-chat-btn{position:fixed;right:18px;bottom:18px;z-index:60;width:74px;height:74px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;filter:drop-shadow(0 8px 18px rgba(11,61,92,.35));transition:transform .2s,bottom .25s}
 #fa-chat-btn:hover{transform:translateY(-3px) scale(1.04)}

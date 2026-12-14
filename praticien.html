@@ -110,7 +110,7 @@ body:not(.app) #mbar{display:none!important}
 tr.gift td{color:#1b8a4b}tr.gift td.n{font-weight:700}.tot .eco{background:#e9f7ef;color:#1b6b3c;border-radius:8px;padding:8px 10px!important;margin-top:6px;border:0!important;font-weight:700}
 .hint{background:#eef6fb;border:1px solid #b9d7ea;border-radius:10px;padding:9px 12px;font-size:12.5px;margin-top:10px;color:#0b3d5c}
 </style>
-<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"></head>
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#d0142c"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fil d'Ariane"></head>
 <body>
 <div id="auth" style="max-width:420px;margin:60px auto;padding:0 18px">
  <div class="panel"><img src="/pro-logo.png" alt="Le Fil d'Ariane" style="height:54px"><h3 style="margin-top:10px">Espace praticien</h3>
@@ -344,5 +344,5 @@ $('mPrev').onclick=()=>$('paper').scrollIntoView({behavior:'smooth'});$('mSend')
 const inFrame=window.self!==window.top;if(inFrame){['back','back2'].forEach(i=>{const e=$(i);if(e)e.style.display='none'})}
 
 </script>
-</body>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))</script></body>
 </html>
