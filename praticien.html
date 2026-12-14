@@ -113,11 +113,11 @@ body:not(.app) #mbar{display:none!important}
  <div style="display:flex;gap:8px;margin-top:12px"><button class="btn red" id="bLogin">Se connecter</button><button class="btn" id="toReg">Créer un compte</button></div></div>
  <div id="fReg" hidden><label>Nom et prénom</label><input type="text" id="rName" autocomplete="name"><label>E-mail</label><input type="email" id="rMail" autocomplete="username"><label>Mot de passe (8 caractères minimum)</label><input type="password" id="rPw" autocomplete="new-password">
  <div style="display:flex;gap:8px;margin-top:12px"><button class="btn red" id="bReg">Demander l'accès</button><button class="btn" id="toLog">J'ai déjà un compte</button></div></div>
- <p id="aMsg" style="font-size:13px;margin:12px 0 0"></p></div></div>
+ <p id="aMsg" style="font-size:13px;margin:12px 0 0"></p><p style="margin:14px 0 0;font-size:13px"><a href="/" id="back2" style="color:var(--sea)">‹ Retour au site lefildarianealbanie.fr</a></p></div></div>
 <div id="app" hidden>
 
 <div class="top">
-  <b>Espace praticien · Devis</b><span class="tag">ACCÈS PRIVÉ</span><span class="sp"></span>
+  <a id="back" href="/" style="color:#fff;text-decoration:none;font-size:22px;line-height:1;margin-right:2px" title="Retour au site">‹</a><b>Espace praticien · Devis</b><span class="tag">ACCÈS PRIVÉ</span><span class="sp"></span>
   <span id="who" style="font-size:13px;opacity:.85"></span>
   <button class="btn ghost" id="bNew">Nouveau</button>
   <button class="btn ghost" id="bPrint">Imprimer / PDF</button>
@@ -128,6 +128,7 @@ body:not(.app) #mbar{display:none!important}
   <div class="edit">
     <div class="panel">
       <h3>Patient</h3>
+      <div id="pWarn" role="alert" style="display:none;background:#fdecee;border:1px solid #d0142c;color:#a10f22;border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:6px"></div>
       <label>Nom et prénom</label><input type="text" id="pNom">
       <div class="g2"><div><label>Téléphone / WhatsApp</label><input type="tel" id="pTel"></div><div><label>E-mail</label><input type="email" id="pMail"></div></div>
       <div class="g2"><div><label>Pays</label><input type="text" id="pPays" value="France"></div><div><label>Date du devis</label><input type="date" id="dDate"></div></div>
@@ -260,7 +261,8 @@ $('bSend').onclick=async()=>{
  const miss=[['pNom','nom','le nom'],['pTel','tel','le téléphone / WhatsApp'],['pMail','mail','l\'e-mail']].filter(([id,k])=>!String(st[k]||'').trim()||(k==='mail'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(st[k])));
  document.querySelectorAll('#pNom,#pTel,#pMail').forEach(e=>e.style.borderColor='');
  if(miss.length){miss.forEach(([id])=>$(id).style.borderColor='#d0142c');$(miss[0][0]).scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>$(miss[0][0]).focus({preventScroll:true}),400);
-  alertBox('<b>Attention :</b> renseignez les informations du patient avant d\'envoyer le devis. Il manque '+miss.map(m=>m[2]).join(', ')+'.',true);return}
+  const w='<b>Attention :</b> renseignez les informations du patient avant d\'envoyer le devis. Il manque '+miss.map(m=>m[2]).join(', ')+'.';$('pWarn').innerHTML=w;$('pWarn').style.display='block';$('pWarn').scrollIntoView({behavior:'smooth',block:'start'});alertBox(w,true);return}
+ $('pWarn').style.display='none';
  if(!st.lines.length){alertBox('<b>Attention :</b> ajoutez au moins un soin au devis.',true);return}
  const b=$('bSend');b.disabled=true;b.textContent='Envoi…';
  try{const {s,j}=await api('devis',{devis:{num:st.num,date:st.date,val:st.val,patient:{nom:st.nom,tel:st.tel,mail:st.mail,pays:st.pays},lines:st.lines,form:st.form,pat:st.pat,acc:st.acc,nuit:st.nuit,opts:st.opts,rPct:st.rPct,rEur:st.rEur,note:st.note}});
@@ -281,6 +283,7 @@ $('bReg').onclick=async()=>{msg('Envoi de la demande…');try{const {s,j}=await 
  else msg(s===409?'Ce compte existe déjà : connectez-vous.':'Vérifiez le nom, l\'e-mail et le mot de passe (8 caractères minimum).')}catch(_){msg('Envoi impossible.')}};
 if(TOK)start().catch(()=>logout());
 $('mPrev').onclick=()=>$('paper').scrollIntoView({behavior:'smooth'});$('mSend').onclick=()=>$('bSend').click();
+const inFrame=window.self!==window.top;if(inFrame){['back','back2'].forEach(i=>{const e=$(i);if(e)e.style.display='none'})}
 
 </script>
 </body>
