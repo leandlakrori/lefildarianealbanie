@@ -302,6 +302,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);fl
   <h3 class="sf-h">Drie begeleidingsformules</h3>
   <p class="lead">Exclusief tandzorg en vlucht, per patiënt. Begeleiders kunt u toevoegen in de configurator.</p>
   <div class="plans" id="plans"></div>
+  <style>.offre{margin-top:28px;border:2px solid var(--red);border-radius:18px;padding:24px 26px;background:color-mix(in srgb,var(--red) 5%,var(--card))}.offre .otag{display:inline-block;background:var(--red);color:#fff;font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;margin-bottom:10px}.offre h3{font-size:22px}.offre .og{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:8px 0 12px}.offre .og>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.offre .og b{font-size:18px;color:var(--red)}.offre .og p{margin:.3em 0 0}.offre .on{font-size:14px;color:var(--soft);margin:0}@media(max-width:700px){.offre .og{grid-template-columns:1fr}}button[data-k=nights]{display:none}</style><div class="offre"><span class="otag">Reisaanbod</span><h3>Uw reis vergoed, afhankelijk van uw behandelplan</h3><div class="og"><div><b>Vanaf € 3.000 aan behandeling</b><p>Uw retourvlucht voor het eerste verblijf wordt vergoed, tot € 150.</p></div><div><b>Vanaf € 5.000 aan behandeling</b><p>Vlucht tot € 150, plus 4 hotelnachten (verblijf van 5 dagen) voor het eerste verblijf, tot € 50 per nacht.</p></div></div><p class="on">Op basis van het bedrag van de tandheelkundige behandeling in de aanvaarde offerte. Aanbod voor de patiënt: u mag gerust iemand meenemen, maar de kosten van uw begeleider (vlucht, hotel, maaltijden, uitstappen) zijn voor eigen rekening.</p></div>
 
   <h3 class="sf-h sp">Alle diensten, in één verblijf</h3>
   <p class="lead">Elk onderdeel toont wat inbegrepen is in de begeleiding en wat <b>tegen meerprijs</b> wordt aangeboden.</p>
@@ -659,7 +660,7 @@ const PAYS=[
  {id:'CH',n:'Zwitserland',f:vb('<rect width="30" height="20" fill="#d52b1e"/><path d="M13 4h4v4h4v4h-4v4h-4v-4H9V8h4z" fill="#fff"/>'),ap:'Genève, Zürich, Bazel',t:'Offerte in euro met de tegenwaarde in Zwitserse frank.',note:'Bedragen in euro, tegenwaarde in CHF op de offerte.'},
  {id:'LU',n:'Luxemburg',f:vb('<rect width="30" height="7" fill="#ed2939"/><rect y="7" width="30" height="6" fill="#fff"/><rect y="13" width="30" height="7" fill="#00a1de"/>'),ap:'Luxemburg-Findel of Charleroi',t:'Indien nodig regelen wij een transfer naar een nabijgelegen luchthaven.',note:''},
  {id:'MC',n:'Monaco',f:vb('<rect width="30" height="10" fill="#ce1126"/><rect y="10" width="30" height="10" fill="#fff"/>'),ap:'Nice Côte d’Azur, op 30 minuten',t:'Vertrek vanuit Nice, begeleiding mogelijk vanaf de luchthaven.',note:''},
- {id:'CA',n:'Canada',f:vb('<rect width="30" height="20" fill="#fff"/><rect width="7.5" height="20" fill="#d52b1e"/><rect x="22.5" width="7.5" height="20" fill="#d52b1e"/><path d="M15 4l1.2 2.6 1.8-.8-.6 4 2.4-1.6.6 1.4 1.6-.4-1 2.4 1 .6-4 2.6.4 1.4-3-.4V18h-.8v-2.2l-3 .4.4-1.4-4-2.6 1-.6-1-2.4 1.6.4.6-1.4 2.4 1.6-.6-4 1.8.8z" fill="#d52b1e"/>'),ap:'Toronto rechtstreeks in de zomer; Montreal, Ottawa, Québec, Vancouver, Calgary met tussenstop',t:'Langere reis: wij raden minstens 7 nachten aan en bundelen de behandelingen in zo weinig mogelijk verblijven.',note:'Vanuit Canada minstens 7 nachten voorzien. Bedragen in euro, tegenwaarde in CAD op de offerte.'},
+ {id:'CA',n:'Canada',f:vb('<rect width="30" height="20" fill="#fff"/><rect width="7.5" height="20" fill="#d52b1e"/><rect x="22.5" width="7.5" height="20" fill="#d52b1e"/><path d="M15 4l1.2 2.6 1.8-.8-.6 4 2.4-1.6.6 1.4 1.6-.4-1 2.4 1 .6-4 2.6.4 1.4-3-.4V18h-.8v-2.2l-3 .4.4-1.4-4-2.6 1-.6-1-2.4 1.6.4.6-1.4 2.4 1.6-.6-4 1.8.8z" fill="#d52b1e"/>'),ap:'Toronto rechtstreeks in de zomer; Montreal, Ottawa, Québec, Vancouver, Calgary met tussenstop',t:'Langere reis: verblijf van 5 dagen, 4 nachten; wij bundelen de behandelingen in zo weinig mogelijk verblijven.',note:'Verblijf van 5 dagen, 4 nachten. Bedragen in euro, tegenwaarde in CAD op de offerte.'},
  {id:'DE',n:'Duitsland',f:vb('<rect width="30" height="7" fill="#000"/><rect y="7" width="30" height="6" fill="#dd0000"/><rect y="13" width="30" height="7" fill="#ffce00"/>'),ap:'Frankfurt, München, Berlijn, Hamburg, Keulen-Bonn, Düsseldorf, Stuttgart en 6 andere luchthavens',t:'Het best verbonden land: rechtstreekse vluchten naar Tirana vanaf 13 luchthavens.',note:''},
  {id:'NL',n:'Nederland',f:vb('<rect width="30" height="7" fill="#ae1c28"/><rect y="7" width="30" height="6" fill="#fff"/><rect y="13" width="30" height="7" fill="#21468b"/>'),ap:'Eindhoven, en Amsterdam in het seizoen',t:'Rechtstreekse vluchten vanuit Eindhoven het hele jaar door, en vanuit Amsterdam in het seizoen.',note:''},
  {id:'AT',n:'Oostenrijk',f:vb('<rect width="30" height="7" fill="#c8102e"/><rect y="7" width="30" height="6" fill="#fff"/><rect y="13" width="30" height="7" fill="#c8102e"/>'),ap:'Wenen',t:'Rechtstreekse vluchten vanuit Wenen; vanuit het westen van Oostenrijk liggen München of Memmingen vaak dichterbij.',note:''}];
@@ -748,9 +749,9 @@ document.getElementById('svc').innerHTML=svcs.map(([i,t,p,l])=>`<article><div cl
 
 /* formules */
 const plans=[
- {id:'ess',n:'Essentieel',p:290,d:['Coördinatie van uw dossier','Transfers luchthaven ⇄ hotel','Begeleiding en tolk in de praktijk','Standaardhotel 3★ (5 nachten)','Telefonische bijstand 7 dagen op 7 tijdens uw verblijf']},
- {id:'conf',n:'Comfort',p:490,best:1,d:['Alles van Essentieel','Comforthotel 4★ (5 nachten)','Ritten hotel ⇄ praktijk','Halfpension in partnerrestaurants','Rondleiding in Tirana met gids']},
- {id:'prem',n:'Premium',p:890,d:['Alles van Comfort','Premiumhotel 5★ (5 nachten)','Privéchauffeur tijdens het hele verblijf','Boeking van de vlucht inbegrepen','Uitstap naar Krujë inbegrepen']}];
+ {id:'ess',n:'Essentieel',p:290,d:['Coördinatie van uw dossier','Transfers luchthaven ⇄ hotel','Begeleiding en tolk in de praktijk','Standaardhotel 3★ (5 dagen, 4 nachten)','Telefonische bijstand 7 dagen op 7 tijdens uw verblijf en de week na uw vertrek']},
+ {id:'conf',n:'Comfort',p:490,best:1,d:['Alles van Essentieel','Comforthotel 4★ (5 dagen, 4 nachten)','Ritten hotel ⇄ praktijk','Halfpension in partnerrestaurants','Rondleiding in Tirana met gids']},
+ {id:'prem',n:'Premium',p:890,d:['Alles van Comfort','Premiumhotel 5★ (5 dagen, 4 nachten)','Privéchauffeur tijdens het hele verblijf','Boeking van de vlucht inbegrepen','Uitstap naar Krujë inbegrepen']}];
 document.getElementById('plans').innerHTML=plans.map(x=>`<div class="plan${x.best?' best':''}">${x.best?'<span class="flag">Meest gekozen</span>':''}<h3>${x.n}</h3><div class="price">${eur(x.p)} <small>/ patiënt</small></div><ul>${x.d.map(e=>`<li>${e}</li>`).join('')}</ul><a class="btn${x.best?' red':''}" href="#configurateur" data-plan="${x.id}">${x.n} kiezen</a></div>`).join('');
 
 /* barème soins (exemple) : [id, nom, détail, prix Confort, prix Prestige] */
@@ -835,7 +836,7 @@ const C={
  hotel:[['h3','Standaard 3★',0],['h4','Comfort 4★',35,'nuit'],['h5','Premium 5★',85,'nuit']],
  extra:[['driver','Privéchauffeur',70,'jour'],['meals','Halfpension, restaurants',25,'jourpers'],['gastro','Gastronomisch diner',45,'pers']],
  visit:[['kruje','Krujë en zijn bazaar',45,'pers'],['berat','Berat, dagtrip',75,'pers'],['riviera','Rivièra en Ksamil, 2 dagen',190,'pers']]};
-const def={pays:'NL',plan:'conf',nights:5,comp:0,flight:'self',hotel:'h4',extra:['meals'],visit:[]};
+const def={pays:'NL',plan:'conf',nights:4,comp:0,flight:'self',hotel:'h4',extra:['meals'],visit:[]};
 let st=JSON.parse(JSON.stringify(def));
 try{const v=JSON.parse(localStorage.getItem('fa-cfg'));if(v&&v.plan)st=Object.assign(st,v)}catch(e){}
 const unit={pers:'/ pers.',nuit:'/ nacht',jour:'/ dag',jourpers:'/ dag / pers.'};
@@ -850,7 +851,7 @@ const form=document.getElementById('cfgForm');
 const paysSel=document.getElementById('paysSel');
 const sync=()=>{paysSel.value=st.pays;for(const i of form.querySelectorAll('input')){i.checked=Array.isArray(st[i.name])?st[i.name].includes(i.value):st[i.name]===i.value}};
 const calc=()=>{
- const pax=1+st.comp,n=st.nights,days=n+1,L=[];
+ const pax=1+st.comp,n=(st.nights=4),days=n+1,L=[];
  const pl=plans.find(x=>x.id===st.plan);L.push([`Vertrek: ${PAYS.find(p=>p.id===st.pays).n}`,'']);L.push([`Formule ${pl.n} (patiënt)`,pl.p]);
  if(st.comp)L.push([`Begeleider${st.comp>1?'s':''} × ${st.comp}`,st.comp*Math.round(pl.p*.4)]);
  if(n>5){const base={ess:60,conf:95,prem:145}[st.plan];L.push([`Extra nachten × ${n-5}`,(n-5)*base])}
@@ -874,7 +875,7 @@ const render=()=>{
  document.getElementById('tot').textContent=(simFrom()&&simTotal()?SX.fr+' ':'')+eur(t);
  try{localStorage.setItem('fa-cfg',JSON.stringify(st))}catch(e){}
  return {L,t}};
-paysSel.addEventListener('change',()=>{st.pays=paysSel.value;if(st.pays==='CA'&&st.nights<7)st.nights=7;render()});
+paysSel.addEventListener('change',()=>{st.pays=paysSel.value;render()});
 form.addEventListener('change',e=>{const i=e.target;if(!i.name)return;
  if(i.type==='radio')st[i.name]=i.value;else if(i.type==='checkbox')st[i.name]=[...form.querySelectorAll(`input[name=${i.name}]:checked`)].map(x=>x.value);render()});
 form.addEventListener('click',e=>{const bt=e.target.closest('button[data-k]');if(!bt)return;const k=bt.dataset.k,d=+bt.dataset.d;
@@ -913,6 +914,7 @@ const faq=[
  ['Ik kom uit Zwitserland of Canada: in welke munt is de offerte?','Onze diensten worden in euro berekend. Wij vermelden de tegenwaarde in Zwitserse frank of Canadese dollar op uw offerte, tegen de dagkoers.'],
  ['Hoeveel verblijven zijn nodig voor implantaten?','Altijd minstens twee: een eerste keer voor het plaatsen van de implantaten, daarna een tweede, minstens 3 maanden later, voor de definitieve prothesen. In sommige complexe gevallen kan een derde fase nodig zijn. Het precieze plan wordt door de chirurg bepaald.'],
  ['Mag ik iemand meebrengen?','Ja. Voeg uw begeleiders toe in de configurator: zij genieten mee van de transfers, het hotel en de uitstappen.'],
+ ['Is de reis inbegrepen?','Vanaf € 3.000 aan behandeling vergoeden we uw vlucht voor het eerste verblijf tot € 150. Vanaf € 5.000 komen daar 4 hotelnachten (verblijf van 5 dagen) voor het eerste verblijf bij, tot € 50 per nacht. Het aanbod geldt voor de patiënt; begeleiders betalen hun eigen kosten.'],
  ['Welke talen worden ter plaatse gesproken?','Uw coördinator in Tirana spreekt Frans en Engels, begeleidt u bij elke afspraak en vertaalt de gesprekken met het medisch team.'],
  ['Hoe verloopt de betaling?','De behandeling wordt in de praktijk betaald volgens de aanvaarde offerte. Verblijfsdiensten en extra’s worden apart gefactureerd door Le Fil d’Ariane.'],
  ['En als ik na mijn terugkeer opvolging nodig heb?','Dr. Karamelo verzorgt uw opvolging op afstand, en de praktijk blijft bereikbaar voor al uw postoperatieve vragen.']];

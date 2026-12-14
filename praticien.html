@@ -147,7 +147,7 @@ body:not(.app) #mbar{display:none!important}
       </div>
       <div class="g2">
         <div><label>Accompagnants (40 %)</label><input type="number" id="sAcc" value="0" min="0"></div>
-        <div><label>Nuits supplémentaires</label><input type="number" id="sNuit" value="0" min="0"></div>
+        <div hidden><label>Nuits supplémentaires</label><input type="number" id="sNuit" value="0" min="0"></div>
       </div>
       <label style="margin-top:10px">Options (quantité)</label>
       <div id="opts"></div>
@@ -224,7 +224,7 @@ $('lines').addEventListener('input',e=>{const i=e.target;const r=i.closest('tr')
  renderTotals()});
 $('lines').addEventListener('click',e=>{const b=e.target.closest('.x');if(!b)return;st.lines.splice(+b.closest('tr').dataset.i,1);render()});
 function stayLines(){const L=[];const f=FORM[st.form];
- if(f){if(st.pat)L.push({n:f.n+' (5 nuits incluses)',q:st.pat,p:f.p,u:'patient'});if(st.acc)L.push({n:f.n+' – accompagnant (40 %)',q:st.acc,p:Math.round(f.p*0.4),u:'pers.'});
+ if(f){if(st.pat)L.push({n:f.n+' (5 jours, 4 nuits)',q:st.pat,p:f.p,u:'patient'});if(st.acc)L.push({n:f.n+' – accompagnant (40 %)',q:st.acc,p:Math.round(f.p*0.4),u:'pers.'});
   if(st.nuit)L.push({n:'Nuit supplémentaire ('+f.n.replace('Formule ','')+')',q:st.nuit*(st.pat+st.acc||1),p:f.nuit,u:'nuit'})}
  OPTS.forEach(([k,n,u,p])=>{const q=st.opts[k]||0;if(q)L.push({n:n,q,p,u})});return L}
 function calc(){let soins=0,off=0;st.lines.forEach(l=>{const v=l.q*l.p;if(l.off)off+=v;else soins+=v});

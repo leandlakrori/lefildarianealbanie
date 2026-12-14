@@ -302,6 +302,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);fl
   <h3 class="sf-h">Three support packages</h3>
   <p class="lead">Excluding dental treatment and flights, per patient. Companions can be added in the stay builder.</p>
   <div class="plans" id="plans"></div>
+  <style>.offre{margin-top:28px;border:2px solid var(--red);border-radius:18px;padding:24px 26px;background:color-mix(in srgb,var(--red) 5%,var(--card))}.offre .otag{display:inline-block;background:var(--red);color:#fff;font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;margin-bottom:10px}.offre h3{font-size:22px}.offre .og{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:8px 0 12px}.offre .og>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.offre .og b{font-size:18px;color:var(--red)}.offre .og p{margin:.3em 0 0}.offre .on{font-size:14px;color:var(--soft);margin:0}@media(max-width:700px){.offre .og{grid-template-columns:1fr}}button[data-k=nights]{display:none}</style><div class="offre"><span class="otag">Travel offer</span><h3>Your trip covered, depending on your treatment plan</h3><div class="og"><div><b>From €3,000 of treatment</b><p>Your return flight for the first stay is covered, up to €150.</p></div><div><b>From €5,000 of treatment</b><p>Flight up to €150, plus 4 hotel nights (5-day stay) for the first stay, up to €50 per night.</p></div></div><p class="on">Based on the dental treatment amount in the accepted quote. Offer reserved for the patient: you are welcome to come with someone, but your companion's costs (flight, hotel, meals, visits) are their own.</p></div>
 
   <h3 class="sf-h sp">Every service, in one stay</h3>
   <p class="lead">Each section shows what is included in our support and what is offered <b>as an extra</b>.</p>
@@ -659,7 +660,7 @@ const PAYS=[
  {id:'CH',n:'Switzerland',f:vb('<rect width="30" height="20" fill="#d52b1e"/><path d="M13 4h4v4h4v4h-4v4h-4v-4H9V8h4z" fill="#fff"/>'),ap:'Geneva, Zurich, Basel',t:'Quote in euros with the equivalent in Swiss francs.',note:'Amounts shown in euros, CHF equivalent given on the quote.'},
  {id:'LU',n:'Luxembourg',f:vb('<rect width="30" height="7" fill="#ed2939"/><rect y="7" width="30" height="6" fill="#fff"/><rect y="13" width="30" height="7" fill="#00a1de"/>'),ap:'Luxembourg-Findel, or Charleroi',t:'If needed, we add a transfer to a nearby airport.',note:''},
  {id:'MC',n:'Monaco',f:vb('<rect width="30" height="10" fill="#ce1126"/><rect y="10" width="30" height="10" fill="#fff"/>'),ap:'Nice Côte d’Azur, 30 minutes away',t:'Departure from Nice, assistance possible from the airport onwards.',note:''},
- {id:'CA',n:'Canada',f:vb('<rect width="30" height="20" fill="#fff"/><rect width="7.5" height="20" fill="#d52b1e"/><rect x="22.5" width="7.5" height="20" fill="#d52b1e"/><path d="M15 4l1.2 2.6 1.8-.8-.6 4 2.4-1.6.6 1.4 1.6-.4-1 2.4 1 .6-4 2.6.4 1.4-3-.4V18h-.8v-2.2l-3 .4.4-1.4-4-2.6 1-.6-1-2.4 1.6.4.6-1.4 2.4 1.6-.6-4 1.8.8z" fill="#d52b1e"/>'),ap:'Toronto direct in summer; Montreal, Ottawa, Quebec City, Vancouver, Calgary with a stopover',t:'A longer journey: we recommend at least 7 nights and group treatments into as few stays as possible.',note:'From Canada, plan at least 7 nights. Amounts in euros, CAD equivalent on the quote.'},
+ {id:'CA',n:'Canada',f:vb('<rect width="30" height="20" fill="#fff"/><rect width="7.5" height="20" fill="#d52b1e"/><rect x="22.5" width="7.5" height="20" fill="#d52b1e"/><path d="M15 4l1.2 2.6 1.8-.8-.6 4 2.4-1.6.6 1.4 1.6-.4-1 2.4 1 .6-4 2.6.4 1.4-3-.4V18h-.8v-2.2l-3 .4.4-1.4-4-2.6 1-.6-1-2.4 1.6.4.6-1.4 2.4 1.6-.6-4 1.8.8z" fill="#d52b1e"/>'),ap:'Toronto direct in summer; Montreal, Ottawa, Quebec City, Vancouver, Calgary with a stopover',t:'A longer journey: 5-day, 4-night stay; we group treatments into as few stays as possible.',note:'5-day, 4-night stay. Amounts in euros, CAD equivalent on the quote.'},
  {id:'DE',n:'Germany',f:vb('<rect width="30" height="7" fill="#000"/><rect y="7" width="30" height="6" fill="#dd0000"/><rect y="13" width="30" height="7" fill="#ffce00"/>'),ap:'Frankfurt, Munich, Berlin, Hamburg, Cologne-Bonn, Düsseldorf, Stuttgart and 6 other airports',t:'The best-connected country to Tirana: direct flights from 13 airports.',note:''},
  {id:'NL',n:'Netherlands',f:vb('<rect width="30" height="7" fill="#ae1c28"/><rect y="7" width="30" height="6" fill="#fff"/><rect y="13" width="30" height="7" fill="#21468b"/>'),ap:'Eindhoven, and Amsterdam in season',t:'Direct flights from Eindhoven all year round, and from Amsterdam in season.',note:''},
  {id:'AT',n:'Austria',f:vb('<rect width="30" height="7" fill="#c8102e"/><rect y="7" width="30" height="6" fill="#fff"/><rect y="13" width="30" height="7" fill="#c8102e"/>'),ap:'Vienna',t:'Direct flights from Vienna; from western Austria, Munich or Memmingen are often closer.',note:''}];
@@ -748,9 +749,9 @@ document.getElementById('svc').innerHTML=svcs.map(([i,t,p,l])=>`<article><div cl
 
 /* formules */
 const plans=[
- {id:'ess',n:'Essential',p:290,d:['Coordination of your file','Airport ⇄ hotel transfers','Escort and interpreter at the clinic','Standard 3★ hotel (5 nights)','Phone assistance 7 days a week during your stay']},
- {id:'conf',n:'Comfort',p:490,best:1,d:['Everything in Essential','Comfort 4★ hotel (5 nights)','Hotel ⇄ clinic journeys','Half board at partner restaurants','Guided tour of Tirana']},
- {id:'prem',n:'Premium',p:890,d:['Everything in Comfort','Premium 5★ hotel (5 nights)','Private driver for the whole stay','Flight booking included','Krujë excursion included']}];
+ {id:'ess',n:'Essential',p:290,d:['Coordination of your file','Airport ⇄ hotel transfers','Escort and interpreter at the clinic','Standard 3★ hotel (5 days, 4 nights)','Phone assistance 7 days a week during your stay and the week after you leave']},
+ {id:'conf',n:'Comfort',p:490,best:1,d:['Everything in Essential','Comfort 4★ hotel (5 days, 4 nights)','Hotel ⇄ clinic journeys','Half board at partner restaurants','Guided tour of Tirana']},
+ {id:'prem',n:'Premium',p:890,d:['Everything in Comfort','Premium 5★ hotel (5 days, 4 nights)','Private driver for the whole stay','Flight booking included','Krujë excursion included']}];
 document.getElementById('plans').innerHTML=plans.map(x=>`<div class="plan${x.best?' best':''}">${x.best?'<span class="flag">Most popular</span>':''}<h3>${x.n}</h3><div class="price">${eur(x.p)} <small>/ patient</small></div><ul>${x.d.map(e=>`<li>${e}</li>`).join('')}</ul><a class="btn${x.best?' red':''}" href="#configurateur" data-plan="${x.id}">Choose ${x.n}</a></div>`).join('');
 
 /* barème soins (exemple) : [id, nom, détail, prix Confort, prix Prestige] */
@@ -835,7 +836,7 @@ const C={
  hotel:[['h3','Standard 3★',0],['h4','Comfort 4★',35,'nuit'],['h5','Premium 5★',85,'nuit']],
  extra:[['driver','Private driver',70,'jour'],['meals','Half board, restaurants',25,'jourpers'],['gastro','Gourmet dinner',45,'pers']],
  visit:[['kruje','Krujë and its bazaar',45,'pers'],['berat','Berat, full day',75,'pers'],['riviera','Riviera and Ksamil, 2 days',190,'pers']]};
-const def={pays:'FR',plan:'conf',nights:5,comp:0,flight:'self',hotel:'h4',extra:['meals'],visit:[]};
+const def={pays:'FR',plan:'conf',nights:4,comp:0,flight:'self',hotel:'h4',extra:['meals'],visit:[]};
 let st=JSON.parse(JSON.stringify(def));
 try{const v=JSON.parse(localStorage.getItem('fa-cfg'));if(v&&v.plan)st=Object.assign(st,v)}catch(e){}
 const unit={pers:'/ person',nuit:'/ night',jour:'/ day',jourpers:'/ day / person'};
@@ -850,7 +851,7 @@ const form=document.getElementById('cfgForm');
 const paysSel=document.getElementById('paysSel');
 const sync=()=>{paysSel.value=st.pays;for(const i of form.querySelectorAll('input')){i.checked=Array.isArray(st[i.name])?st[i.name].includes(i.value):st[i.name]===i.value}};
 const calc=()=>{
- const pax=1+st.comp,n=st.nights,days=n+1,L=[];
+ const pax=1+st.comp,n=(st.nights=4),days=n+1,L=[];
  const pl=plans.find(x=>x.id===st.plan);L.push([`Departure: ${PAYS.find(p=>p.id===st.pays).n}`,'']);L.push([`${pl.n} package (patient)`,pl.p]);
  if(st.comp)L.push([`Companion${st.comp>1?'s':''} × ${st.comp}`,st.comp*Math.round(pl.p*.4)]);
  if(n>5){const base={ess:60,conf:95,prem:145}[st.plan];L.push([`Extra nights × ${n-5}`,(n-5)*base])}
@@ -874,7 +875,7 @@ const render=()=>{
  document.getElementById('tot').textContent=(simFrom()&&simTotal()?SX.fr+' ':'')+eur(t);
  try{localStorage.setItem('fa-cfg',JSON.stringify(st))}catch(e){}
  return {L,t}};
-paysSel.addEventListener('change',()=>{st.pays=paysSel.value;if(st.pays==='CA'&&st.nights<7)st.nights=7;render()});
+paysSel.addEventListener('change',()=>{st.pays=paysSel.value;render()});
 form.addEventListener('change',e=>{const i=e.target;if(!i.name)return;
  if(i.type==='radio')st[i.name]=i.value;else if(i.type==='checkbox')st[i.name]=[...form.querySelectorAll(`input[name=${i.name}]:checked`)].map(x=>x.value);render()});
 form.addEventListener('click',e=>{const bt=e.target.closest('button[data-k]');if(!bt)return;const k=bt.dataset.k,d=+bt.dataset.d;
@@ -913,6 +914,7 @@ const faq=[
  ['I’m coming from Switzerland or Canada: what currency is the quote in?','Our services are priced in euros. We show the equivalent in Swiss francs or Canadian dollars on your quote, at the day’s exchange rate.'],
  ['How many stays do implants take?','Always at least two: a first visit to place the implants, then a second one, at least 3 months later, for the permanent prostheses. In some complex cases, a third phase may be needed. The exact plan is set by the surgeon.'],
  ['Can someone come with me?','Yes. Add your companions in the stay builder: they share the transfers, hotel and sightseeing.'],
+ ['Is the trip included?','From €3,000 of treatment, your flight for the first stay is covered up to €150. From €5,000, 4 hotel nights (5-day stay) for the first stay are added, up to €50 per night. The offer is for the patient; companions pay their own costs.'],
  ['Who speaks English on site?','Your coordinator in Tirana speaks English and French, accompanies you to every appointment and translates your conversations with the medical team.'],
  ['How does payment work?','Treatment is paid at the clinic according to the accepted quote. Stay services and extras are invoiced separately by Le Fil d’Ariane.'],
  ['What if I need follow-up after I return home?','Dr Karamelo provides your follow-up remotely, and the clinic remains available for any post-operative questions.']];

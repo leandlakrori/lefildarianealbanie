@@ -302,6 +302,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);fl
   <h3 class="sf-h">Trois formules d'accompagnement</h3>
   <p class="lead">Hors soins dentaires et hors vol, par patient. Les accompagnants peuvent être ajoutés dans le configurateur.</p>
   <div class="plans" id="plans"></div>
+  <style>.offre{margin-top:28px;border:2px solid var(--red);border-radius:18px;padding:24px 26px;background:color-mix(in srgb,var(--red) 5%,var(--card))}.offre .otag{display:inline-block;background:var(--red);color:#fff;font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;margin-bottom:10px}.offre h3{font-size:22px}.offre .og{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:8px 0 12px}.offre .og>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.offre .og b{font-size:18px;color:var(--red)}.offre .og p{margin:.3em 0 0}.offre .on{font-size:14px;color:var(--soft);margin:0}@media(max-width:700px){.offre .og{grid-template-columns:1fr}}button[data-k=nights]{display:none}</style><div class="offre"><span class="otag">Offre voyage</span><h3>Votre voyage offert selon votre plan de traitement</h3><div class="og"><div><b>Dès 3 000 € de soins</b><p>Votre billet d'avion aller-retour pour le premier séjour est pris en charge, jusqu'à 150 €.</p></div><div><b>Dès 5 000 € de soins</b><p>Billet d'avion jusqu'à 150 €, plus 4 nuits d'hôtel (séjour de 5 jours) pour le premier séjour, jusqu'à 50 € la nuit.</p></div></div><p class="on">Montant des soins dentaires du devis accepté. Offre réservée au patient : vous pouvez venir accompagné, les frais de votre accompagnant (vol, hôtel, repas, visites) restent à sa charge.</p></div>
 
   <h3 class="sf-h sp">Tous les services, réunis en un séjour</h3>
   <p class="lead">Chaque section précise ce qui est compris dans l'accompagnement et ce qui est proposé <b>en supplément</b>.</p>
@@ -659,7 +660,7 @@ const PAYS=[
  {id:'CH',n:'Suisse',f:vb('<rect width="30" height="20" fill="#d52b1e"/><path d="M13 4h4v4h4v4h-4v4h-4v-4H9V8h4z" fill="#fff"/>'),ap:'Genève, Zurich, Bâle',t:'Devis indiqué en euros avec équivalent en francs suisses.',note:'Montants affichés en euros, équivalent en CHF précisé sur le devis.'},
  {id:'LU',n:'Luxembourg',f:vb('<rect width="30" height="7" fill="#ed2939"/><rect y="7" width="30" height="6" fill="#fff"/><rect y="13" width="30" height="7" fill="#00a1de"/>'),ap:'Luxembourg-Findel, ou Charleroi',t:'Nous combinons au besoin un transfert vers un aéroport voisin.',note:''},
  {id:'MC',n:'Monaco',f:vb('<rect width="30" height="10" fill="#ce1126"/><rect y="10" width="30" height="10" fill="#fff"/>'),ap:'Nice Côte d\'Azur, à 30 minutes',t:'Départ depuis Nice, accompagnement possible dès l\'aéroport.',note:''},
- {id:'CA',n:'Canada',f:vb('<rect width="30" height="20" fill="#fff"/><rect width="7.5" height="20" fill="#d52b1e"/><rect x="22.5" width="7.5" height="20" fill="#d52b1e"/><path d="M15 4l1.2 2.6 1.8-.8-.6 4 2.4-1.6.6 1.4 1.6-.4-1 2.4 1 .6-4 2.6.4 1.4-3-.4V18h-.8v-2.2l-3 .4.4-1.4-4-2.6 1-.6-1-2.4 1.6.4.6-1.4 2.4 1.6-.6-4 1.8.8z" fill="#d52b1e"/>'),ap:'Toronto en direct l\'été, Montréal, Ottawa, Québec, Vancouver, Calgary avec escale',t:'Voyage plus long : nous conseillons au moins 7 nuits et regroupons les soins sur un minimum de séjours.',note:'Depuis le Canada, prévoyez au moins 7 nuits. Montants en euros, équivalent en CAD sur le devis.'},
+ {id:'CA',n:'Canada',f:vb('<rect width="30" height="20" fill="#fff"/><rect width="7.5" height="20" fill="#d52b1e"/><rect x="22.5" width="7.5" height="20" fill="#d52b1e"/><path d="M15 4l1.2 2.6 1.8-.8-.6 4 2.4-1.6.6 1.4 1.6-.4-1 2.4 1 .6-4 2.6.4 1.4-3-.4V18h-.8v-2.2l-3 .4.4-1.4-4-2.6 1-.6-1-2.4 1.6.4.6-1.4 2.4 1.6-.6-4 1.8.8z" fill="#d52b1e"/>'),ap:'Toronto en direct l\'été, Montréal, Ottawa, Québec, Vancouver, Calgary avec escale',t:'Voyage plus long : séjour de 5 jours, 4 nuits ; nous regroupons les soins sur un minimum de séjours.',note:'Séjour de 5 jours, 4 nuits. Montants en euros, équivalent en CAD sur le devis.'},
  {id:'DE',n:'Allemagne',f:vb('<rect width="30" height="7" fill="#000"/><rect y="7" width="30" height="6" fill="#dd0000"/><rect y="13" width="30" height="7" fill="#ffce00"/>'),ap:'Francfort, Munich, Berlin, Hambourg, Cologne-Bonn, Düsseldorf, Stuttgart et 6 autres aéroports',t:'Le pays le mieux relié à Tirana : vols directs depuis 13 aéroports.',note:''},
  {id:'NL',n:'Pays-Bas',f:vb('<rect width="30" height="7" fill="#ae1c28"/><rect y="7" width="30" height="6" fill="#fff"/><rect y="13" width="30" height="7" fill="#21468b"/>'),ap:'Eindhoven, et Amsterdam en saison',t:'Vols directs depuis Eindhoven toute l\'année, et depuis Amsterdam en saison.',note:''},
  {id:'AT',n:'Autriche',f:vb('<rect width="30" height="7" fill="#c8102e"/><rect y="7" width="30" height="6" fill="#fff"/><rect y="13" width="30" height="7" fill="#c8102e"/>'),ap:'Vienne',t:'Vols directs depuis Vienne ; depuis l\'ouest du pays, Munich ou Memmingen sont souvent plus proches.',note:''}];
@@ -748,9 +749,9 @@ document.getElementById('svc').innerHTML=svcs.map(([i,t,p,l])=>`<article><div cl
 
 /* formules */
 const plans=[
- {id:'ess',n:'Essentiel',p:290,d:['Coordination du dossier en français','Transferts aéroport ⇄ hôtel','Accompagnement et interprète au cabinet','Hôtel standard 3★ (5 nuits)','Assistance téléphonique 7j/7 pendant votre séjour']},
- {id:'conf',n:'Confort',p:490,best:1,d:['Tout l\'Essentiel','Hôtel confort 4★ (5 nuits)','Trajets hôtel ⇄ cabinet','Demi-pension restaurants partenaires','Tour de Tirana avec guide']},
- {id:'prem',n:'Premium',p:890,d:['Tout le Confort','Hôtel premium 5★ (5 nuits)','Chauffeur privé pendant tout le séjour','Réservation du vol incluse','Excursion à Krujë incluse']}];
+ {id:'ess',n:'Essentiel',p:290,d:['Coordination du dossier en français','Transferts aéroport ⇄ hôtel','Accompagnement et interprète au cabinet','Hôtel standard 3★ (5 jours, 4 nuits)','Assistance téléphonique 7j/7 pendant votre séjour et la semaine suivant votre départ']},
+ {id:'conf',n:'Confort',p:490,best:1,d:['Tout l\'Essentiel','Hôtel confort 4★ (5 jours, 4 nuits)','Trajets hôtel ⇄ cabinet','Demi-pension restaurants partenaires','Tour de Tirana avec guide']},
+ {id:'prem',n:'Premium',p:890,d:['Tout le Confort','Hôtel premium 5★ (5 jours, 4 nuits)','Chauffeur privé pendant tout le séjour','Réservation du vol incluse','Excursion à Krujë incluse']}];
 document.getElementById('plans').innerHTML=plans.map(x=>`<div class="plan${x.best?' best':''}">${x.best?'<span class="flag">Le plus choisi</span>':''}<h3>${x.n}</h3><div class="price">${eur(x.p)} <small>/ patient</small></div><ul>${x.d.map(e=>`<li>${e}</li>`).join('')}</ul><a class="btn${x.best?' red':''}" href="#configurateur" data-plan="${x.id}">Choisir ${x.n}</a></div>`).join('');
 
 /* barème soins (exemple) : [id, nom, détail, prix Confort, prix Prestige] */
@@ -835,7 +836,7 @@ const C={
  hotel:[['h3','Standard 3★',0],['h4','Confort 4★',35,'nuit'],['h5','Premium 5★',85,'nuit']],
  extra:[['driver','Chauffeur privé',70,'jour'],['meals','Demi-pension restaurants',25,'jourpers'],['gastro','Dîner gastronomique',45,'pers']],
  visit:[['kruje','Krujë et son bazar',45,'pers'],['berat','Berat, journée',75,'pers'],['riviera','Riviera et Ksamil, 2 jours',190,'pers']]};
-const def={pays:'FR',plan:'conf',nights:5,comp:0,flight:'self',hotel:'h4',extra:['meals'],visit:[]};
+const def={pays:'FR',plan:'conf',nights:4,comp:0,flight:'self',hotel:'h4',extra:['meals'],visit:[]};
 let st=JSON.parse(JSON.stringify(def));
 try{const v=JSON.parse(localStorage.getItem('fa-cfg'));if(v&&v.plan)st=Object.assign(st,v)}catch(e){}
 const unit={pers:'/ pers.',nuit:'/ nuit',jour:'/ jour',jourpers:'/ jour / pers.'};
@@ -850,7 +851,7 @@ const form=document.getElementById('cfgForm');
 const paysSel=document.getElementById('paysSel');
 const sync=()=>{paysSel.value=st.pays;for(const i of form.querySelectorAll('input')){i.checked=Array.isArray(st[i.name])?st[i.name].includes(i.value):st[i.name]===i.value}};
 const calc=()=>{
- const pax=1+st.comp,n=st.nights,days=n+1,L=[];
+ const pax=1+st.comp,n=(st.nights=4),days=n+1,L=[];
  const pl=plans.find(x=>x.id===st.plan);L.push([`Départ : ${PAYS.find(p=>p.id===st.pays).n}`,'']);L.push([`Formule ${pl.n} (patient)`,pl.p]);
  if(st.comp)L.push([`Accompagnant${st.comp>1?'s':''} × ${st.comp}`,st.comp*Math.round(pl.p*.4)]);
  if(n>5){const base={ess:60,conf:95,prem:145}[st.plan];L.push([`Nuits supplémentaires × ${n-5}`,(n-5)*base])}
@@ -874,7 +875,7 @@ const render=()=>{
  document.getElementById('tot').textContent=(simFrom()&&simTotal()?SX.fr+' ':'')+eur(t);
  try{localStorage.setItem('fa-cfg',JSON.stringify(st))}catch(e){}
  return {L,t}};
-paysSel.addEventListener('change',()=>{st.pays=paysSel.value;if(st.pays==='CA'&&st.nights<7)st.nights=7;render()});
+paysSel.addEventListener('change',()=>{st.pays=paysSel.value;render()});
 form.addEventListener('change',e=>{const i=e.target;if(!i.name)return;
  if(i.type==='radio')st[i.name]=i.value;else if(i.type==='checkbox')st[i.name]=[...form.querySelectorAll(`input[name=${i.name}]:checked`)].map(x=>x.value);render()});
 form.addEventListener('click',e=>{const bt=e.target.closest('button[data-k]');if(!bt)return;const k=bt.dataset.k,d=+bt.dataset.d;
@@ -913,6 +914,7 @@ const faq=[
  ['Je viens de Suisse ou du Canada : dans quelle monnaie est le devis ?','Nos prestations sont établies en euros. Nous indiquons l\'équivalent en francs suisses ou en dollars canadiens sur votre devis, au taux du jour.'],
  ['Combien de séjours pour des implants ?','Toujours au moins deux : une première venue pour la pose des implants, puis une seconde, au moins 3 mois plus tard, pour les prothèses définitives. Dans certains cas complexes, une troisième phase peut être nécessaire. Le plan exact est fixé par le chirurgien.'],
  ['Puis-je venir accompagné ?','Oui. Ajoutez vos accompagnants dans le configurateur : ils profitent des transferts, de l\'hôtel et des visites.'],
+ ['Le voyage est-il offert ?','Dès 3 000 € de soins, votre billet d\'avion pour le premier séjour est pris en charge jusqu\'à 150 €. Dès 5 000 €, s\'ajoutent 4 nuits d\'hôtel (séjour de 5 jours) pour le premier séjour, jusqu\'à 50 € la nuit. L\'offre concerne le patient ; les frais de l\'accompagnant restent à sa charge.'],
  ['Qui parle français sur place ?','Votre coordinateur à Tirana vous accompagne à chaque rendez-vous et traduit les échanges avec l\'équipe médicale.'],
  ['Comment se passe le paiement ?','Les soins sont réglés au cabinet selon le devis accepté. Les prestations de séjour et les suppléments sont facturés séparément par Le Fil d\'Ariane.'],
  ['Et si j\'ai besoin d\'un suivi après mon retour ?','Le Dr Karamelo assure votre suivi à distance, en français, et le cabinet reste joignable pour toute question post-opératoire.']];
