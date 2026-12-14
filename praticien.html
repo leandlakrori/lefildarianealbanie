@@ -31,7 +31,10 @@ textarea{min-height:60px;resize:vertical}
 .it .nm{flex:1}.it .pr{white-space:nowrap;font-weight:700;color:var(--red);font-size:13px}.it .lk{white-space:nowrap;color:var(--soft);font-size:11px}
 .it .pr.q{color:var(--soft);font-style:italic;font-weight:400}
 .search{margin-bottom:6px}
-.opt{display:grid;grid-template-columns:1fr 70px 64px;gap:6px;align-items:center;padding:4px 0;border-bottom:1px solid var(--line);font-size:13px}
+.stp{display:inline-flex;align-items:center;gap:4px;flex:none}.stp output{min-width:30px;text-align:center;font-weight:800;border:1px solid var(--line);border-radius:8px;padding:3px 4px;background:#fff;font-size:13px}.stp input{width:46px!important;text-align:center;padding:4px!important}
+.it.on{background:#eef6fb}.it.on .stp output{border-color:#0b3d5c;color:#0b3d5c}
+#bClear{background:#fff;color:#a10f22;border:1px solid #d0142c}#bClear.cf{background:#d0142c;color:#fff}
+.opt{display:grid;grid-template-columns:1fr auto 64px;gap:6px;align-items:center;padding:4px 0;border-bottom:1px solid var(--line);font-size:13px}
 .opt input{padding:4px 6px}
 .saved li{display:flex;gap:6px;align-items:center;padding:4px 0;border-bottom:1px solid var(--line);font-size:13px}
 .saved li span{flex:1}
@@ -88,7 +91,7 @@ table.d input.n{text-align:right}
  .panel{padding:12px;border-radius:12px}
  .g2{grid-template-columns:1fr}
  .it{padding:10px;gap:8px}.it .nm{flex:1 1 auto;min-width:0}.it .btn.sm{padding:8px 14px;font-size:16px}
- .opt{grid-template-columns:1fr 64px;row-gap:2px}.opt>span:last-child{grid-column:1/-1;text-align:left!important}
+ .opt{grid-template-columns:1fr auto;row-gap:2px}.stp .btn.sm{padding:8px 13px!important;font-size:17px!important}.stp output{min-width:36px;font-size:15px}.opt>span:last-child{grid-column:1/-1;text-align:left!important}
  .paper{padding:16px 14px;border-radius:12px}
  .dh img{height:40px}.dh h1{font-size:20px}.dh .m{font-size:11px}
  .parties{grid-template-columns:1fr;gap:10px;margin:12px 0}
@@ -139,6 +142,7 @@ tr.gift td{color:#1b8a4b}tr.gift td.n{font-weight:700}.tot .eco{background:#e9f7
     </div>
     <div class="panel">
       <h3>Soins</h3>
+      <div style="display:flex;justify-content:flex-end;margin:-4px 0 8px"><button type="button" class="btn sm" id="bClear">Vider le devis</button></div>
       <input type="text" class="search" id="q" placeholder="Rechercher un soin…">
       <div id="catalog"></div>
     </div>
@@ -146,7 +150,7 @@ tr.gift td{color:#1b8a4b}tr.gift td.n{font-weight:700}.tot .eco{background:#e9f7
       <h3>Séjour et accompagnement</h3>
       <div class="g2">
         <div><label>Nombre de séances (séjours)</label><select id="sSe"><option value="1">1 séance</option><option value="2">2 séances</option><option value="3">3 séances</option></select></div>
-        <div><label>Accompagnants</label><input type="number" id="sAcc" value="0" min="0"></div>
+        <div><label>Accompagnants</label><span class="stp"><button type="button" class="btn sm" data-sid="sAcc" data-d="-1" aria-label="Moins">−</button><input type="number" id="sAcc" value="0" min="0"><button type="button" class="btn sm" data-sid="sAcc" data-d="1" aria-label="Plus">+</button></span></div>
       </div>
       <label class="ck"><input type="checkbox" id="sVol"> Billet d'avion aller-retour (1re séance)</label>
       <div class="g2" id="volBox"><div><label>Prix du billet par personne (€)</label><input type="number" id="sVolPrix" value="150" min="0" step="1"></div><div></div></div>
@@ -156,7 +160,7 @@ tr.gift td{color:#1b8a4b}tr.gift td.n{font-weight:700}.tot .eco{background:#e9f7
         <label class="ck"><input type="checkbox" id="sInterp"> Interprète au cabinet – 90 € / séance</label>
       </div>
       <label class="ck"><input type="checkbox" id="sTransf" checked> Transferts aéroport ⇄ hôtel – 15 € / trajet</label>
-      <div class="g2"><div><label>Trajets hôtel ⇄ clinique (15 € / trajet)</label><input type="number" id="sTraj" value="0" min="0"></div><div></div></div>
+      <div class="g2"><div><label>Trajets hôtel ⇄ clinique (15 € / trajet)</label><span class="stp"><button type="button" class="btn sm" data-sid="sTraj" data-d="-1" aria-label="Moins">−</button><input type="number" id="sTraj" value="0" min="0"><button type="button" class="btn sm" data-sid="sTraj" data-d="1" aria-label="Plus">+</button></span></div><div></div></div>
       <label style="margin-top:10px">Options (quantité)</label>
       <div id="opts"></div>
     </div>
@@ -241,7 +245,7 @@ const eur=v=>(Math.round(v*100)/100).toLocaleString('fr-FR',{minimumFractionDigi
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let st;
 function blank(){const d=new Date();const p=n=>String(n).padStart(2,'0');
- return {id:'d'+Date.now(),num:`FA-${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}`,date:d.toISOString().slice(0,10),val:30,nom:'',tel:'',mail:'',pays:'France',lines:[],form:'',seances:1,acc:0,vol:false,volPrix:150,hotel:false,interp:false,transf:true,trajets:0,opts:{},rPct:0,note:''}}
+ return {id:'d'+Date.now(),num:`FA-${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}`,date:`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`,val:30,nom:'',tel:'',mail:'',pays:'France',lines:[],form:'',seances:1,acc:0,vol:false,volPrix:150,hotel:false,interp:false,transf:true,trajets:0,opts:{},rPct:0,note:''}}
 st=blank();
 /* catalogue */
 function drawCatalog(){const q=$('q').value.trim().toLowerCase();
@@ -249,13 +253,16 @@ function drawCatalog(){const q=$('q').value.trim().toLowerCase();
   return `<details class="cat"${q||ci===0?' open':''}><summary>${esc(c.c)}<span style="color:var(--soft);font-weight:400">${c.items.length}</span></summary>${c.note?`<div class="it" style="font-size:12px;color:var(--soft);font-style:italic">${esc(c.note)}</div>`:''}`+its.map(({t,ti})=>{
    const pr=t.lo==null?'<span class="pr q">Sur devis</span>':`<span class="pr">${t.lo===t.hi?eur(t.lo):eur(t.lo)+'–'+eur(t.hi)}${t.u?' / '+t.u:''}</span>`;
    const lk='';
-   return `<div class="it"><span class="nm">${esc(t.n)}</span>${lk}${pr}<button class="btn sm" data-add="${ci}:${ti}" title="Ajouter au devis">+</button></div>`}).join('')+'</details>'}).join('')||'<p class="empty">Aucun soin trouvé.</p>'}
-$('q').addEventListener('input',drawCatalog);
-$('catalog').addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(!b)return;const [ci,ti]=b.dataset.add.split(':').map(Number);const t=DATA.cats[ci].items[ti];
+   return `<div class="it"><span class="nm">${esc(t.n)}</span>${lk}${pr}<span class="stp"><button class="btn sm" data-dec="${ci}:${ti}" title="Retirer une unité" aria-label="Retirer une unité">−</button><output data-q="${ci}:${ti}">0</output><button class="btn sm" data-add="${ci}:${ti}" title="Ajouter au devis" aria-label="Ajouter une unité">+</button></span></div>`}).join('')+'</details>'}).join('')||'<p class="empty">Aucun soin trouvé.</p>'}
+$('q').addEventListener('input',()=>{drawCatalog();syncQty()});
+function syncQty(){document.querySelectorAll('[data-q]').forEach(o=>{const q=st.lines.filter(l=>l.ref===o.dataset.q).reduce((a,l)=>a+(+l.q||0),0);o.textContent=q;const it=o.closest('.it');if(it)it.classList.toggle('on',q>0)})}
+$('catalog').addEventListener('click',e=>{const d=e.target.closest('[data-dec]');if(d){const ls=st.lines.filter(l=>l.ref===d.dataset.dec);const l=ls.find(x=>!x.off)||ls[ls.length-1];if(l){l.q=Math.max(0,(+l.q||0)-1);if(!l.q)st.lines.splice(st.lines.indexOf(l),1)}render();return}
+ const b=e.target.closest('[data-add]');if(!b)return;const [ci,ti]=b.dataset.add.split(':').map(Number);const t=DATA.cats[ci].items[ti];
  const ex=st.lines.find(l=>l.ref===b.dataset.add&&!l.off);if(ex){ex.q++}else st.lines.push({ref:b.dataset.add,cat:DATA.cats[ci].c,n:t.n+(t.u?' (par '+t.u+')':''),q:1,p:t.lo??0,off:false});
  render()});
 /* options */
-$('opts').innerHTML=SEJ.opts.map(([k,n,u,p])=>`<div class="opt"><span>${esc(n)} <span style="color:var(--soft)">+${p} €/${u}</span></span><input type="number" min="0" value="0" data-opt="${k}"><span style="text-align:right;color:var(--soft)" id="ov_${k}"></span></div>`).join('');
+$('opts').innerHTML=SEJ.opts.map(([k,n,u,p])=>`<div class="opt"><span>${esc(n)} <span style="color:var(--soft)">+${p} €/${u}</span></span><span class="stp"><button type="button" class="btn sm" data-odec="${k}" aria-label="Moins">−</button><input type="number" min="0" value="0" data-opt="${k}"><button type="button" class="btn sm" data-oinc="${k}" aria-label="Plus">+</button></span><span style="text-align:right;color:var(--soft)" id="ov_${k}"></span></div>`).join('');
+$('opts').addEventListener('click',e=>{const b=e.target.closest('[data-odec],[data-oinc]');if(!b)return;const k=b.dataset.odec||b.dataset.oinc;st.opts[k]=Math.max(0,(st.opts[k]||0)+(b.dataset.oinc?1:-1));document.querySelector(`[data-opt="${k}"]`).value=st.opts[k];render()});
 $('opts').addEventListener('input',e=>{const i=e.target.closest('[data-opt]');if(!i)return;st.opts[i.dataset.opt]=Math.max(0,+i.value||0);render()});
 /* bind simple fields */
 const F=[['pNom','nom'],['pTel','tel'],['pMail','mail'],['pPays','pays'],['dDate','date'],['dNum','num'],['dVal','val',1],['sForm','form'],['sSe','seances',1],['sAcc','acc',1],['sVolPrix','volPrix',1],['sTraj','trajets',1],['rPct','rPct',1],['note','note']];
@@ -281,7 +288,7 @@ function render(){
  $('lines').innerHTML=h;
  SEJ.opts.forEach(([k,,,p])=>{const q=st.opts[k]||0;$('ov_'+k).textContent=q?eur(q*p):''});
  $('volBox').style.display=st.vol?'':'none';$('carte').style.display=st.form?'none':'';
- renderTotals();
+ renderTotals();syncQty();
  $('cond').innerHTML=(st.note?`<p><b>Note :</b> ${esc(st.note).replace(/\n/g,'<br>')}</p>`:'')+`<p><b>Conditions.</b> Devis établi d'après les informations transmises (radio panoramique). Le plan de traitement et le montant des soins sont confirmés par notre chirurgien lors de l'examen au cabinet, à votre arrivée à Tirana. Les soins sont réglés au cabinet selon le devis accepté ; le séjour et les suppléments sont facturés séparément par Le Fil d'Ariane. Montants en euros.</p><p><b>Avantages selon le montant des soins.</b> Dès 3 500 € : billet d'avion du patient pour la 1re séance offert, jusqu'à 150 €. Dès 5 000 € : en plus, hébergement pour 2 personnes offert jusqu'à 50 € la nuit (4 nuits par séance), transferts aéroport ⇄ hôtel et trajets hôtel ⇄ clinique offerts, pour toutes les séances. Les avantages sont calculés sur le montant des soins après remise. Les frais des accompagnants (vol, repas, visites) restent à leur charge. Séjour de 5 jours et 4 nuits.</p>`}
 function renderTotals(){const c=calc();
  document.querySelectorAll('#lines tr[data-i]').forEach(r=>{const l=st.lines[+r.dataset.i];r.querySelector('[data-t]').innerHTML=l.off?'<span class="off">Offert</span>':(l.p?eur(l.q*l.p):'<span style="color:var(--soft);font-style:italic">À définir</span>')});
@@ -293,10 +300,14 @@ function renderTotals(){const c=calc();
  if(c.offerts)h+=`<div><span>Avantages offerts</span><b class="off">– ${eur(c.offerts)}</b></div>`;
  h+=`<div class="g"><span>Total à payer</span><span>${eur(c.total)}</span></div>`;
  if(c.eco)h+=`<div class="eco"><span>Vous économisez</span><span>${eur(c.eco)}</span></div>`;
- $('tot').innerHTML=h;const mt=$('mTot');if(mt)mt.textContent=eur(c.total);
+ $('tot').innerHTML=h;const mt=$('mTot');if(mt)mt.textContent=eur(c.total);syncQty();
  const w=$('rWarn');if(w){if(c.perdu.length){w.style.display='block';w.innerHTML='<b>Attention :</b> avec cette remise, les soins passent à '+eur(c.net)+' et le patient perd '+c.perdu.join(' et ')+'.'}else w.style.display='none'}
  const t=$('tarifs');if(t)t.innerHTML=`<b>Tarifs séjour</b> (séjour de 5 jours, 4 nuits)<br>Billet d'avion aller-retour : prix réel · Hôtel partenaire, chambre pour 2 : 50 € / nuit · Transfert aéroport ⇄ hôtel : 15 € / trajet · Trajet hôtel ⇄ clinique : 15 € / trajet · Interprète au cabinet : 90 € / séance<br>Formules par séance : Essentiel 290 € · Confort 490 € · Premium 890 €<br><br><b>Avantages automatiques</b> (sur les soins après remise)<br>Dès 3 500 € : billet d'avion du patient offert jusqu'à 150 € (1re séance)<br>Dès 5 000 € : + hébergement offert jusqu'à 50 € / nuit, transferts et trajets hôtel ⇄ clinique offerts, pour toutes les séances<br>Remise globale : 10 % maximum.`+(c.next&&c.soins?`<div class="hint">Soins après remise : <b>${eur(c.net)}</b>. Encore <b>${eur(c.next.manque)}</b> pour débloquer : ${c.next.txt}.</div>`:(c.p2?`<div class="hint">Tous les avantages sont débloqués.</div>`:''));
  save()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sid]');if(!b)return;const i=$(b.dataset.sid);i.value=Math.max(0,(+i.value||0)+ +b.dataset.d);i.dispatchEvent(new Event('input',{bubbles:true}))});
+/* vider */
+{let tm=null;$('bClear').onclick=()=>{const b=$('bClear');if(!b.classList.contains('cf')){b.classList.add('cf');b.textContent='Confirmer : tout effacer ?';clearTimeout(tm);tm=setTimeout(()=>{b.classList.remove('cf');b.textContent='Vider le devis'},4000);return}
+ clearTimeout(tm);b.classList.remove('cf');b.textContent='Vider le devis';const k={nom:st.nom,tel:st.tel,mail:st.mail,pays:st.pays,num:st.num,date:st.date,val:st.val};st=Object.assign(blank(),k);fill();render()}}
 /* session + API */
 let TOK=null;try{TOK=localStorage.getItem('fa_pro_tok')}catch(_){}
 const api=async(p,b)=>{const r=await fetch(API+p,{method:b?'POST':'GET',headers:{'Content-Type':'application/json',...(TOK?{Authorization:'Bearer '+TOK}:{})},body:b?JSON.stringify(b):undefined});let j={};try{j=await r.json()}catch(_){}if(r.status===401&&p!=='login'){logout();throw new Error('auth')}return {s:r.status,j}};
