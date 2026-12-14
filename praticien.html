@@ -99,6 +99,7 @@ table.d input.n{text-align:right}
  #mbar .t{flex:1;line-height:1.15}#mbar .t small{display:block;color:var(--soft);font-size:11px}#mbar .t b{font-size:18px}
  #mbar .btn{padding:11px 14px}
  body.app{padding-bottom:78px}
+ #flash{left:12px!important;right:12px!important;bottom:84px!important;max-width:none!important}
 }
 body:not(.app) #mbar{display:none!important}
 @media print{#mbar{display:none!important}body.app{padding-bottom:0}}
@@ -185,6 +186,7 @@ body:not(.app) #mbar{display:none!important}
     </div>
   </div>
 </div>
+<div id="mbar"><div class="t"><small>Total du devis</small><b id="mTot">0 €</b></div><button class="btn" id="mPrev">Aperçu</button><button class="btn red" id="mSend">Envoyer</button></div>
 </div>
 <script>
 let DATA={cats:[]};const API='https://fil-ariane-chat.lelakrori.workers.dev/pro/';
@@ -254,12 +256,17 @@ function save(){try{localStorage.setItem('fa_pro_cur',JSON.stringify(st))}catch(
 async function drawSaved(){try{const {j}=await api('list');const a=j.items||[];$('saved').innerHTML=a.length?a.map(x=>`<li><span><b>${esc(x.num)}</b> · ${esc(x.patient||'sans nom')}</span><a class="btn sm" href="${API}d/${x.id}" target="_blank" rel="noopener">Ouvrir</a></li>`).join(''):'<li><span style="color:var(--soft)">Aucun devis envoyé.</span></li>'}catch(_){}}
 $('bNew').onclick=()=>{st=blank();fill();render()};
 $('bPrint').onclick=()=>{const t=document.title;document.title=(st.num+' '+(st.nom||'')).trim();window.print();setTimeout(()=>document.title=t,500)};
-$('bSend').onclick=async()=>{if(!st.lines.length){alertBox('Ajoutez au moins un soin.');return}if(!st.nom){alertBox('Indiquez le nom du patient.');return}
+$('bSend').onclick=async()=>{
+ const miss=[['pNom','nom','le nom'],['pTel','tel','le téléphone / WhatsApp'],['pMail','mail','l\'e-mail']].filter(([id,k])=>!String(st[k]||'').trim()||(k==='mail'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(st[k])));
+ document.querySelectorAll('#pNom,#pTel,#pMail').forEach(e=>e.style.borderColor='');
+ if(miss.length){miss.forEach(([id])=>$(id).style.borderColor='#d0142c');$(miss[0][0]).scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>$(miss[0][0]).focus({preventScroll:true}),400);
+  alertBox('<b>Attention :</b> renseignez les informations du patient avant d\'envoyer le devis. Il manque '+miss.map(m=>m[2]).join(', ')+'.',true);return}
+ if(!st.lines.length){alertBox('<b>Attention :</b> ajoutez au moins un soin au devis.',true);return}
  const b=$('bSend');b.disabled=true;b.textContent='Envoi…';
  try{const {s,j}=await api('devis',{devis:{num:st.num,date:st.date,val:st.val,patient:{nom:st.nom,tel:st.tel,mail:st.mail,pays:st.pays},lines:st.lines,form:st.form,pat:st.pat,acc:st.acc,nuit:st.nuit,opts:st.opts,rPct:st.rPct,rEur:st.rEur,note:st.note}});
   if(s===200){alertBox(`Devis ${esc(st.num)} enregistré et envoyé à Le Fil d'Ariane. <a href="${j.link}" target="_blank" rel="noopener">Voir le devis</a>`);drawSaved()}else alertBox('Envoi impossible ('+esc(j.error||s)+').')}catch(e){alertBox('Envoi impossible. Vérifiez la connexion.')}
  b.disabled=false;b.textContent='Enregistrer et envoyer'};
-function alertBox(h){let d=$('flash');if(!d){d=document.createElement('div');d.id='flash';d.style.cssText='position:fixed;right:18px;bottom:18px;max-width:380px;background:#0b3d5c;color:#fff;padding:12px 16px;border-radius:12px;z-index:50;font-size:13.5px;box-shadow:0 8px 30px rgba(0,0,0,.2)';document.body.appendChild(d)}d.innerHTML=h+' <a href="#" style="color:#fff;margin-left:6px" onclick="this.parentNode.remove();return false">×</a>';d.querySelectorAll('a[target]').forEach(a=>a.style.color='#ffd4da')}
+function alertBox(h,warn){let d=$('flash');if(!d){d=document.createElement('div');d.id='flash';d.style.cssText='position:fixed;right:18px;bottom:18px;max-width:380px;background:#0b3d5c;color:#fff;padding:12px 16px;border-radius:12px;z-index:50;font-size:13.5px;box-shadow:0 8px 30px rgba(0,0,0,.2)';document.body.appendChild(d)}d.style.background=warn?'#d0142c':'#0b3d5c';d.innerHTML=h+' <a href="#" style="color:#fff;margin-left:6px" onclick="this.parentNode.remove();return false">×</a>';d.querySelectorAll('a[target]').forEach(a=>a.style.color='#ffd4da')}
 function logout(){if(TOK)fetch(API+'logout',{headers:{Authorization:'Bearer '+TOK}}).catch(()=>{});TOK=null;try{localStorage.removeItem('fa_pro_tok')}catch(_){}$('app').hidden=true;$('auth').hidden=false;document.body.classList.remove('app')}
 $('bOut').onclick=logout;
 async function start(){const {s,j}=await api('catalog');if(s!==200)return logout();DATA={cats:j.catalog};$('who').textContent=j.name;$('auth').hidden=true;$('app').hidden=false;document.body.classList.add('app');
@@ -276,6 +283,5 @@ if(TOK)start().catch(()=>logout());
 $('mPrev').onclick=()=>$('paper').scrollIntoView({behavior:'smooth'});$('mSend').onclick=()=>$('bSend').click();
 
 </script>
-<div id="mbar"><div class="t"><small>Total du devis</small><b id="mTot">0 €</b></div><button class="btn" id="mPrev">Aperçu</button><button class="btn red" id="mSend">Envoyer</button></div>
 </body>
 </html>
