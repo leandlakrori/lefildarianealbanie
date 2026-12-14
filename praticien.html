@@ -71,6 +71,37 @@ table.d input.n{text-align:right}
  .x{display:none}
  tr{break-inside:avoid}
 }
+
+/* --- téléphone --- */
+#mbar{display:none}
+.wrap>*{min-width:0}
+.tblw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media(max-width:760px){
+ body{font-size:15px}
+ input[type=text],input[type=email],input[type=password],input[type=tel],input[type=number],input[type=date],select,textarea{font-size:16px;padding:10px 11px}
+ .top{flex-wrap:wrap;gap:6px 8px;padding:8px 12px;position:static}
+ .top b{font-size:15px;flex:1 1 auto}.top .tag{font-size:10px}.top .sp{display:none}
+ .top #who{order:9;width:100%;font-size:12px}
+ .top .btn{padding:6px 10px;font-size:13px}
+ .top #bSend{display:none}
+ .wrap{padding:10px;gap:10px}
+ .panel{padding:12px;border-radius:12px}
+ .g2{grid-template-columns:1fr}
+ .it{padding:10px;gap:8px}.it .nm{flex:1 1 auto;min-width:0}.it .btn.sm{padding:8px 14px;font-size:16px}
+ .opt{grid-template-columns:1fr 64px;row-gap:2px}.opt>span:last-child{grid-column:1/-1;text-align:left!important}
+ .paper{padding:16px 14px;border-radius:12px}
+ .dh img{height:40px}.dh h1{font-size:20px}.dh .m{font-size:11px}
+ .parties{grid-template-columns:1fr;gap:10px;margin:12px 0}
+ table.d{font-size:12px}table.d th,table.d td{padding:6px 3px}table.d th{font-size:10.5px}table.d input[data-f=p]{width:56px!important}table.d input[data-f=q]{width:38px}table.d td:first-child{word-break:break-word}
+ .tot{width:100%}
+ .sign{grid-template-columns:1fr;gap:14px}
+ #mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;align-items:center;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(11,61,92,.08)}
+ #mbar .t{flex:1;line-height:1.15}#mbar .t small{display:block;color:var(--soft);font-size:11px}#mbar .t b{font-size:18px}
+ #mbar .btn{padding:11px 14px}
+ body.app{padding-bottom:78px}
+}
+body:not(.app) #mbar{display:none!important}
+@media print{#mbar{display:none!important}body.app{padding-bottom:0}}
 </style>
 </head>
 <body>
@@ -143,10 +174,10 @@ table.d input.n{text-align:right}
         <div><div class="k">Émis par</div><b>Le Fil d'Ariane</b><br>Coordination de soins dentaires<br>Rruga Durresit, 1001 Tirana, Albanie<br>contact@lefildarianealbanie.fr · +33 6 14 90 54 92</div>
         <div><div class="k">Patient</div><div id="mPat"></div></div>
       </div>
-      <table class="d">
+      <div class="tblw"><table class="d">
         <thead><tr><th style="width:52%">Désignation</th><th class="n" style="width:10%">Qté</th><th class="n" style="width:16%">Prix unit.</th><th class="n" style="width:17%">Total</th><th style="width:5%"></th></tr></thead>
         <tbody id="lines"></tbody>
-      </table>
+      </table></div>
       <div class="tot" id="tot"></div>
       <div class="cond" id="cond"></div>
       <div class="sign"><div>Bon pour accord – date et signature du patient</div><div>Le Fil d'Ariane – Leand Lakrori, coordinateur</div></div>
@@ -215,7 +246,7 @@ function renderTotals(){const c=calc();
  if(c.off)h+=`<div><span>Soins offerts</span><span class="off">${eur(c.off)} offerts</span></div>`;
  if(c.rem)h+=`<div><span>Remise</span><b>– ${eur(c.rem)}</b></div>`;
  if(c.sej)h+=`<div><span>Séjour et accompagnement</span><b>${eur(c.sej)}</b></div>`;
- h+=`<div class="g"><span>Total</span><span>${eur(c.total)}</span></div>`;$('tot').innerHTML=h;save()}
+ h+=`<div class="g"><span>Total</span><span>${eur(c.total)}</span></div>`;$('tot').innerHTML=h;const mt=$('mTot');if(mt)mt.textContent=eur(c.total);save()}
 /* session + API */
 let TOK=null;try{TOK=localStorage.getItem('fa_pro_tok')}catch(_){}
 const api=async(p,b)=>{const r=await fetch(API+p,{method:b?'POST':'GET',headers:{'Content-Type':'application/json',...(TOK?{Authorization:'Bearer '+TOK}:{})},body:b?JSON.stringify(b):undefined});let j={};try{j=await r.json()}catch(_){}if(r.status===401&&p!=='login'){logout();throw new Error('auth')}return {s:r.status,j}};
@@ -229,9 +260,9 @@ $('bSend').onclick=async()=>{if(!st.lines.length){alertBox('Ajoutez au moins un 
   if(s===200){alertBox(`Devis ${esc(st.num)} enregistré et envoyé à Le Fil d'Ariane. <a href="${j.link}" target="_blank" rel="noopener">Voir le devis</a>`);drawSaved()}else alertBox('Envoi impossible ('+esc(j.error||s)+').')}catch(e){alertBox('Envoi impossible. Vérifiez la connexion.')}
  b.disabled=false;b.textContent='Enregistrer et envoyer'};
 function alertBox(h){let d=$('flash');if(!d){d=document.createElement('div');d.id='flash';d.style.cssText='position:fixed;right:18px;bottom:18px;max-width:380px;background:#0b3d5c;color:#fff;padding:12px 16px;border-radius:12px;z-index:50;font-size:13.5px;box-shadow:0 8px 30px rgba(0,0,0,.2)';document.body.appendChild(d)}d.innerHTML=h+' <a href="#" style="color:#fff;margin-left:6px" onclick="this.parentNode.remove();return false">×</a>';d.querySelectorAll('a[target]').forEach(a=>a.style.color='#ffd4da')}
-function logout(){if(TOK)fetch(API+'logout',{headers:{Authorization:'Bearer '+TOK}}).catch(()=>{});TOK=null;try{localStorage.removeItem('fa_pro_tok')}catch(_){}$('app').hidden=true;$('auth').hidden=false}
+function logout(){if(TOK)fetch(API+'logout',{headers:{Authorization:'Bearer '+TOK}}).catch(()=>{});TOK=null;try{localStorage.removeItem('fa_pro_tok')}catch(_){}$('app').hidden=true;$('auth').hidden=false;document.body.classList.remove('app')}
 $('bOut').onclick=logout;
-async function start(){const {s,j}=await api('catalog');if(s!==200)return logout();DATA={cats:j.catalog};$('who').textContent=j.name;$('auth').hidden=true;$('app').hidden=false;
+async function start(){const {s,j}=await api('catalog');if(s!==200)return logout();DATA={cats:j.catalog};$('who').textContent=j.name;$('auth').hidden=true;$('app').hidden=false;document.body.classList.add('app');
  try{const c=JSON.parse(localStorage.getItem('fa_pro_cur')||'null');if(c&&c.lines)st=c}catch(_){}drawCatalog();drawSaved();fill();render()}
 const msg=t=>$('aMsg').innerHTML=t;
 $('toReg').onclick=()=>{$('fLogin').hidden=true;$('fReg').hidden=false;msg('')};$('toLog').onclick=()=>{$('fReg').hidden=true;$('fLogin').hidden=false;msg('')};
@@ -242,7 +273,9 @@ $('bReg').onclick=async()=>{msg('Envoi de la demande…');try{const {s,j}=await 
  if(s===200){msg('Demande envoyée. Vous pourrez vous connecter dès que Le Fil d\'Ariane aura validé votre accès.');$('fReg').hidden=true;$('fLogin').hidden=false;$('aMail').value=$('rMail').value}
  else msg(s===409?'Ce compte existe déjà : connectez-vous.':'Vérifiez le nom, l\'e-mail et le mot de passe (8 caractères minimum).')}catch(_){msg('Envoi impossible.')}};
 if(TOK)start().catch(()=>logout());
+$('mPrev').onclick=()=>$('paper').scrollIntoView({behavior:'smooth'});$('mSend').onclick=()=>$('bSend').click();
 
 </script>
+<div id="mbar"><div class="t"><small>Total du devis</small><b id="mTot">0 €</b></div><button class="btn" id="mPrev">Aperçu</button><button class="btn red" id="mSend">Envoyer</button></div>
 </body>
 </html>
