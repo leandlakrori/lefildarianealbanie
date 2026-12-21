@@ -50,6 +50,13 @@ input:focus{outline:2px solid #9cc3dc;border-color:#9cc3dc}
    <div class="row"><button class="btn red" id="go" type="submit">Demander l'accès</button><a class="btn" href="/praticien.html">J'ai déjà un compte</a></div>
    <p id="msg" role="status"></p>
   </form>
+  <form id="fCode" hidden novalidate>
+   <h1 style="margin-top:4px">Vérifiez votre e-mail</h1>
+   <p class="lead">Nous avons envoyé un code à 6 chiffres à <b id="cMail"></b>. Saisissez-le ci-dessous (valable 30 minutes ; pensez à regarder dans les indésirables).</p>
+   <label for="code">Code reçu par e-mail</label><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" style="font-size:24px;letter-spacing:8px;text-align:center">
+   <div class="row"><button class="btn red" id="goCode" type="submit">Valider</button><button class="btn" id="reCode" type="button">Renvoyer le code</button></div>
+   <p id="msgC" role="status"></p>
+  </form>
   <div id="done" class="ok" hidden></div>
  </div>
 </div>
@@ -69,12 +76,20 @@ $('f').addEventListener('submit',async e=>{
  const b=$('go');b.disabled=true;b.textContent='Envoi…';msg('');
  try{
   const r=await fetch(API+'register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:v('name'),email:v('mail'),password:$('pw').value,specialite:v('spec'),cabinet:v('cab'),ville:v('ville'),tel:v('tel')})});
-  if(r.ok){try{localStorage.setItem('fa_pro_mail',v('mail'))}catch(_){}
-   $('f').hidden=true;$('done').hidden=false;
-   $('done').innerHTML='<b>Demande envoyée.</b><br>Le Fil d\'Ariane va valider votre compte. Dès la validation, connectez-vous avec votre e-mail et votre mot de passe.<div class="row"><a class="btn red" href="/praticien.html?inscrit=1">Aller à la connexion</a></div>';return}
+  if(r.ok){try{localStorage.setItem('fa_pro_mail',v('mail'))}catch(_){}const j=await r.json().catch(()=>({}));
+   $('f').hidden=true;if(j.step==='code'){showCode(v('mail'))}else done();return}
   msg(r.status===409?'Ce compte existe déjà : connectez-vous.':'Vérifiez le nom, l\'e-mail et le mot de passe (8 caractères minimum).',1)
  }catch(_){msg('Envoi impossible. Vérifiez la connexion internet.',1)}
  b.disabled=false;b.textContent='Demander l\'accès'});
+function done(){$('fCode').hidden=true;$('f').hidden=true;$('done').hidden=false;
+ $('done').innerHTML='<b>Demande envoyée.</b><br>Votre e-mail est confirmé. Le Fil d\'Ariane va valider votre compte ; vous recevrez un e-mail dès l\'activation.<div class="row"><a class="btn red" href="/praticien.html?inscrit=1">Aller à la connexion</a></div>'}
+let CM='';function showCode(m){CM=m;$('f').hidden=true;$('fCode').hidden=false;$('cMail').textContent=m;setTimeout(()=>$('code').focus(),50)}
+$('fCode').addEventListener('submit',async e=>{e.preventDefault();const c=$('code').value.replace(/\D/g,'');const mc=(t,er)=>{$('msgC').textContent=t;$('msgC').className=er?'err':''};
+ if(c.length!==6){mc('Le code contient 6 chiffres.',1);return}const b=$('goCode');b.disabled=true;
+ try{const r=await fetch(API+'verify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:CM,code:c})});const j=await r.json().catch(()=>({}));
+  if(r.ok){done();return}mc(r.status===410?'Code expiré : cliquez sur « Renvoyer le code ».':'Code incorrect'+(j.left!=null?' ('+j.left+' essai(s) restant(s)).':'.'),1)}catch(_){mc('Connexion impossible.',1)}b.disabled=false});
+$('reCode').onclick=async()=>{await fetch(API+'resend-code',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:CM})}).catch(()=>{});$('msgC').textContent='Un nouveau code vient d\'être envoyé.';$('msgC').className=''};
+{const vm=new URLSearchParams(location.search).get('verify');if(vm)showCode(vm)}
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
 </script>
 </body>
