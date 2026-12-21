@@ -933,7 +933,7 @@ document.getElementById('contactForm').addEventListener('submit',async e=>{e.pre
  const d={access_key:'8ace6689-0dc2-4235-ac81-c683e7ccf8d1',subject:QF.subj+' - '+n,from_name:'Site Le Fil d\'Ariane',replyto:g('c-mail'),'Nom':n,'Téléphone / WhatsApp':g('c-tel'),email:g('c-mail'),'Pays':pays,'Langue':document.documentElement.lang,'Demande':g('c-msg'),'Radio panoramique (lien valable 30 jours)':fil?(rurl||'jointe mais non transmise : la demander sur WhatsApp'):'non jointe'};
  let sent=false;const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),12000);try{const r=await fetch(SENDURL,{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)});const j=await r.json().catch(()=>({}));sent=r.ok&&String(j.success)!=='false'}catch(_){}clearTimeout(tm);
  btn.disabled=false;btn.textContent=bt;ok.style.display='block';
- if(sent){ok.innerHTML=QF.ok.replace('{n}',n)+(fil&&!rurl?QF.radio.replace('{wa}',wa):'');f.reset()}
+ if(sent){document.dispatchEvent(new Event('fa:devis'));ok.innerHTML=QF.ok.replace('{n}',n)+(fil&&!rurl?QF.radio.replace('{wa}',wa):'');f.reset()}
  else{const body=`${n}\n${g('c-tel')}\n${g('c-mail')}\n${pays}\n\n${g('c-msg')}\n\n(${QF.mail})`;
   location.href='mailto:contact@lefildarianealbanie.fr?subject='+encodeURIComponent(QF.subj+' - '+n)+'&body='+encodeURIComponent(body);
   ok.innerHTML=QF.fail.replace('{n}',n).replace('{wa}',wa)}});
@@ -1179,5 +1179,5 @@ const sb=document.querySelector('.simbar');if(sb&&'IntersectionObserver'in windo
 })();
 </script>
 
-</body>
+<script src="/mesure.js?v=1" defer></script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a428d2b9a92c40ee9a686b7f442c32dd"}'></script></body>
 </html>
