@@ -1,0 +1,19 @@
+{
+  "name": "Le Fil d'Ariane – Espace praticien",
+  "short_name": "Fil d'Ariane Pro",
+  "description": "Devis patients pour les praticiens partenaires de Le Fil d'Ariane.",
+  "lang": "fr",
+  "id": "/praticien.html",
+  "start_url": "/praticien.html?source=app",
+  "scope": "/praticien",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#0b3d5c",
+  "icons": [
+    {"src": "/favicon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/favicon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+    {"src": "/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
