@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Mot de passe oublié – Le Fil d'Ariane</title>
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/praticien.webmanifest"><meta name="theme-color" content="#0b3d5c">
+<style>
+:root{--sea:#0b3d5c;--red:#d0142c;--soft:#6b7f8c;--line:#dde5eb;--bg:#f3f6f8;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--sea);background:var(--bg);font-size:15px}
+.wrap{max-width:460px;margin:40px auto;padding:0 18px calc(24px + env(safe-area-inset-bottom))}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+h1{font-size:20px;margin:12px 0 4px}
+p.lead{font-size:13.5px;color:var(--soft);margin:0 0 10px;line-height:1.45}
+label{display:block;font-size:12.5px;color:var(--soft);margin:12px 0 4px}
+label b{color:var(--red);font-weight:700}
+input{width:100%;font:inherit;color:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+input:focus{outline:2px solid #9cc3dc;border-color:#9cc3dc}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+@media(max-width:480px){.g2{grid-template-columns:1fr}.wrap{margin-top:20px}}
+.btn{display:inline-block;border:1px solid var(--line);background:#fff;color:var(--sea);border-radius:10px;padding:12px 16px;font-weight:700;font-size:15px;font-family:inherit;cursor:pointer;text-decoration:none;text-align:center}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn[disabled]{opacity:.6;cursor:wait}
+.row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}.row .btn{flex:1}
+#msg{font-size:13.5px;margin:14px 0 0;line-height:1.45}
+#msg.err{color:var(--red)}
+.ok{background:#e9f7ef;border:1px solid #b6e2c6;color:#1b6b3c;border-radius:10px;padding:14px;font-size:14px;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="panel">
+  <img src="/pro-logo.png" alt="Le Fil d'Ariane" style="height:54px">
+  <div id="ask">
+   <h1>Mot de passe oublié</h1>
+   <p class="lead">Indiquez l'e-mail de votre compte praticien. Le Fil d'Ariane vous envoie un lien personnel pour choisir un nouveau mot de passe, par WhatsApp ou par e-mail.</p>
+   <form id="fAsk" novalidate>
+    <label for="mail">E-mail <b>*</b></label><input id="mail" type="email" autocomplete="username" required>
+    <div class="row"><button class="btn red" id="goAsk" type="submit">Recevoir un lien</button><a class="btn" href="/praticien.html">Retour à la connexion</a></div>
+    <p id="msgAsk" role="status"></p>
+   </form>
+  </div>
+  <div id="set" hidden>
+   <h1>Nouveau mot de passe</h1>
+   <p class="lead">Choisissez votre nouveau mot de passe (8 caractères minimum). Il remplace l'ancien sur tous vos appareils.</p>
+   <form id="fSet" novalidate>
+    <input type="email" id="u" autocomplete="username" hidden>
+    <label for="pw">Nouveau mot de passe <b>*</b></label><input id="pw" type="password" autocomplete="new-password" minlength="8" required>
+    <label for="pw2">Confirmer le mot de passe <b>*</b></label><input id="pw2" type="password" autocomplete="new-password" minlength="8" required>
+    <div class="row"><button class="btn red" id="goSet" type="submit">Enregistrer</button></div>
+    <p id="msgSet" role="status"></p>
+   </form>
+  </div>
+  <div id="done" class="ok" hidden></div>
+ </div>
+</div>
+<script>
+const API='https://fil-ariane-chat.lelakrori.workers.dev/pro/';
+const $=i=>document.getElementById(i),q=new URLSearchParams(location.search),T=q.get('t');
+const say=(id,t,e)=>{$(id).textContent=t;$(id).className=e?'err':''};
+const post=(p,b)=>fetch(API+p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});
+try{$('mail').value=q.get('email')||localStorage.getItem('fa_pro_mail')||''}catch(_){}
+if(T){$('ask').hidden=true;$('set').hidden=false}
+$('fAsk').addEventListener('submit',async e=>{e.preventDefault();const m=$('mail').value.trim();
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){$('mail').style.borderColor='#d0142c';$('mail').focus();return say('msgAsk','Vérifiez l\'adresse e-mail.',1)}
+ const b=$('goAsk');b.disabled=true;b.textContent='Envoi…';
+ try{const r=await post('forgot',{email:m});if(r.ok){$('ask').hidden=true;$('done').hidden=false;
+  $('done').innerHTML='<b>Demande envoyée.</b><br>Si un compte validé existe pour cette adresse, Le Fil d\'Ariane vous envoie très vite votre lien personnel (WhatsApp ou e-mail). Le lien reste valable 48 heures.<div class="row"><a class="btn" href="/praticien.html">Retour à la connexion</a></div>';return}
+  say('msgAsk','Vérifiez l\'adresse e-mail.',1)}catch(_){say('msgAsk','Envoi impossible. Vérifiez la connexion internet.',1)}
+ b.disabled=false;b.textContent='Recevoir un lien'});
+$('fSet').addEventListener('submit',async e=>{e.preventDefault();
+ document.querySelectorAll('#fSet input').forEach(i=>i.style.borderColor='');
+ if($('pw').value.length<8){$('pw').style.borderColor='#d0142c';$('pw').focus();return say('msgSet','Le mot de passe doit contenir au moins 8 caractères.',1)}
+ if($('pw2').value!==$('pw').value){$('pw2').style.borderColor='#d0142c';$('pw2').focus();return say('msgSet','Les deux mots de passe ne sont pas identiques.',1)}
+ const b=$('goSet');b.disabled=true;b.textContent='Enregistrement…';
+ try{const r=await post('reset',{token:T,password:$('pw').value});const j=await r.json().catch(()=>({}));
+  if(r.ok){$('u').value=j.email||'';try{localStorage.setItem('fa_pro_mail',j.email||'');localStorage.removeItem('fa_pro_tok')}catch(_){}
+   if(window.PasswordCredential&&navigator.credentials&&j.email){try{await navigator.credentials.store(new PasswordCredential({id:j.email,password:$('pw').value}))}catch(_){}}
+   $('set').hidden=true;$('done').hidden=false;$('done').innerHTML='<b>Mot de passe modifié.</b><br>Connectez-vous maintenant avec votre nouveau mot de passe.<div class="row"><a class="btn red" href="/praticien.html">Se connecter</a></div>';return}
+  say('msgSet',r.status===410||r.status===400&&j.error==='bad_token'?'Ce lien a expiré ou a déjà été utilisé. Demandez un nouveau lien.':'Enregistrement impossible. Réessayez.',1);
+  if(r.status===410||j.error==='bad_token'){$('set').insertAdjacentHTML('beforeend','<div class="row"><a class="btn" href="/praticien-reinit.html">Demander un nouveau lien</a></div>')}
+ }catch(_){say('msgSet','Envoi impossible. Vérifiez la connexion internet.',1)}
+ b.disabled=false;b.textContent='Enregistrer'});
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+</script>
+</body>
+</html>
