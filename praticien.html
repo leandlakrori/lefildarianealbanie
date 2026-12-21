@@ -440,7 +440,7 @@ $('toForgot').addEventListener('click',e=>{const m=$('aMail').value.trim();if(m)
 if(new URLSearchParams(location.search).get('inscrit')==='1')msg('Demande envoyée. Vous pourrez vous connecter dès que Le Fil d\'Ariane aura validé votre accès.');
 if(TOK){$('auth').hidden=true;start().catch(e=>{if(e.message==='auth')return;$('auth').hidden=false;msg('Pas de connexion internet. <a href="#" onclick="location.reload();return false">Réessayer</a>')})}
 /* mise à jour automatique : l'application recharge la nouvelle version dès qu'elle est publiée */
-const APPV='2026-12-22-3';async function checkV(){try{const r=await fetch('/praticien-version.json?t='+Date.now(),{cache:'no-store'});const v=(await r.json()).v;if(v&&v!==APPV){save&&st&&save();location.reload()}}catch(_){}}
+const APPV='2026-12-22-4';async function checkV(){try{const r=await fetch('/praticien-version.json?t='+Date.now(),{cache:'no-store'});const v=(await r.json()).v;if(v&&v!==APPV){save&&st&&save();location.reload()}}catch(_){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkV()});setInterval(checkV,15*60*1000);
 $('mPrev').onclick=()=>$('paper').scrollIntoView({behavior:'smooth'});$('mSend').onclick=()=>$('bSend').click();
 const inFrame=window.self!==window.top||matchMedia('(display-mode: standalone)').matches||navigator.standalone;if(inFrame){['back','back2'].forEach(i=>{const e=$(i);if(e)e.style.display='none'})}
@@ -591,5 +591,13 @@ async function saveProfil(btn){const x={name:$('prName').value.trim(),spec:$('pr
 $('prSave').onclick=e=>saveProfil(e.currentTarget);$('prSave2').onclick=e=>saveProfil(e.currentTarget);
 {const g0=go;go=function(v){if(v==='Profil')loadProfil();g0(v)}}
 </script>
-<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))</script></body>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))</script><style>.pwbox{position:relative;display:block}.pwbox input{padding-right:46px!important;width:100%;box-sizing:border-box}.pweye{position:absolute;right:4px;top:50%;transform:translateY(-50%);border:0;background:none;cursor:pointer;padding:8px;line-height:0;color:#5b7383;border-radius:8px}.pweye:hover{background:#eef3f6;color:#0b3d5c}.pweye:focus-visible{outline:2px solid #0b3d5c}</style>
+<script>/* afficher / masquer le mot de passe */
+(function(){const eye='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',off='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.9 17.9A10.4 10.4 0 0 1 12 19C5.5 19 2 12 2 12a18.5 18.5 0 0 1 5-5.9M9.9 5.2A9.6 9.6 0 0 1 12 5c6.5 0 10 7 10 7a18.6 18.6 0 0 1-2.2 3.2M14.1 14.1a3 3 0 1 1-4.2-4.2"/><path d="M2 2l20 20"/></svg>';
+ document.querySelectorAll('input[type=password]').forEach(i=>{if(i.closest('.pwbox'))return;const w=document.createElement('span');w.className='pwbox';i.parentNode.insertBefore(w,i);w.appendChild(i);
+  const b=document.createElement('button');b.type='button';b.className='pweye';b.innerHTML=eye;b.setAttribute('aria-label','Afficher le mot de passe');b.title='Afficher le mot de passe';w.appendChild(b);
+  b.addEventListener('click',()=>{const show=i.type==='password';i.type=show?'text':'password';b.innerHTML=show?off:eye;const t=show?'Masquer le mot de passe':'Afficher le mot de passe';b.setAttribute('aria-label',t);b.title=t;i.focus();try{i.setSelectionRange(i.value.length,i.value.length)}catch(_){}});
+  i.form&&i.form.addEventListener('submit',()=>{if(i.type==='text'){i.type='password';b.innerHTML=eye}})})})();
+</script>
+</body>
 </html>
