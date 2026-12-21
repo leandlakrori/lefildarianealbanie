@@ -21,7 +21,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
 .panel h3{margin:0 0 10px;font-size:15px}
 label{display:block;font-size:12px;color:var(--soft);margin:6px 0 3px}
-input[type=text],input[type=email],input[type=password],input[type=tel],input[type=number],input[type=date],select,textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:7px 9px;background:#fff}
+input:not([type]),input[type=time],input[type=text],input[type=email],input[type=password],input[type=tel],input[type=number],input[type=date],select,textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:7px 9px;background:#fff}
 textarea{min-height:60px;resize:vertical}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .cat{border:1px solid var(--line);border-radius:10px;margin:6px 0;overflow:hidden}
@@ -84,7 +84,7 @@ table.d input.n{text-align:right}
 body:not([data-view=Edit]) .eo{display:none!important}
 body:not([data-view=Edit]) #mbar{display:none!important}
 .view[hidden]{display:none!important}
-#vPatients,#vPatient,#vDevis,#vAdmin{max-width:1100px;margin:0 auto;padding:18px}
+#vPatients,#vPatient,#vDevis,#vAdmin,#vProfil{max-width:1100px;margin:0 auto;padding:18px}
 .vh{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.vh h2{margin:0;font-size:20px;flex:1 1 auto}
 .vh input,.vh select{max-width:280px}
 .rows{display:flex;flex-direction:column;gap:8px}
@@ -104,7 +104,7 @@ button.row{cursor:pointer}button.row:hover{border-color:#9cc3dc}
 .mbox{background:#fff;border-radius:16px;padding:18px;width:min(520px,100%);max-height:90vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.25)}.mbox h3{margin:0 0 10px;font-size:18px}
 .mbox input,.mbox select,.mbox textarea{width:100%;box-sizing:border-box}
 .mbtn{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
-@media(max-width:760px){.ptgrid{grid-template-columns:1fr}#vPatients,#vPatient,#vDevis,#vAdmin{padding:10px}#nav{padding:6px 10px}.vh input,.vh select{max-width:none;flex:1 1 100%}}
+@media(max-width:760px){.ptgrid{grid-template-columns:1fr}#vPatients,#vPatient,#vDevis,#vAdmin,#vProfil{padding:10px}#nav{padding:6px 10px}.vh input,.vh select{max-width:none;flex:1 1 100%}}
 @media print{#nav,.view{display:none!important}}
 /* --- téléphone --- */
 #mbar{display:none}
@@ -112,7 +112,7 @@ button.row{cursor:pointer}button.row:hover{border-color:#9cc3dc}
 .tblw{overflow-x:auto;-webkit-overflow-scrolling:touch}
 @media(max-width:760px){
  body{font-size:15px}
- input[type=text],input[type=email],input[type=password],input[type=tel],input[type=number],input[type=date],select,textarea{font-size:16px;padding:10px 11px}
+ input:not([type]),input[type=time],input[type=text],input[type=email],input[type=password],input[type=tel],input[type=number],input[type=date],select,textarea{font-size:16px;padding:10px 11px}
  .top{flex-wrap:wrap;gap:6px 8px;padding:8px 12px;position:static}
  .top b{font-size:15px;flex:1 1 auto}.top .tag{font-size:10px}.top .sp{display:none}
  .top #who{order:9;width:100%;font-size:12px}
@@ -162,7 +162,7 @@ tr.gift td{color:#1b8a4b}tr.gift td.n{font-weight:700}.tot .eco{background:#e9f7
   <button class="btn red eo" id="bSend">Enregistrer</button><button class="btn ghost eo" id="bSendP">Envoyer au patient</button>
   <button class="btn ghost" id="bOut">Déconnexion</button>
  </div>
-<nav id="nav" hidden><button data-v="Patients">Patients</button><button data-v="Edit" data-new="1">Nouveau devis</button><button data-v="Devis">Devis</button><button data-v="Admin" id="navAdmin" hidden>Praticiens</button></nav>
+<nav id="nav" hidden><button data-v="Patients">Patients</button><button data-v="Edit" data-new="1">Nouveau devis</button><button data-v="Devis">Devis</button><button data-v="Admin" id="navAdmin" hidden>Praticiens</button><button data-v="Profil">Mon profil</button></nav>
 <div class="wrap view" id="vEdit">
   <div class="edit">
     <div class="panel">
@@ -254,8 +254,25 @@ tr.gift td{color:#1b8a4b}tr.gift td.n{font-weight:700}.tot .eco{background:#e9f7
  <div class="rows" id="dvList"></div>
 </div>
 <div class="view" id="vAdmin" hidden>
- <div class="vh"><h2>Praticiens</h2><span style="font-size:13px;color:var(--soft)">Super compte : vous voyez et gérez tous les comptes, patients et devis.</span></div>
+ <div class="vh"><h2>Praticiens</h2><span style="font-size:13px;color:var(--soft);flex:1 1 260px">Super compte : vous voyez et gérez tous les comptes, patients et devis.</span><button class="btn red" id="adNew">Créer un compte praticien</button></div>
  <div class="rows" id="adList"></div>
+</div>
+<div class="view" id="vProfil" hidden>
+ <div class="vh"><h2>Mon profil</h2></div>
+ <div class="ptgrid">
+  <div class="panel"><h3>Mes informations</h3>
+   <label>Nom et prénom *</label><input id="prName" autocomplete="name">
+   <div class="g2"><div><label>Spécialité</label><input id="prSpec"></div><div><label>Cabinet / clinique</label><input id="prCab"></div></div>
+   <div class="g2"><div><label>Ville / pays</label><input id="prVille"></div><div><label>Téléphone / WhatsApp</label><input type="tel" id="prTel" autocomplete="tel"></div></div>
+   <p style="margin:14px 0 0"><button class="btn red" id="prSave">Enregistrer</button></p>
+  </div>
+  <div class="panel"><h3>Identifiant et mot de passe</h3>
+   <label>E-mail (identifiant)</label><input type="email" id="prMail" autocomplete="username">
+   <label>Nouveau mot de passe (8 caractères minimum)</label><input type="password" id="prNew" autocomplete="new-password" placeholder="Laisser vide pour ne pas changer">
+   <label>Mot de passe actuel</label><input type="password" id="prCur" autocomplete="current-password" placeholder="Obligatoire pour changer l'e-mail ou le mot de passe">
+   <p style="margin:14px 0 0"><button class="btn" id="prSave2">Mettre à jour</button></p>
+  </div>
+ </div>
 </div>
 <div id="mbar"><div class="t"><small>Total du devis</small><b id="mTot">0 €</b></div><button class="btn" id="mPrev">Aperçu</button><button class="btn red" id="mSend">Enregistrer</button></div>
 </div>
@@ -392,7 +409,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-sid]');if(
 let TOK=null;try{TOK=localStorage.getItem('fa_pro_tok')}catch(_){}
 const api=async(p,b)=>{const r=await fetch(API+p,{method:b?'POST':'GET',headers:{'Content-Type':'application/json',...(TOK?{Authorization:'Bearer '+TOK}:{})},body:b?JSON.stringify(b):undefined});let j={};try{j=await r.json()}catch(_){}if(r.status===401&&p!=='login'){logout();throw new Error('auth')}return {s:r.status,j}};
 function save(){try{localStorage.setItem('fa_pro_cur',JSON.stringify(st))}catch(_){}}
-async function drawSaved(){try{const {j}=await api('devis/list');const a=(j.items||[]).slice(0,12);$('saved').innerHTML=a.length?a.map(x=>`<li><span><b>${esc(x.num)}</b> · ${esc(x.patient||'sans nom')}</span><span style="display:flex;gap:6px"><button class="btn sm" type="button" data-edd="${x.id}">Modifier</button><a class="btn sm" href="${API}d/${x.id}" target="_blank" rel="noopener">PDF</a></span></li>`).join(''):'<li><span style="color:var(--soft)">Aucun devis.</span></li>'}catch(_){}}
+async function drawSaved(){try{const {j}=await api('devis/list');const a=(j.items||[]).slice(0,12);$('saved').innerHTML=a.length?a.map(x=>`<li><span><b>${esc(x.num)}</b> · ${esc(x.patient||'sans nom')}</span><span style="display:flex;gap:6px"><button class="btn sm" type="button" data-edd="${x.id}">Modifier</button><a class="btn sm" href="${API}d/${x.id}" target="_blank" rel="noopener">PDF</a><button class="btn sm" type="button" data-deld="${x.id}" title="Supprimer">×</button></span></li>`).join(''):'<li><span style="color:var(--soft)">Aucun devis.</span></li>'}catch(_){}}
 $('saved').addEventListener('click',e=>{const b=e.target.closest('[data-edd]');if(b)openDevis(b.dataset.edd)});
 $('bNew').onclick=()=>newDevis();
 $('bPrint').onclick=()=>{const t=document.title;document.title=(st.num+' '+(st.nom||'')).trim();window.print();setTimeout(()=>document.title=t,500)};
@@ -418,12 +435,12 @@ $('fLogin').addEventListener('submit',async e=>{e.preventDefault();msg('Connexio
  if(s===200){TOK=j.token;try{localStorage.setItem('fa_pro_tok',TOK);localStorage.setItem('fa_pro_mail',$('aMail').value)}catch(_){}msg('');
   if(window.PasswordCredential&&navigator.credentials){try{navigator.credentials.store(new PasswordCredential({id:$('aMail').value,password:$('aPw').value,name:j.name}))}catch(_){}}
   start()}else msg(s===403?(j.error==='unverified'?'Confirmez d\'abord votre e-mail : <a href="/praticien-inscription.html?verify='+encodeURIComponent($('aMail').value)+'">saisir le code reçu</a>.':j.error==='blocked'?'Ce compte n\'est pas actif. Contactez Le Fil d\'Ariane.':'Votre compte attend encore la validation de Le Fil d\'Ariane.'):'E-mail ou mot de passe incorrect.')}catch(_){msg('Connexion impossible. Vérifiez la connexion internet.')}});
-try{const m=localStorage.getItem('fa_pro_mail')||new URLSearchParams(location.search).get('email');if(m)$('aMail').value=m}catch(_){}
+try{const m=new URLSearchParams(location.search).get('email')||localStorage.getItem('fa_pro_mail');if(m)$('aMail').value=m}catch(_){}
 $('toForgot').addEventListener('click',e=>{const m=$('aMail').value.trim();if(m){e.preventDefault();location.href='/praticien-reinit.html?email='+encodeURIComponent(m)}});
 if(new URLSearchParams(location.search).get('inscrit')==='1')msg('Demande envoyée. Vous pourrez vous connecter dès que Le Fil d\'Ariane aura validé votre accès.');
 if(TOK){$('auth').hidden=true;start().catch(e=>{if(e.message==='auth')return;$('auth').hidden=false;msg('Pas de connexion internet. <a href="#" onclick="location.reload();return false">Réessayer</a>')})}
 /* mise à jour automatique : l'application recharge la nouvelle version dès qu'elle est publiée */
-const APPV='2026-12-22-1';async function checkV(){try{const r=await fetch('/praticien-version.json?t='+Date.now(),{cache:'no-store'});const v=(await r.json()).v;if(v&&v!==APPV){save&&st&&save();location.reload()}}catch(_){}}
+const APPV='2026-12-22-2';async function checkV(){try{const r=await fetch('/praticien-version.json?t='+Date.now(),{cache:'no-store'});const v=(await r.json()).v;if(v&&v!==APPV){save&&st&&save();location.reload()}}catch(_){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkV()});setInterval(checkV,15*60*1000);
 $('mPrev').onclick=()=>$('paper').scrollIntoView({behavior:'smooth'});$('mSend').onclick=()=>$('bSend').click();
 const inFrame=window.self!==window.top||matchMedia('(display-mode: standalone)').matches||navigator.standalone;if(inFrame){['back','back2'].forEach(i=>{const e=$(i);if(e)e.style.display='none'})}
@@ -477,7 +494,7 @@ function drawPatient(){const {patient:p,notes,rdv,files,devis}=CUR;const age=p.n
  $('ptNotes').innerHTML=notes.length?notes.map(n=>`<li><div><span class="chip ${n.kind==='allergie'?'r':''}">${KIND[n.kind]||'Note'}</span> <small>${fmtD(n.date)} · ${esc(n.author||'')}</small><p>${esc(n.text).replace(/\n/g,'<br>')}</p></div><span class="ia"><button class="lnk" data-edn="${n.id}">Modifier</button><button class="lnk" data-deln="${n.id}">Supprimer</button></span></li>`).join(''):'<li class="empty">Aucune note.</li>';
  $('ptRdv').innerHTML=rdv.length?rdv.map(r=>`<li><div><b>${fmtD(r.date)}${r.heure?' · '+esc(r.heure):''}</b> — ${esc(r.objet||'Rendez-vous')}${r.lieu?` <small>(${esc(r.lieu)})</small>`:''}${r.note?`<p>${esc(r.note)}</p>`:''}</div><span class="ia"><button class="lnk" data-edr="${r.id}">Modifier</button><button class="lnk" data-delr="${r.id}">Supprimer</button></span></li>`).join(''):'<li class="empty">Aucun rendez-vous.</li>';
  $('ptFiles').innerHTML=files.length?files.map(f=>`<li><div><span class="chip">${FKIND[f.kind]||'Fichier'}</span> <b>${esc(f.name)}</b> <small>${(f.size/1048576).toFixed(1)} Mo · ${fmtD(f.created)}</small></div><span class="ia"><button class="lnk" data-openf="${f.id}">Ouvrir</button><button class="lnk" data-delf="${f.id}">Supprimer</button></span></li>`).join(''):'<li class="empty">Aucun fichier.</li>';
- $('ptDv').innerHTML=devis.length?devis.map(d=>`<li><div><b>${esc(d.num)}</b> · ${eur(d.total)} <small>${fmtD(d.created)}</small> <span class="chip ${d.status==='envoyé'?'g':''}">${esc(d.status||'brouillon')}</span></div><span class="ia"><button class="lnk" data-edd="${d.id}">Modifier</button><button class="lnk" data-sendd="${d.id}">Envoyer</button><a class="lnk" href="${API}d/${d.id}" target="_blank" rel="noopener">PDF</a></span></li>`).join(''):'<li class="empty">Aucun devis.</li>'}
+ $('ptDv').innerHTML=devis.length?devis.map(d=>`<li><div><b>${esc(d.num)}</b> · ${eur(d.total)} <small>${fmtD(d.created)}</small> <span class="chip ${d.status==='envoyé'?'g':''}">${esc(d.status||'brouillon')}</span></div><span class="ia"><button class="lnk" data-edd="${d.id}">Modifier</button><button class="lnk" data-sendd="${d.id}">Envoyer</button><a class="lnk" href="${API}d/${d.id}" target="_blank" rel="noopener">PDF</a><button class="lnk" data-deld="${d.id}">Supprimer</button></span></li>`).join(''):'<li class="empty">Aucun devis.</li>'}
 function noteForm(n){return `<div class="g2"><div><label>Type</label><select id="fnK">${Object.entries(KIND).map(([k,v])=>`<option value="${k}"${n.kind===k?' selected':''}>${v}</option>`).join('')}</select></div><div><label>Date</label><input type="date" id="fnD" value="${esc(n.date||new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10))}"></div></div><label>Texte *</label><textarea id="fnT" rows="6">${esc(n.text||'')}</textarea>`}
 function rdvForm(r){return `<div class="g2"><div><label>Date *</label><input type="date" id="frD" value="${esc(r.date||'')}"></div><div><label>Heure</label><input type="time" id="frH" value="${esc(r.heure||'')}"></div></div><label>Objet</label><input id="frO" value="${esc(r.objet||'')}" placeholder="Ex. : pose des implants, contrôle"><label>Lieu</label><input id="frL" value="${esc(r.lieu||'')}" placeholder="Ex. : cabinet Tirana"><label>Note</label><textarea id="frN" rows="3">${esc(r.note||'')}</textarea>`}
 async function saveItem(kind,item){const {s}=await api(kind+'/save',{item:{...item,patient:CUR.patient.id}});if(s!==200){toast('Enregistrement impossible.',1);return false}await openPatient(CUR.patient.id);return true}
@@ -502,7 +519,7 @@ let DVS=[];
 async function loadDevis(){const f=$('dvDoc')?$('dvDoc').value:'';const {j}=await api('devis/list'+(f?'?doctor='+encodeURIComponent(f):''));DVS=j.items||[];drawDevis()}
 function drawDevis(){const q=($('dvQ').value||'').toLowerCase().trim();$('dvDocBox').innerHTML=ME.role==='admin'?docSel('dvDoc',$('dvDoc')?$('dvDoc').value:''):'';if($('dvDoc'))$('dvDoc').onchange=loadDevis;
  const L=DVS.filter(d=>!q||[d.num,d.patient,d.doctor_name].join(' ').toLowerCase().includes(q));
- $('dvList').innerHTML=L.length?L.map(d=>`<div class="row"><span class="nm"><b>${esc(d.num)}</b> · ${esc(d.patient||'sans patient')}<small>${fmtD(d.created)}${d.updated&&d.updated!==d.created?' · modifié le '+fmtD(d.updated):''}${ME.role==='admin'?' · '+esc(d.doctor_name||d.doctor):''}</small></span><span class="meta"><b>${eur(d.total||0)}</b><span class="chip ${d.status==='envoyé'?'g':''}">${esc(d.status||'brouillon')}</span><button class="btn sm" data-edd="${d.id}">Modifier</button><button class="btn sm" data-sendd="${d.id}">Envoyer</button><a class="btn sm" href="${API}d/${d.id}" target="_blank" rel="noopener">PDF</a></span></div>`).join(''):`<div class="empty">${DVS.length?'Aucun devis ne correspond.':'Aucun devis pour l\'instant.'}</div>`}
+ $('dvList').innerHTML=L.length?L.map(d=>`<div class="row"><span class="nm"><b>${esc(d.num)}</b> · ${esc(d.patient||'sans patient')}<small>${fmtD(d.created)}${d.updated&&d.updated!==d.created?' · modifié le '+fmtD(d.updated):''}${ME.role==='admin'?' · '+esc(d.doctor_name||d.doctor):''}</small></span><span class="meta"><b>${eur(d.total||0)}</b><span class="chip ${d.status==='envoyé'?'g':''}">${esc(d.status||'brouillon')}</span><button class="btn sm" data-edd="${d.id}">Modifier</button><button class="btn sm" data-sendd="${d.id}">Envoyer</button><a class="btn sm" href="${API}d/${d.id}" target="_blank" rel="noopener">PDF</a><button class="btn sm" data-deld="${d.id}" title="Supprimer le devis">Supprimer</button></span></div>`).join(''):`<div class="empty">${DVS.length?'Aucun devis ne correspond.':'Aucun devis pour l\'instant.'}</div>`}
 $('dvQ').addEventListener('input',drawDevis);
 $('vDevis').addEventListener('click',e=>{const t=e.target.closest('[data-edd],[data-sendd]');if(!t)return;if(t.dataset.edd)openDevis(t.dataset.edd);else sendDevis(t.dataset.sendd)});
 function newDevis(p){st=blank();if(p){st.patientId=p.id;st.nom=p.nom||'';st.tel=p.tel||'';st.mail=p.mail||'';st.pays=p.pays||st.pays}fill();render();drawPick()}
@@ -526,8 +543,9 @@ function drawPick(){const b=$('pPick');if(!b)return;const p=st.patientId&&PATS.f
 
 /* --- super compte : praticiens --- */
 function drawAdmin(){if(!$('adList'))return;const pend=USERS.filter(u=>u.status==='pending').length;$('navAdmin').innerHTML='Praticiens'+(pend?` <span class="badge">${pend}</span>`:'');
- $('adList').innerHTML=USERS.map(u=>`<div class="row"><span class="nm"><b>${esc(u.name)}</b>${u.role==='admin'?' <span class="chip">Super compte</span>':''}<small>${esc([u.email,u.spec,u.cab,u.ville,u.tel].filter(Boolean).join(' · '))}</small></span><span class="meta"><span class="chip ${u.status==='active'?'g':u.status==='pending'?'o':'r'}">${STATUS[u.status]||esc(u.status)}</span><span class="chip">${u.n_patients} patients · ${u.n_devis} devis</span>${u.role==='admin'?'':(u.status==='pending'||u.status==='unverified'?`<button class="btn sm red" data-ua="approve" data-ue="${esc(u.email)}">Accepter</button><button class="btn sm" data-ua="reject" data-ue="${esc(u.email)}">Refuser</button>`:u.status==='active'?`<button class="btn sm" data-ua="suspend" data-ue="${esc(u.email)}">Suspendre</button>`:`<button class="btn sm" data-ua="activate" data-ue="${esc(u.email)}">Réactiver</button>`)}${u.status==='active'?`<button class="btn sm" data-uview="${esc(u.email)}">Ses patients</button>`:''}</span></div>`).join('')||'<div class="empty">Aucun praticien.</div>'}
-$('vAdmin').addEventListener('click',async e=>{const b=e.target.closest('[data-ua],[data-uview]');if(!b)return;
+ $('adList').innerHTML=USERS.map(u=>`<div class="row"><span class="nm"><b>${esc(u.name)}</b>${u.role==='admin'?' <span class="chip">Super compte</span>':''}<small>${esc([u.email,u.spec,u.cab,u.ville,u.tel].filter(Boolean).join(' · '))}</small></span><span class="meta"><span class="chip ${u.status==='active'?'g':u.status==='pending'?'o':'r'}">${STATUS[u.status]||esc(u.status)}</span><span class="chip">${u.n_patients} patients · ${u.n_devis} devis</span>${u.role==='admin'?'':(u.status==='pending'||u.status==='unverified'?`<button class="btn sm red" data-ua="approve" data-ue="${esc(u.email)}">Accepter</button><button class="btn sm" data-ua="reject" data-ue="${esc(u.email)}">Refuser</button>`:u.status==='active'?`<button class="btn sm" data-ua="suspend" data-ue="${esc(u.email)}">Suspendre</button>`:`<button class="btn sm" data-ua="activate" data-ue="${esc(u.email)}">Réactiver</button>`)}${u.status==='active'?`<button class="btn sm" data-uview="${esc(u.email)}">Ses patients</button>`:''}${u.role!=='admin'?`<button class="btn sm" data-upw="${esc(u.email)}">Nouveau mot de passe</button>`:''}</span></div>`).join('')||'<div class="empty">Aucun praticien.</div>'}
+$('vAdmin').addEventListener('click',async e=>{const b=e.target.closest('[data-ua],[data-uview],[data-upw]');if(!b)return;
+ if(b.dataset.upw){const u=USERS.find(x=>x.email===b.dataset.upw);return modal('Nouveau mot de passe ?',`Un nouveau mot de passe sera créé pour <b>${esc(u.name)}</b> (${esc(u.email)}) et lui sera envoyé. L'ancien ne fonctionnera plus.`,[['Annuler'],['Créer et envoyer','red',async()=>{const {s,j}=await api('admin/reset-password',{email:u.email});if(s!==200){toast('Action impossible.',1);return false}setTimeout(()=>showAccess(u.name,j,'Nouveau mot de passe'),50);return true}]])}
  if(b.dataset.uview){go('Patients');setTimeout(()=>{if($('patDoc')){$('patDoc').value=b.dataset.uview;loadPatients()}},0);return}
  const L={approve:'Accepter',reject:'Refuser',suspend:'Suspendre',activate:'Réactiver'}[b.dataset.ua];const u=USERS.find(x=>x.email===b.dataset.ue);
  modal(L+' ce praticien ?',`<b>${esc(u.name)}</b> (${esc(u.email)})${b.dataset.ua==='approve'?'<br>Il pourra se connecter et recevra un e-mail de confirmation.':b.dataset.ua==='suspend'?'<br>Il ne pourra plus se connecter ; ses données sont conservées.':''}`,[['Annuler'],[L,'red',async()=>{const {s}=await api('admin/user',{email:u.email,action:b.dataset.ua});if(s!==200){toast('Action impossible.',1);return false}toast('Fait.');loadUsers();return true}]])});
@@ -539,6 +557,39 @@ function modal(title,body,btns){let m=$('modal');if(!m){m=document.createElement
  m.onclick=async e=>{if(e.target===m){m.hidden=true;return}const b=e.target.closest('[data-mb]');if(!b)return;const fn=btns[+b.dataset.mb][2];if(!fn){m.hidden=true;return}b.disabled=true;let ok=false;try{ok=await fn()}catch(_){ok=false}b.disabled=false;if(ok!==false)m.hidden=true}}
 function toast(t,warn){alertBox(esc(t),warn);clearTimeout(toast.t);toast.t=setTimeout(()=>{const d=$('flash');if(d)d.remove()},4500)}
 
+</script>
+<script>
+/* suppression d'un devis (praticien : les siens ; super compte : tous) */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-deld]');if(!b)return;e.preventDefault();const id=b.dataset.deld;const d=(DVS||[]).find(x=>x.id===id)||(CUR&&CUR.devis||[]).find(x=>x.id===id)||{};
+ modal('Supprimer le devis ?',`Le devis <b>${esc(d.num||'')}</b>${d.patient&&typeof d.patient==='string'?' de '+esc(d.patient):''} sera supprimé définitivement. Le lien envoyé au patient ne fonctionnera plus.`,[['Annuler'],['Supprimer définitivement','red',async()=>{const {s}=await api('devis/delete',{id});if(s!==200){toast('Suppression impossible.',1);return false}toast('Devis supprimé.');if(st.srv===id){st=blank();fill();render();drawPick()}drawSaved();refreshAfterSend();return true}]])});
+/* super compte : créer un compte praticien et lui envoyer ses accès */
+function showAccess(name,j,title){const wa=j.wa?`<a class="btn" href="${j.wa}" target="_blank" rel="noopener">Envoyer par WhatsApp</a>`:'';
+ modal(title||'Compte créé',`${j.mailed?`<p>✅ Les accès ont été envoyés par e-mail à <b>${esc(name)}</b>.</p>`:`<p>⚠️ L'e-mail n'a pas pu partir : transmettez les accès ci-dessous${j.wa?' par WhatsApp':''}.</p>`}
+  <label>Message avec le lien, l'identifiant et le mot de passe</label><textarea id="acTxt" rows="9" readonly>${esc(j.text||'')}</textarea>
+  <p style="font-size:12.5px;color:var(--soft);margin:6px 0 0">Ce mot de passe n'est affiché qu'ici. Le praticien pourra le changer dans « Mon profil ».</p>`,
+  [['Copier le message','',async()=>{try{await navigator.clipboard.writeText($('acTxt').value);toast('Message copié.')}catch(_){$('acTxt').select()}return false}],...(j.wa?[['WhatsApp','',()=>{window.open(j.wa,'_blank');return false}]]:[]),['Terminé','red',()=>true]])}
+$('adNew').onclick=()=>modal('Créer un compte praticien',`<label>Nom et prénom *</label><input id="nuName"><label>E-mail (identifiant) *</label><input type="email" id="nuMail">
+ <div class="g2"><div><label>Spécialité</label><input id="nuSpec" placeholder="Ex. : implantologie"></div><div><label>Téléphone / WhatsApp</label><input type="tel" id="nuTel" placeholder="+33 6…"></div></div>
+ <div class="g2"><div><label>Cabinet / clinique</label><input id="nuCab"></div><div><label>Ville / pays</label><input id="nuVille"></div></div>
+ <label style="display:flex;gap:8px;align-items:center;margin-top:12px;font-weight:400"><input type="checkbox" id="nuSend" checked style="width:auto"> Envoyer les accès par e-mail au praticien</label>
+ <p style="font-size:12.5px;color:var(--soft);margin:6px 0 0">Un mot de passe sûr est créé automatiquement. Le compte est actif tout de suite.</p>`,
+ [['Annuler'],['Créer le compte','red',async()=>{const x={name:$('nuName').value.trim(),email:$('nuMail').value.trim(),spec:$('nuSpec').value,tel:$('nuTel').value,cab:$('nuCab').value,ville:$('nuVille').value,send:$('nuSend').checked};
+  if(x.name.length<2){$('nuName').style.borderColor='#d0142c';$('nuName').focus();return false}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x.email)){$('nuMail').style.borderColor='#d0142c';$('nuMail').focus();return false}
+  const {s,j}=await api('admin/create',x);if(s===409){toast('Un compte existe déjà avec cet e-mail.',1);return false}if(s!==200){toast('Création impossible.',1);return false}
+  loadUsers();setTimeout(()=>showAccess(x.name,j,'Compte créé'),50);return true}]]);
+/* profil du praticien */
+async function loadProfil(){const {s,j}=await api('profile');if(s!==200)return;$('prName').value=j.name||'';$('prSpec').value=j.spec||'';$('prCab').value=j.cab||'';$('prVille').value=j.ville||'';$('prTel').value=j.tel||'';$('prMail').value=j.email||'';$('prNew').value='';$('prCur').value='';$('prMail').disabled=j.role==='admin';$('prMail').title=j.role==='admin'?'L\'e-mail du super compte ne se change pas ici.':''}
+async function saveProfil(btn){const x={name:$('prName').value.trim(),spec:$('prSpec').value,cab:$('prCab').value,ville:$('prVille').value,tel:$('prTel').value,email:$('prMail').value.trim(),newPassword:$('prNew').value,password:$('prCur').value};
+ if(x.name.length<2){$('prName').focus();return toast('Indiquez votre nom.',1)}
+ if(x.newPassword&&x.newPassword.length<8){$('prNew').focus();return toast('Le nouveau mot de passe doit contenir au moins 8 caractères.',1)}
+ const changing=x.newPassword||(x.email&&x.email.toLowerCase()!==(ME.email||'').toLowerCase());if(changing&&!x.password){$('prCur').focus();return toast('Saisissez votre mot de passe actuel pour confirmer.',1)}
+ btn.disabled=true;const {s,j}=await api('profile/save',x);btn.disabled=false;
+ if(s===200){ME.email=j.email;$('who').textContent=j.name;try{localStorage.setItem('fa_pro_mail',j.email)}catch(_){}toast('Profil enregistré.');loadProfil();
+  if(x.newPassword&&window.PasswordCredential&&navigator.credentials){try{navigator.credentials.store(new PasswordCredential({id:j.email,password:x.newPassword,name:j.name}))}catch(_){}}return}
+ toast({bad_password:'Mot de passe actuel incorrect.',exists:'Un compte existe déjà avec cet e-mail.',invalid_email:'Adresse e-mail invalide.',weak:'Mot de passe trop court.',admin_email:'L\'e-mail du super compte ne se change pas ici.'}[j.error]||'Enregistrement impossible.',1)}
+$('prSave').onclick=e=>saveProfil(e.currentTarget);$('prSave2').onclick=e=>saveProfil(e.currentTarget);
+{const g0=go;go=function(v){if(v==='Profil')loadProfil();g0(v)}}
 </script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))</script></body>
 </html>
