@@ -342,7 +342,7 @@ const eur=v=>(Math.round(v*100)/100).toLocaleString('fr-FR',{minimumFractionDigi
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let st;
 function blank(){const d=new Date();const p=n=>String(n).padStart(2,'0');
- return {id:'d'+Date.now(),num:`FA-${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}`,date:`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`,val:30,nom:'',tel:'',mail:'',pays:'France',lines:[],form:'',seances:1,acc:0,vol:false,volPrix:150,hotel:false,interp:false,transf:true,trajets:0,nx:0,opts:{},rPct:0,note:''}}
+ return {id:'d'+Date.now(),num:`FA-${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}`,date:`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`,val:30,nom:'',tel:'',mail:'',pays:'France',lines:[],form:'',seances:1,acc:0,vol:false,volPrix:150,hotel:false,interp:false,transf:false,trajets:0,nx:0,opts:{},rPct:0,note:''}}
 st=blank();
 /* catalogue */
 function drawCatalog(){const q=$('q').value.trim().toLowerCase();
@@ -429,7 +429,7 @@ function alertBox(h,warn){let d=$('flash');if(!d){d=document.createElement('div'
 function logout(){if(TOK)fetch(API+'logout',{headers:{Authorization:'Bearer '+TOK}}).catch(()=>{});TOK=null;try{localStorage.removeItem('fa_pro_tok')}catch(_){}$('app').hidden=true;$('auth').hidden=false;document.body.classList.remove('app')}
 $('bOut').onclick=logout;
 async function start(){const {s,j}=await api('catalog');if(s!==200)throw new Error(s===401?'auth':'net');DATA={cats:j.catalog};$('who').textContent=j.name;$('auth').hidden=true;$('app').hidden=false;document.body.classList.add('app');initViews(j);api('patients').then(r=>{PATS=r.j.items||[];drawPick()}).catch(()=>{});
- try{const c=JSON.parse(localStorage.getItem('fa_pro_cur')||'null');if(c&&c.lines)st=Object.assign(blank(),c)}catch(_){}drawCatalog();drawSaved();fill();render()}
+ try{const c=JSON.parse(localStorage.getItem('fa_pro_cur')||'null');if(c&&c.lines){st=Object.assign(blank(),c);if(!c.lines.length&&!c.srv)st.transf=false}}catch(_){}drawCatalog();drawSaved();fill();render()}
 const msg=t=>$('aMsg').innerHTML=t;
 $('fLogin').addEventListener('submit',async e=>{e.preventDefault();msg('Connexion…');try{const {s,j}=await api('login',{email:$('aMail').value,password:$('aPw').value});
  if(s===200){TOK=j.token;try{localStorage.setItem('fa_pro_tok',TOK);localStorage.setItem('fa_pro_mail',$('aMail').value)}catch(_){}msg('');
@@ -440,7 +440,7 @@ $('toForgot').addEventListener('click',e=>{const m=$('aMail').value.trim();if(m)
 if(new URLSearchParams(location.search).get('inscrit')==='1')msg('Demande envoyée. Vous pourrez vous connecter dès que Le Fil d\'Ariane aura validé votre accès.');
 if(TOK){$('auth').hidden=true;start().catch(e=>{if(e.message==='auth')return;$('auth').hidden=false;msg('Pas de connexion internet. <a href="#" onclick="location.reload();return false">Réessayer</a>')})}
 /* mise à jour automatique : l'application recharge la nouvelle version dès qu'elle est publiée */
-const APPV='2026-12-22-2';async function checkV(){try{const r=await fetch('/praticien-version.json?t='+Date.now(),{cache:'no-store'});const v=(await r.json()).v;if(v&&v!==APPV){save&&st&&save();location.reload()}}catch(_){}}
+const APPV='2026-12-22-3';async function checkV(){try{const r=await fetch('/praticien-version.json?t='+Date.now(),{cache:'no-store'});const v=(await r.json()).v;if(v&&v!==APPV){save&&st&&save();location.reload()}}catch(_){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkV()});setInterval(checkV,15*60*1000);
 $('mPrev').onclick=()=>$('paper').scrollIntoView({behavior:'smooth'});$('mSend').onclick=()=>$('bSend').click();
 const inFrame=window.self!==window.top||matchMedia('(display-mode: standalone)').matches||navigator.standalone;if(inFrame){['back','back2'].forEach(i=>{const e=$(i);if(e)e.style.display='none'})}
