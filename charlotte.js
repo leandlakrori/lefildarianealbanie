@@ -149,13 +149,13 @@ const liste=()=>'<ul>'+lignes().map(x=>`<li><span>${esc(x.n)} × ${x.q}</span><s
 /* ---------- affichage ---------- */
 const fmt=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|[\s(])#(parcours|soins|services|simulateur|pays|configurateur|equipe|temoignages|faq|contact)\b/g,'$1<a href="#$2">#$2</a>').replace(/\+33 ?6 ?14 ?90 ?54 ?92/g,'<a href="https://wa.me/33614905492" target="_blank" rel="noopener">+33 6 14 90 54 92</a>');
 const el=(c,h)=>{const d=document.createElement('div');d.className=c;d.innerHTML=h;msgs.appendChild(d);return d};
-function draw(jump){msgs.innerHTML='';let last=null;S.log.forEach(m=>{const d=el(m.plus?'fa-plus':'fa-m '+(m.r==='u'?'fa-u':'fa-b'),m.r==='u'?esc(m.t):fmt(m.t));if(m.r==='u')last=d});
+function draw(jump){msgs.innerHTML='';let last=null,rep=null;S.log.forEach(m=>{const d=el(m.plus?'fa-plus':'fa-m '+(m.r==='u'?'fa-u':'fa-b'),m.r==='u'?esc(m.t):fmt(m.t));if(m.r==='u')last=d;if(m.ia)rep=d});
  const l=lignes(),o=dvb.open;dvb.innerHTML=l.length?`<summary><span>${T.dv}</span><b>${total()}</b></summary>${liste()}`:`<summary class="v" style="font-weight:500">${T.vide}</summary>`;dvb.open=o&&l.length>0;dvb.hidden=S.mode!=='q';
  let q=null;if(S.mode==='q')q=S.todo.length?question(S.todo[0]):fin();
  if(S.mode==='urg')el('',`<a class="fa-112" href="tel:112">${T.call}</a>`),q=pied(el('fa-q',''));
  if(S.mode==='libre'){q=el('fa-q',`<button type="button" class="p">${T.go}</button>`);q.firstChild.onclick=()=>{S.mode='q';if(!S.todo.length)S.todo=['th'];S.log.push({r:'u',t:T.go});save();draw()}}
  if(S.mode==='ok')q=pied(el('fa-q',''));
- save();const y=e=>e.offsetTop-msgs.offsetTop-12;let a=last?y(last):0;if(jump==='q'&&last&&q)a=Math.min(y(q),Math.max(a,y(q)+q.offsetHeight+24-msgs.clientHeight));msgs.scrollTop=a;return q}
+ save();const y=e=>e.offsetTop-msgs.offsetTop-12;let a=last?y(last):0;if(jump==='r'&&rep)a=y(rep);else if(jump==='q'&&last&&q)a=Math.min(y(q),Math.max(a,y(q)+q.offsetHeight+24-msgs.clientHeight));msgs.scrollTop=a;return q}
 function pied(d,b){if(b&&back.length){const x=document.createElement('button');x.type='button';x.className='k';x.textContent=T.back;x.onclick=()=>{const p=back.pop();S=JSON.parse(p.s);files=p.f;draw('q')};d.appendChild(x)}
  if(!b||S.n>1){const y=document.createElement('button');y.type='button';y.className='k';y.textContent=T.again;y.onclick=()=>{S=vierge();back=[];files=[];draw('q')};d.appendChild(y)}return d}
 function question(k){const id=k.split(':')[0],o=T.q[id].slice(1),d=el('fa-q',`<p>${esc(qt(k,T))}</p>`);
@@ -168,7 +168,7 @@ function question(k){const id=k.split(':')[0],o=T.q[id].slice(1),d=el('fa-q',`<p
  const num=/^\d+$/.test(o[0]);d.insertAdjacentHTML('beforeend',(num?'<div class="n">':'')+o.map((x,i)=>`<button type="button" data-i="${i}"${num&&!/^\d+$/.test(x)?' class="w"':''}>${esc(x)}</button>`).join('')+(num?'</div>':''));if(id==='sante')d.insertAdjacentHTML('beforeend',`<small>${T.why}</small>`);
  d.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)repondre(+b.dataset.i)});return pied(d,1)}
 const snap=()=>{back.push({s:JSON.stringify(S),f:files});if(back.length>40)back.shift()};
-function repondre(a){const k=S.todo[0],id=k.split(':')[0],o=T.q[id].slice(1),avant={...S.items};snap();S.todo.shift();
+function repondre(a,j){const k=S.todo[0],id=k.split(':')[0],o=T.q[id].slice(1),avant={...S.items};snap();S.todo.shift();
  const w=[].concat(a);S.log.push({r:'u',t:w.map(i=>o[i]).join(', ')});S.ans.push([k,w]);S.n++;
  if(id==='th')S.todo.push('sante','tabac','acc','doc');
  R[id](a);
@@ -176,7 +176,7 @@ function repondre(a){const k=S.todo[0],id=k.split(':')[0],o=T.q[id].slice(1),ava
  neuf.filter(x=>T.i[x]&&!S.seen.includes(x)).forEach(x=>{S.seen.push(x);say(T.i[x])});
  if(neuf.length)say(T.plus+neuf.map(x=>nom(x)+' × '+(S.items[x]-(avant[x]||0))).join(', '),{plus:1});
  if(S.mode==='urg'){S.items={};say(T.urg)}
- draw('q')}
+ draw(j||'q')}
 function fin(){const l=lignes(),s=somme(),d=el('fa-c',`<h4>${T.dv}</h4>${l.length?`<div class="t">${total()}</div>${liste()}`:`<p>${T.etu}</p>`}${s>=3500?`<div class="g">✓ ${T.vol}</div>`:''}${s>=5000?`<div class="g">✓ ${T.hot}</div>`:''}${S.items.s1||S.items.ao4?`<small>${T.sej}</small>`:''}<small>${T.ind}</small>
  <form><label>${T.nom}<input name="n" type="text" required autocomplete="name"></label><label>${T.tel}<input name="t" type="tel" required autocomplete="tel"></label><label>${T.mail}<input name="m" type="email" required autocomplete="email"></label><label>${T.pays}<select name="p">${$('c-pays').innerHTML}</select></label><p class="er" role="alert" hidden>${fmt(T.ko)}</p><button type="submit" class="p">${T.env}</button><small style="margin-top:10px">${esc((document.querySelector('#contactForm button+p')||{}).textContent||'')}</small></form>`);
  const f=d.querySelector('form');f.p.selectedIndex=$('c-pays').selectedIndex;
@@ -196,9 +196,9 @@ async function ask(q){q=q.trim();if(!q||busy)return;inp.value='';inp.style.heigh
   if(cur)m[m.length-1].content='[Question en cours : '+qt(cur,T)+(o.length?' Réponses : '+o.map((x,i)=>(i+1)+') '+x).join(' '):'')+']\n'+q;
   const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lang:L,messages:m}),signal:c.signal});clearTimeout(to);if(r.ok)j=await r.json()}catch(_){}
  ty.remove();busy=false;snd.disabled=false;
- const n=+j.choix,th=(j.themes||[]).map(x=>THEMES.indexOf(x)).filter(x=>x>=0);say(j.reply||(n||th.length?T.dv+' :':T.err));
- if(cur&&id!=='th'&&n>=1&&n<=o.length){repondre(n-1);return}
- if(th.length&&(id==='th'||S.mode==='libre')){S.mode='q';S.todo=['th'];repondre([...new Set(th)]);return}
+ const n=+j.choix,th=(j.themes||[]).map(x=>THEMES.indexOf(x)).filter(x=>x>=0);say(j.reply||(n||th.length?T.dv+' :':T.err),{ia:1});
+ if(cur&&id!=='th'&&n>=1&&n<=o.length){repondre(n-1,'r');return}
+ if(th.length&&(id==='th'||S.mode==='libre')){S.mode='q';S.todo=['th'];repondre([...new Set(th)],'r');return}
  draw()}
 
 /* ---------- ouverture et invitation ---------- */
