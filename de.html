@@ -975,14 +975,14 @@ document.getElementById('faqList').innerHTML=faq.map(([q,a])=>`<details><summary
 /* contact */
 const QF={"btn": "Mein Angebot erhalten", "send": "Wird gesendet…", "subj": "Neue Angebotsanfrage", "intro": "Mit dem Simulator vorbereitetes Behandlungsprojekt:", "ok": "Danke, {n}! Ihre Anfrage ist bei uns eingegangen. Leand meldet sich in Kürze per E-Mail und WhatsApp bei Ihnen.", "radio": " Ihr Panoramaröntgenbild senden Sie uns bitte per WhatsApp: <a href=\"{wa}\" target=\"_blank\" rel=\"noopener\">auf WhatsApp schreiben</a>.", "wa": "Hallo, ich habe gerade meine Angebotsanfrage auf der Website gesendet. ", "fail": "Danke, {n}. Der automatische Versand hat nicht funktioniert: Ihr E-Mail-Programm öffnet sich mit Ihrer Anfrage, Sie müssen sie nur noch senden. Lieber WhatsApp? <a href=\"{wa}\" target=\"_blank\" rel=\"noopener\">Schreiben Sie uns hier</a>.", "mail": "Bitte hängen Sie Ihr Panoramaröntgenbild an diese E-Mail an."};const SENDURL='https://api.web3forms.com/submit',UPURL='https://fil-ariane-chat.lelakrori.workers.dev/upload';
 document.getElementById('sbGo').addEventListener('click',()=>document.getElementById('simDevis').click());
-document.getElementById('simDevis').addEventListener('click',()=>{const sel=ALL.filter(x=>sim.q[x[0]]);
+document.getElementById('simDevis').addEventListener('click',()=>{const sel=ALL.filter(x=>sim.q[x[0]]);if(!sel.length&&!needs.size&&window.Charlotte)return Charlotte.ouvrir();
  document.getElementById('c-msg').value=sel.length?QF.intro+'\n'+sel.map(x=>`- ${x[1]} × ${sim.q[x[0]]}`+(x[3]?` (${x[5]?SX.fr+' ':''}${eur(x[3]*sim.q[x[0]])})`:` (${SX.q})`)).join('\n'):ST.msg;document.getElementById('c-msg').value=ndCopy()+ndMsg()+document.getElementById('c-msg').value;
  const rc=document.getElementById('simRec');rc.hidden=false;rc.innerHTML=`<b>${ST.der}</b><span>${sel.length?ST.rec.replace('{m}',document.getElementById('simTot').textContent):ST.rec0}</span>`;
  location.hash='#contact';setTimeout(()=>{const nv=document.querySelector('nav');scrollTo({top:document.getElementById('contactForm').getBoundingClientRect().top+scrollY-(nv?nv.offsetHeight:0)-16,behavior:'smooth'});document.getElementById('c-name').focus({preventScroll:true})},150)});
 /* envoi commun : formulaire du site et Charlotte ; e-mail à Leand + espace praticien (Demandes) */
-const envoyer=async x=>{let rurl='';if(x.file&&x.file.size<=10485760){try{const fd=new FormData();fd.append('file',x.file);const a2=new AbortController(),t2=setTimeout(()=>a2.abort(),40000);const r2=await fetch(UPURL,{method:'POST',body:fd,signal:a2.signal});clearTimeout(t2);const j2=await r2.json();if(r2.ok&&j2.url)rurl=j2.url}catch(_){}}
- const lang=document.documentElement.lang,d={access_key:'8ace6689-0dc2-4235-ac81-c683e7ccf8d1',subject:QF.subj+' - '+x.nom,from_name:'Site Le Fil d\'Ariane',replyto:x.mail,'Nom':x.nom,'Téléphone / WhatsApp':x.tel,email:x.mail,'Pays':x.pays,'Langue':lang,...(x.sante?{'Santé et médicaments':x.sante}:{}),'Demande':x.msg,'Radio panoramique (lien valable 30 jours)':x.file?(rurl||'jointe mais non transmise : la demander sur WhatsApp'):'non jointe'};
- const dem=fetch('https://fil-ariane-chat.lelakrori.workers.dev/demande',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nom:x.nom,tel:x.tel,mail:x.mail,pays:x.pays,lang,msg:(x.sante?'Santé et médicaments : '+x.sante+'\n\n':'')+x.msg,radio:rurl,soins:x.soins}),signal:AbortSignal.timeout?AbortSignal.timeout(12000):undefined}).then(r=>r.ok).catch(()=>false);
+const envoyer=async x=>{let rurl='',autres=[];const fs=x.files||(x.file?[x.file]:[]);for(const fl of fs){if(fl.size>10485760)continue;try{const fd=new FormData();fd.append('file',fl);const a2=new AbortController(),t2=setTimeout(()=>a2.abort(),40000);const r2=await fetch(UPURL,{method:'POST',body:fd,signal:a2.signal});clearTimeout(t2);const j2=await r2.json();if(r2.ok&&j2.url){if(rurl)autres.push(j2.url);else rurl=j2.url}}catch(_){}}
+ const msg=x.msg+(autres.length?'\n\nAutres fichiers (30 jours) :\n'+autres.join('\n'):''),lang=document.documentElement.lang,d={access_key:'8ace6689-0dc2-4235-ac81-c683e7ccf8d1',subject:QF.subj+' - '+x.nom,from_name:'Site Le Fil d\'Ariane',replyto:x.mail,'Nom':x.nom,'Téléphone / WhatsApp':x.tel,email:x.mail,'Pays':x.pays,'Langue':lang,...(x.sante?{'Santé et médicaments':x.sante}:{}),'Demande':msg,'Radio panoramique (lien valable 30 jours)':fs.length?(rurl||'jointe mais non transmise : la demander sur WhatsApp'):'non jointe'};
+ const dem=fetch('https://fil-ariane-chat.lelakrori.workers.dev/demande',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nom:x.nom,tel:x.tel,mail:x.mail,pays:x.pays,lang,msg:(x.sante?'Santé et médicaments : '+x.sante+'\n\n':'')+msg,radio:rurl,soins:x.soins}),signal:AbortSignal.timeout?AbortSignal.timeout(12000):undefined}).then(r=>r.ok).catch(()=>false);
  let sent=false;const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),12000);try{const r=await fetch(SENDURL,{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)});const j=await r.json().catch(()=>({}));sent=r.ok&&String(j.success)!=='false'}catch(_){}clearTimeout(tm);const app=await dem;
  if(sent||app)document.dispatchEvent(new Event('fa:devis'));return {sent:sent||app,rurl}};
 window.FA={cat:k=>(SOINS.find(([,a])=>a.some(x=>x[0]===k))||[''])[0],soins:ALL,eur,SX,envoyer};
@@ -1181,92 +1181,7 @@ body:has(#praticien.on) :is(#fa-chat-btn,#fa-bubble,#fa-chat){display:none!impor
  <form id="fa-form"><textarea id="fa-in" rows="1" maxlength="600"></textarea><button type="submit" id="fa-send"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button></form>
  <div id="fa-foot"><span id="fa-note"></span><a id="fa-wa" target="_blank" rel="noopener" href="https://wa.me/33614905492">WhatsApp</a></div>
 </div>
-<script>
-(()=>{
-const API='https://fil-ariane-chat.lelakrori.workers.dev/';
-const L=(document.documentElement.lang||'fr').slice(0,2);
-const T={
-fr:{lbl:'Une question ?',title:'Charlotte La Fleur',sub:'Assistante virtuelle du Fil d’Ariane · IA',ph:'Écrivez votre question…',send:'Envoyer',close:'Fermer',
- hi:'Bonjour, je suis Charlotte, l’assistante virtuelle (IA) du Fil d’Ariane. Racontez-moi ce qui vous arrive avec vos mots : je vous explique les solutions possibles et je vous prépare une première estimation.',
- chips:['J’ai une dent cassée','Il me manque des dents','Je veux un plus beau sourire','Comment se passe le parcours ?'],
- note:'Assistante IA, elle peut se tromper.',err:'Je ne peux pas répondre pour le moment. L’équipe vous répond directement sur WhatsApp :',wa:'Écrire sur WhatsApp',waMsg:'Bonjour, j’ai une question : '},
-en:{lbl:'Any questions?',title:'Charlotte La Fleur',sub:'Le Fil d’Ariane virtual assistant · AI',ph:'Type your question…',send:'Send',close:'Close',
- hi:'Hello, I’m Charlotte, Le Fil d’Ariane’s virtual assistant (AI). Tell me what is going on in your own words: I’ll explain the possible solutions and prepare a first estimate.',
- chips:['I have a broken tooth','I’m missing teeth','I want a more beautiful smile','How does the process work?'],
- note:'AI assistant, it can make mistakes.',err:'I can’t answer right now. Our team will reply directly on WhatsApp:',wa:'Message us on WhatsApp',waMsg:'Hello, I have a question: '},
-de:{lbl:'Fragen?',title:'Charlotte La Fleur',sub:'Virtuelle Assistentin von Le Fil d’Ariane · KI',ph:'Ihre Frage…',send:'Senden',close:'Schließen',
- hi:'Hallo, ich bin Charlotte, die virtuelle Assistentin (KI) von Le Fil d’Ariane. Erzählen Sie mir mit Ihren Worten, was los ist: Ich erkläre Ihnen mögliche Lösungen und erstelle eine erste Schätzung.',
- chips:['Ein Zahn ist abgebrochen','Mir fehlen Zähne','Ich möchte ein schöneres Lächeln','Wie läuft alles ab?'],
- note:'KI-Assistentin, Fehler sind möglich.',err:'Ich kann gerade nicht antworten. Unser Team antwortet Ihnen direkt per WhatsApp:',wa:'Per WhatsApp schreiben',waMsg:'Hallo, ich habe eine Frage: '},
-nl:{lbl:'Een vraag?',title:'Charlotte La Fleur',sub:'Virtuele assistente van Le Fil d’Ariane · AI',ph:'Typ uw vraag…',send:'Versturen',close:'Sluiten',
- hi:'Hallo, ik ben Charlotte, de virtuele assistente (AI) van Le Fil d’Ariane. Vertel me in uw eigen woorden wat er aan de hand is: ik leg de mogelijke oplossingen uit en maak een eerste raming.',
- chips:['Ik heb een gebroken tand','Ik mis tanden','Ik wil een mooiere glimlach','Hoe verloopt het traject?'],
- note:'AI-assistente, kan zich vergissen.',err:'Ik kan nu niet antwoorden. Ons team antwoordt u rechtstreeks via WhatsApp:',wa:'Schrijf ons via WhatsApp',waMsg:'Hallo, ik heb een vraag: '}
-}[L]||null;if(!T)return;
-const $=id=>document.getElementById(id);
-const btn=$('fa-chat-btn'),box=$('fa-chat'),msgs=$('fa-msgs'),chips=$('fa-chips'),form=$('fa-form'),inp=$('fa-in'),send=$('fa-send');
-btn.setAttribute('aria-label',T.lbl+' – '+T.title);const bub=$('fa-bubble');bub.textContent=T.lbl+' 👋';let bubT=setTimeout(()=>{bub.classList.add('show');setTimeout(()=>bub.classList.remove('show'),12000)},2500);bub.addEventListener('click',()=>open(true));$('fa-title').textContent=T.title;$('fa-sub').textContent=T.sub;
-inp.placeholder=T.ph;inp.setAttribute('aria-label',T.ph);send.setAttribute('aria-label',T.send);$('fa-x').setAttribute('aria-label',T.close);$('fa-note').textContent=T.note;
-let hist=[];try{hist=JSON.parse(sessionStorage.getItem('fa-chat-'+L)||'[]')}catch(e){}
-const save=()=>{try{sessionStorage.setItem('fa-chat-'+L,JSON.stringify(hist.slice(-20)))}catch(e){}};
-const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function fmt(t){let h=esc(t);
- h=h.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
- h=h.replace(/(https?:\/\/[^\s<)]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');
- h=h.replace(/(^|[\s(])(lefildarianealbanie\.fr)(?![\w/])/g,'$1<a href="'+location.pathname+'">$2</a>');
- h=h.replace(/(^|[\s(])#(parcours|soins|services|formules|simulateur|pays|configurateur|equipe|temoignages|faq|contact)\b/g,'$1<a href="#$2">#$2</a>');
- h=h.replace(/\+33 ?6 ?14 ?90 ?54 ?92/g,'<a href="https://wa.me/33614905492" target="_blank" rel="noopener">+33 6 14 90 54 92</a>');
- h=h.replace(/\+355 ?68 ?476 ?17 ?67/g,'<a href="https://wa.me/355684761767" target="_blank" rel="noopener">+355 68 476 17 67</a>');
- return h}
-function add(role,text,extra){const d=document.createElement('div');d.className='fa-m '+(role==='user'?'fa-u':'fa-b');d.innerHTML=role==='user'?esc(text):fmt(text);if(extra)d.insertAdjacentHTML('beforeend',extra);msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d}
-/* estimation préparée par Charlotte, puis demande envoyée à Leand */
-const D={fr:{t:'Votre première estimation',t2:'Vos deux possibilités',et:'À étudier par notre chirurgien',n:'Montant indicatif. Notre chirurgien confirme la solution après étude de votre radio.',b:'Recevoir mon devis gratuit',s:'Envoyer ma demande',en:'Envoi en cours…',nom:'Nom et prénom',tel:'Téléphone / WhatsApp',mail:'E-mail',pays:'Pays de résidence',sa:'Santé et médicaments (facultatif)',sw:'Certaines maladies et certains médicaments peuvent changer le choix des soins. Le chirurgien vous répond ainsi plus précisément.',ra:'Radio panoramique (facultatif)',jo:'Vos messages à Charlotte sont joints à la demande.',ok:'C’est envoyé, {n} ! Leand vous recontacte par e-mail et sur WhatsApp avec votre devis.',ko:'L’envoi n’a pas fonctionné. Réessayez, ou écrivez-nous sur WhatsApp.',c:'Préparer mon estimation',cq:'Préparez mon estimation avec ce que je vous ai dit.'},
-en:{t:'Your first estimate',t2:'Your two options',et:'To be assessed by our surgeon',n:'Indicative amount. Our surgeon confirms the solution after studying your X-ray.',b:'Get my free quote',s:'Send my request',en:'Sending…',nom:'Full name',tel:'Phone / WhatsApp',mail:'Email',pays:'Country of residence',sa:'Health and medication (optional)',sw:'Some illnesses and medications can change the choice of treatment. This lets the surgeon answer more precisely.',ra:'Panoramic X-ray (optional)',jo:'Your messages to Charlotte are attached to the request.',ok:'It’s sent, {n}! Leand will contact you by email and WhatsApp with your quote.',ko:'Sending failed. Please try again, or message us on WhatsApp.',c:'Prepare my estimate',cq:'Please prepare my estimate from what I told you.'},
-de:{t:'Ihre erste Schätzung',t2:'Ihre zwei Möglichkeiten',et:'Wird von unserem Chirurgen geprüft',n:'Richtwert. Unser Chirurg bestätigt die Lösung nach Prüfung Ihres Röntgenbildes.',b:'Kostenloses Angebot erhalten',s:'Anfrage senden',en:'Wird gesendet…',nom:'Vor- und Nachname',tel:'Telefon / WhatsApp',mail:'E-Mail',pays:'Wohnsitzland',sa:'Gesundheit und Medikamente (optional)',sw:'Manche Krankheiten und Medikamente können die Wahl der Behandlung ändern. So antwortet der Chirurg genauer.',ra:'Panoramaröntgenbild (optional)',jo:'Ihre Nachrichten an Charlotte werden der Anfrage beigefügt.',ok:'Gesendet, {n}! Leand meldet sich per E-Mail und WhatsApp mit Ihrem Angebot.',ko:'Das Senden ist fehlgeschlagen. Bitte erneut versuchen oder per WhatsApp schreiben.',c:'Meine Schätzung erstellen',cq:'Bitte erstellen Sie meine Schätzung aus meinen Angaben.'},
-nl:{t:'Uw eerste raming',t2:'Uw twee mogelijkheden',et:'Te bekijken door onze chirurg',n:'Indicatief bedrag. Onze chirurg bevestigt de oplossing na het bekijken van uw röntgenfoto.',b:'Mijn gratis offerte ontvangen',s:'Mijn aanvraag versturen',en:'Bezig met verzenden…',nom:'Naam en voornaam',tel:'Telefoon / WhatsApp',mail:'E-mail',pays:'Land van verblijf',sa:'Gezondheid en medicatie (optioneel)',sw:'Sommige ziekten en medicijnen kunnen de keuze van de behandeling veranderen. Zo antwoordt de chirurg preciezer.',ra:'Panoramische röntgenfoto (optioneel)',jo:'Uw berichten aan Charlotte worden bij de aanvraag gevoegd.',ok:'Verzonden, {n}! Leand neemt contact op via e-mail en WhatsApp met uw offerte.',ko:'Verzenden is mislukt. Probeer opnieuw of schrijf ons via WhatsApp.',c:'Mijn raming maken',cq:'Maak mijn raming met wat ik u verteld heb.'}}[L];
-const dvOk=dv=>window.FA&&Array.isArray(dv)?dv.map(o=>({t:String(o.t||''),s:(o.s||[]).filter(([k])=>FA.soins.some(x=>x[0]===k))})).slice(0,2):[];
-const dvL=o=>o.s.map(([k,q])=>{const x=FA.soins.find(y=>y[0]===k);return {k,q,n:(/^s(9|10|11)$/.test(k)?FA.cat(k)+' : ':'')+x[1],p:x[3]*q}});
-const dvT=o=>{const l=dvL(o),s=l.reduce((a,x)=>a+x.p,0);return s?FA.SX.fr+' '+FA.eur(s)+(l.some(x=>!x.p)?' + '+FA.SX.q.toLowerCase():''):FA.SX.q};
-function card(m){const dv=m.dv,el=document.createElement('div');el.className='fa-dv';
- if(m.ok){el.innerHTML=`<b>✓ ${esc(D.ok.replace('{n}',m.ok))}</b>`;msgs.appendChild(el);return el}
- el.innerHTML=`<h4>${dv.length>1?D.t2:D.t}</h4>`+dv.map((o,i)=>{const l=dvL(o);return `<label class="op${dv.length>1?'':' un'}"><b>${dv.length>1?`<input type="radio" name="op" value="${i}"${i?'':' checked'}>`:''}${esc(o.t)}</b>${l.map(x=>`<span class="li"><span>${esc(x.n)} × ${x.q}</span><span>${x.p?FA.SX.fr+' '+FA.eur(x.p):FA.SX.q}</span></span>`).join('')||`<span class="li"><span>${D.et}</span></span>`}<span class="to" style="display:block">${dvT(o)}</span></label>`}).join('')+`<small>${D.n}</small><button type="button" class="go">${D.b}</button>
- <form hidden><label>${D.nom}<input name="n" type="text" required autocomplete="name"></label><label>${D.tel}<input name="t" type="tel" required autocomplete="tel"></label><label>${D.mail}<input name="m" type="email" required autocomplete="email"></label><label>${D.pays}<select name="p">${$('c-pays').innerHTML}</select></label><label>${D.sa}<textarea name="s" rows="2" maxlength="1500"></textarea></label><small>${D.sw}</small><label>${D.ra}<input name="f" type="file" accept="image/*,.pdf"></label><small>${D.jo} ${esc((document.querySelector('#contactForm button+p')||{}).textContent||'')}</small><p class="er" role="alert" hidden>${D.ko}</p><button type="submit">${D.s}</button></form>`;
- const go=el.querySelector('.go'),f=el.querySelector('form');f.p.selectedIndex=$('c-pays').selectedIndex;
- go.onclick=()=>{go.hidden=true;f.hidden=false;f.scrollIntoView({behavior:'smooth',block:'start'});f.n.focus({preventScroll:true})};
- f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('button'),r=el.querySelector('input[name=op]:checked'),o=dv[r?+r.value:0],nom=f.n.value.trim();b.disabled=true;b.textContent=D.en;f.querySelector('.er').hidden=true;
-  const said=hist.filter(x=>x.role==='user').map(x=>'- '+x.content).join('\n').slice(-2200);
-  const msg='Demande préparée avec Charlotte\n\nEstimation : '+o.t+' ('+dvT(o)+')\n'+dvL(o).map(x=>`- ${x.n} × ${x.q}`).join('\n')+'\n\nMessages du patient :\n'+said;
-  let z={};try{z=await FA.envoyer({nom,tel:f.t.value.trim(),mail:f.m.value.trim(),pays:f.p.options[f.p.selectedIndex]?f.p.options[f.p.selectedIndex].text:'',sante:f.s.value.trim(),file:f.f.files[0],msg,soins:o.s.map(([id,q])=>({id,q}))})}catch(_){}
-  if(z.sent){m.ok=nom.split(' ')[0];save();el.replaceWith(card(m));msgs.scrollTop=msgs.scrollHeight}else{b.disabled=false;b.textContent=D.s;f.querySelector('.er').hidden=false}};
- msgs.appendChild(el);return el}
-const pour=()=>hist.slice(-14).map(m=>({role:m.role,content:m.content+(m.dv?'\n[Estimation déjà affichée : '+m.dv.map(o=>o.t+' = '+o.s.map(x=>x.join(':')).join(', ')).join(' / ')+(m.ok?' ; demande envoyée':'')+']':'')}));
-const suite=()=>{chips.innerHTML=hist.length&&!hist.some(m=>m.dv)?`<button type="button" data-q="1">${esc(D.c)}</button>`:''};
-function render(){msgs.innerHTML='';add('assistant',T.hi);hist.forEach(m=>{add(m.role,m.content);if(m.dv)card(m)});if(hist.length)suite();else chips.innerHTML=T.chips.map(c=>`<button type="button">${esc(c)}</button>`).join('')}
-render();
-const waLink=q=>`https://wa.me/33614905492?text=${encodeURIComponent(T.waMsg+(q||''))}`;
-$('fa-wa').href=waLink('');
-let busy=false;
-async function ask(q){q=q.trim();if(!q||busy)return;busy=true;send.disabled=true;chips.innerHTML='';
- hist.push({role:'user',content:q});add('user',q);inp.value='';inp.style.height='';
- const ty=document.createElement('div');ty.className='fa-typing';ty.innerHTML='<i></i><i></i><i></i>';msgs.appendChild(ty);msgs.scrollTop=msgs.scrollHeight;
- try{const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),30000);
-  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lang:L,messages:pour()}),signal:ctl.signal});clearTimeout(to);
-  const j=await r.json().catch(()=>({}));ty.remove();
-  if(r.ok&&j.reply){const m={role:'assistant',content:j.reply},dv=dvOk(j.devis);if(dv.length)m.dv=dv;hist.push(m);const el=add('assistant',j.reply);if(m.dv)card(m);save();suite();msgs.scrollTop=el.offsetTop-msgs.offsetTop-10}
-  else throw 0}
- catch(e){ty.remove();hist.pop();save();add('assistant',T.err,`<br><a class="fa-wa" href="${waLink(q)}" target="_blank" rel="noopener">${esc(T.wa)}</a>`)}
- busy=false;send.disabled=false;inp.focus()}
-function open(o){box.classList.toggle('open',o);document.body.classList.toggle('fa-lock',o&&innerWidth<=600);btn.style.display=o&&innerWidth<=600?'none':'';btn.setAttribute('aria-expanded',o);if(o){clearTimeout(bubT);bub.classList.remove('show')}if(o){msgs.scrollTop=msgs.scrollHeight;if(innerWidth>600)inp.focus()}}
-btn.addEventListener('click',()=>open(!box.classList.contains('open')));
-$('fa-x').addEventListener('click',()=>open(false));
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&box.classList.contains('open'))open(false)});
-chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)ask(b.dataset.q?D.cq:b.textContent)});
-form.addEventListener('submit',e=>{e.preventDefault();ask(inp.value)});
-inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();ask(inp.value)}});
-inp.addEventListener('input',()=>{inp.style.height='';inp.style.height=Math.min(inp.scrollHeight,110)+'px'});
-const sb=document.querySelector('.simbar');if(sb&&'IntersectionObserver'in window){new IntersectionObserver(es=>es.forEach(x=>{const u=x.isIntersecting&&getComputedStyle(sb).display!=='none';btn.classList.toggle('up',u);bub.classList.toggle('up',u)})).observe(sb)}
-})();
-</script>
+<script src="/charlotte.js?v=1" defer></script>
 
 <script src="/mesure.js?v=1" defer></script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a428d2b9a92c40ee9a686b7f442c32dd"}'></script></body>
 </html>
