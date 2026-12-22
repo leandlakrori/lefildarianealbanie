@@ -356,7 +356,14 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);fl
   <p class="lead">Choisissez vos soins, voyez votre prix, recevez votre devis gratuit.</p>
   
   
-  <style>.res .big.vide{font-size:clamp(24px,2.6vw,30px);line-height:1.2;letter-spacing:-.01em;white-space:normal}
+  <style>.nq{font-weight:800;font-size:17px;margin:0 0 10px}.nd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.nd button{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:16px;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font:800 16.5px/1.25 Manrope,system-ui,sans-serif;text-align:left;cursor:pointer;transition:border-color .15s}
+.nd button:hover{border-color:var(--sea)}.nd button[aria-pressed=true]{border-color:var(--red);background:color-mix(in srgb,var(--red) 6%,var(--card))}
+.nd svg{height:40px;width:auto;fill:none;stroke:var(--sea);stroke-width:8;stroke-linecap:round;stroke-linejoin:round;flex:none}.nd svg .r{stroke:var(--red)}.nd svg .m{stroke:var(--red);stroke-dasharray:4 15}
+#trList .cg.nb{border:2px solid var(--red);border-radius:16px;padding:14px 16px 4px;margin-top:14px}.nb h3{font-size:18px;margin:0 0 4px}.nb p{font-size:14.5px;color:var(--soft);margin:0 0 6px}.nb .tr:last-child{border-bottom:0}.nb h4{font-size:14px;color:var(--red);margin:14px 0 0}
+.no{font-weight:700;font-size:15px;color:var(--soft);margin:22px 0 0}
+@media(max-width:620px){.nd{grid-template-columns:1fr;gap:8px}.nd button{flex-direction:row;align-items:center;padding:12px 14px;min-height:64px}.nd svg{height:32px;width:58px}}
+.res .big.vide{font-size:clamp(24px,2.6vw,30px);line-height:1.2;letter-spacing:-.01em;white-space:normal}
 .res .sl{list-style:none;margin:12px 0 0;padding:0;font-size:15px;color:#cfe0ea}.res .sl li{display:flex;justify-content:space-between;gap:12px;padding:3px 0}.res .sl li b{color:#fff}
 #simDevis{width:100%;justify-content:center;margin-top:20px;min-height:58px;font-size:18px;text-align:center}
 .res .ras{font-size:14px;color:#cfe0ea;margin:10px 0 0;text-align:center}
@@ -369,7 +376,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);fl
 @media(max-width:900px){.res{order:0}.simbar.vide>div{display:none}.simbar.vide .btn{width:100%;justify-content:center}}
 #trList .cbtn{display:flex;align-items:center;gap:10px;width:100%;margin:10px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:800 16.5px Manrope,system-ui,sans-serif;text-align:left;cursor:pointer}#trList .cbtn:hover{border-color:var(--sea)}#trList .cbtn span{flex:1}#trList .cbtn em{font-style:normal;font-size:13px;font-weight:800;background:var(--red);color:#fff;border-radius:999px;min-width:24px;padding:2px 8px;text-align:center}#trList .cbtn i{width:10px;height:10px;border-right:2.5px solid var(--sea);border-bottom:2.5px solid var(--sea);transform:rotate(45deg);transition:transform .2s;margin:0 4px 4px}#trList .cbtn[aria-expanded="true"]{border-color:var(--sea);border-bottom-left-radius:0;border-bottom-right-radius:0;background:color-mix(in srgb,var(--sea) 6%,var(--card))}#trList .cbtn[aria-expanded="true"] i{transform:rotate(-135deg);margin:4px 4px 0}#trList .cg{border:1px solid var(--sea);border-top:0;border-radius:0 0 14px 14px;padding:0 14px 6px}#presets{display:none!important}</style><div class="presets" id="presets" hidden></div>
   <div class="sim">
-    <div><div id="trList"></div><div class="simbar vide" id="simbar"><div><span id="sbT"></span><b id="sbV"></b></div><button type="button" class="btn red" id="sbGo"></button></div></div>
+    <div><p class="nq" id="ndQ">Quelle est votre situation ?</p><div class="nd" id="nd" role="group" aria-labelledby="ndQ"></div><div id="trList"></div><div class="simbar vide" id="simbar"><div><span id="sbT"></span><b id="sbV"></b></div><button type="button" class="btn red" id="sbGo"></button></div></div>
     <aside class="res">
       <div class="sub" style="margin:0 0 6px" id="simLab"></div>
       <div aria-live="polite"><div class="big" id="simTot"></div><ul class="sl" id="simSub"></ul></div>
@@ -841,7 +848,7 @@ let sim={g:'h',q:{}};
 try{const v=JSON.parse(localStorage.getItem('fa-sim'));if(v&&v.q)sim=v}catch(e){}
 const simTotal=()=>ALL.reduce((a,t)=>a+(sim.q[t[0]]||0)*(sim.g==='h'?t[4]:t[3]),0);
 const tierOf=v=>null;const SX={"fr": "dès", "q": "Sur devis", "sel": "{n} soin{s} sélectionné{s} : ", "add": "Ajoutez les soins envisagés pour estimer votre projet.", "proj": "Votre projet", "n": "{n} soin{s}", "plusq": "Sur devis : {l}.", "care": "Soins dentaires", "est": "Soins dentaires (estimation)", "gm": "Confort", "gh": "Prestige", "pl": "s"};const SXp=(t,n)=>t.replace(/\{n\}/g,n).replace(/\{s\}/g,n>1?SX.pl:'');
-const simOpen=new Set([0]);const simFrom=()=>ALL.some(t=>sim.q[t[0]]&&t[5]);
+const simOpen=new Set();const simFrom=()=>ALL.some(t=>sim.q[t[0]]&&t[5]);
 
 /* configurateur */
 const C={
@@ -902,8 +909,13 @@ sync();render();
 const PRE=[['2 implants',{impl:2,bilan:1}],['Sourire facettes',{fac:10,blanc:1,bilan:1}],['Implants et couronnes',{impl:2,cour:4,bilan:1}],['All-on-4 une arcade',{ao4:1,extr:4,bilan:1}],['All-on-6 deux arcades',{ao6:2,bilan:1}]];
 document.getElementById('presets').innerHTML=PRE.map(([n],i)=>`<button type="button" data-p="${i}">${n}</button>`).join('');
 const trList=document.getElementById('trList');
-const drawList=()=>{trList.innerHTML=SOINS.map(([c,a],ci)=>{const op=simOpen.has(ci),nq=a.reduce((s,t)=>s+(sim.q[t[0]]||0),0);return `<button type="button" class="cat cbtn" data-c="${ci}" aria-expanded="${op}"><span>${c}</span>${nq?`<em>${nq}</em>`:''}<i aria-hidden="true"></i></button><div class="cg"${op?'':' hidden'}>`+a.map(t=>{const q=sim.q[t[0]]||0,p=sim.g==='h'?t[4]:t[3];
- return `<div class="tr${q?' on':''}"><div><b>${t[1]}</b><small>${t[2]}</small></div><div class="pu">${p?(t[5]?'<small>'+SX.fr+'</small>':'')+eur(p):'<small>'+SX.q+'</small>'}</div><div class="num"><button type="button" data-s="${t[0]}" data-d="-1" aria-label="Retirer ${t[1]}">−</button><output>${q}</output><button type="button" data-s="${t[0]}" data-d="1" aria-label="Ajouter ${t[1]}">+</button></div></div>`}).join('')+'</div>'}).join('')};
+const ndT={"c":"Soins à envisager","o":"Ou choisissez dans la liste complète","n":["Il me manque une dent","Il me manque plusieurs dents","Je veux un plus beau sourire"],"h":["Pour une dent complète, choisissez un implant et une couronne sur implant.","Un implant remplace une dent. All-on-4, 6 ou 8 : une prothèse fixe pour toute une arcade.","Facettes, couronnes ou blanchiment, selon le résultat souhaité."],"k":"Notre chirurgien confirme le bon traitement après étude de votre radio."},ndI=[['s1','s2','s3','s4','s9','s10','s11'],['ao4','ao6','ao8','s1','s2','s3','s4','s9','s10','s11'],['fac','s32','s15','s14','s24','blanc']];let need=-1;
+const ndTp='M60 24 C 42 12, 20 16, 20 42 C 20 64, 28 74, 32 98 C 34 112, 42 114, 46 100 L52 80 C 54 72, 66 72, 68 80 L74 100 C 78 114, 86 112, 88 98 C 92 74, 100 64, 100 42 C 100 16, 78 12, 60 24',tooth=(x,c)=>`<path class="${c}" transform="translate(${x})" d="${ndTp}"/>`;
+const ndSvg=[['0 8 120 108',tooth(0,'m')],['0 8 220 108',tooth(0,'m')+tooth(100,'m')],['0 8 160 108',tooth(0,'')+'<path class="r" d="M130 14v28M116 28h28M138 62v16M130 70h16"/>']];
+const drawNeed=()=>{document.getElementById('nd').innerHTML=ndT.n.map((n,i)=>`<button type="button" data-nd="${i}" aria-pressed="${need===i}"><svg viewBox="${ndSvg[i][0]}" aria-hidden="true">${ndSvg[i][1]}</svg><span>${n}</span></button>`).join('')};drawNeed();
+const ndRow=t=>{const q=sim.q[t[0]]||0,p=sim.g==='h'?t[4]:t[3];
+ return `<div class="tr${q?' on':''}"><div><b>${t[1]}</b><small>${t[2]}</small></div><div class="pu">${p?(t[5]?'<small>'+SX.fr+'</small>':'')+eur(p):'<small>'+SX.q+'</small>'}</div><div class="num"><button type="button" data-s="${t[0]}" data-d="-1" aria-label="Retirer ${t[1]}">−</button><output>${q}</output><button type="button" data-s="${t[0]}" data-d="1" aria-label="Ajouter ${t[1]}">+</button></div></div>`};
+const drawList=()=>{trList.innerHTML=(need<0?'':`<div class="cg nb"><h3>${ndT.c}</h3><p>${ndT.h[need]} ${ndT.k}</p>${SOINS.map(([c,a])=>{const l=ndI[need].map(k=>a.find(x=>x[0]===k)).filter(Boolean);return l.length?'<h4>'+c+'</h4>'+l.map(ndRow).join(''):''}).join('')}</div>`)+`<p class="no">${ndT.o}</p>`+SOINS.map(([c,a],ci)=>{const op=simOpen.has(ci),nq=a.reduce((s,t)=>s+(sim.q[t[0]]||0),0);return `<button type="button" class="cat cbtn" data-c="${ci}" aria-expanded="${op}"><span>${c}</span>${nq?`<em>${nq}</em>`:''}<i aria-hidden="true"></i></button><div class="cg"${op?'':' hidden'}>`+a.map(ndRow).join('')+'</div>'}).join('')};
 const MAX=14000,pos=v=>{const pts=[0,...TIERS.map(t=>t.s),MAX];const seg=100/(pts.length-1);for(let i=1;i<pts.length;i++)if(v<=pts[i])return (i-1)*seg+seg*(v-pts[i-1])/(pts[i]-pts[i-1]);return 100};
 const ST={"est":"Votre estimation","vide":"Choisissez un soin pour voir votre prix","cta":"Recevoir mon devis gratuit","aide":"Je ne sais pas, conseillez-moi","sous":"Gratuit et sans engagement. Réponse par e-mail et WhatsApp.","p1":"Billet d'avion offert, jusqu'à 150 €","p2":"Hôtel et transferts offerts","des":"dès {m} de soins","ok":"Inclus","go":"Ajouter hôtel, vol et visites (facultatif)","clr":"Tout effacer","bar":"Mon devis gratuit","der":"Dernière étape : où envoyer votre devis ?","rec":"Votre estimation : {m}. Vous pouvez joindre votre radio panoramique plus bas.","rec0":"Joignez votre radio panoramique si vous l'avez : elle nous aide à vous conseiller.","msg":"Je ne sais pas encore quels soins il me faut. Je souhaite être conseillé."};
 for(const [i,k] of [['simLab','est'],['simRas','sous'],['simGo','go'],['simReset','clr']])document.getElementById(i).textContent=ST[k];
@@ -920,10 +932,10 @@ const simRender=()=>{
  document.getElementById('sbT').textContent=SXp(SX.n,nb);document.getElementById('sbV').textContent=tv;document.getElementById('simbar').classList.toggle('vide',!nb);document.getElementById('sbGo').textContent=nb?ST.bar:ST.aide;
  try{localStorage.setItem('fa-sim',JSON.stringify(sim))}catch(e){}
  render()};
-document.getElementById('simulateur').addEventListener('click',e=>{const cb=e.target.closest('.cbtn');if(cb){const i=+cb.dataset.c;simOpen.has(i)?simOpen.delete(i):simOpen.add(i);drawList();return}
+document.getElementById('simulateur').addEventListener('click',e=>{const nb=e.target.closest('[data-nd]');if(nb){need=need===+nb.dataset.nd?-1:+nb.dataset.nd;drawNeed();drawList();document.querySelector(`[data-nd="${nb.dataset.nd}"]`).focus();return}const cb=e.target.closest('.cbtn');if(cb){const i=+cb.dataset.c;simOpen.has(i)?simOpen.delete(i):simOpen.add(i);drawList();return}
  const g=e.target.closest('[data-g]'),s=e.target.closest('[data-s]'),p=e.target.closest('[data-p]');
  if(g)sim.g=g.dataset.g;else if(s){const k=s.dataset.s;sim.q[k]=Math.min(32,Math.max(0,(sim.q[k]||0)+ +s.dataset.d))}
- else if(p){sim.q=Object.assign({},PRE[+p.dataset.p][1]);SOINS.forEach(([,a],i)=>{if(a.some(t=>sim.q[t[0]]))simOpen.add(i)})}else if(e.target.id==='simReset')sim.q={};else return;simRender()});
+ else if(p){sim.q=Object.assign({},PRE[+p.dataset.p][1]);SOINS.forEach(([,a],i)=>{if(a.some(t=>sim.q[t[0]]))simOpen.add(i)})}else if(e.target.id==='simReset'){sim.q={};need=-1;drawNeed()}else return;simRender()});
 simRender();
 
 /* FAQ */
@@ -942,7 +954,7 @@ document.getElementById('faqList').innerHTML=faq.map(([q,a])=>`<details><summary
 const QF={"btn": "Recevoir mon devis", "send": "Envoi en cours…", "subj": "Nouvelle demande de devis", "intro": "Projet de soins préparé avec le simulateur :", "ok": "Merci {n} ! Votre demande nous est bien parvenue. Leand vous recontacte rapidement par e-mail et sur WhatsApp.", "radio": " Pour votre radio panoramique, envoyez-la-nous sur WhatsApp : <a href=\"{wa}\" target=\"_blank\" rel=\"noopener\">écrire sur WhatsApp</a>.", "wa": "Bonjour, je viens d’envoyer ma demande de devis sur le site. ", "fail": "Merci {n}. L’envoi automatique n’a pas fonctionné : votre messagerie s’ouvre avec votre demande, il ne reste qu’à l’envoyer. Vous préférez WhatsApp ? <a href=\"{wa}\" target=\"_blank\" rel=\"noopener\">Écrivez-nous ici</a>.", "mail": "Pensez à joindre votre radio panoramique à cet e-mail."};const SENDURL='https://api.web3forms.com/submit',UPURL='https://fil-ariane-chat.lelakrori.workers.dev/upload';
 document.getElementById('sbGo').addEventListener('click',()=>document.getElementById('simDevis').click());
 document.getElementById('simDevis').addEventListener('click',()=>{const sel=ALL.filter(x=>sim.q[x[0]]);
- document.getElementById('c-msg').value=sel.length?QF.intro+'\n'+sel.map(x=>`- ${x[1]} × ${sim.q[x[0]]}`+(x[3]?` (${x[5]?SX.fr+' ':''}${eur(x[3]*sim.q[x[0]])})`:` (${SX.q})`)).join('\n'):ST.msg;
+ document.getElementById('c-msg').value=sel.length?QF.intro+'\n'+sel.map(x=>`- ${x[1]} × ${sim.q[x[0]]}`+(x[3]?` (${x[5]?SX.fr+' ':''}${eur(x[3]*sim.q[x[0]])})`:` (${SX.q})`)).join('\n'):ST.msg;if(need>=0)document.getElementById('c-msg').value=ndT.n[need]+'.\n'+document.getElementById('c-msg').value;
  const rc=document.getElementById('simRec');rc.hidden=false;rc.innerHTML=`<b>${ST.der}</b><span>${sel.length?ST.rec.replace('{m}',document.getElementById('simTot').textContent):ST.rec0}</span>`;
  location.hash='#contact';setTimeout(()=>{const nv=document.querySelector('nav');scrollTo({top:document.getElementById('contactForm').getBoundingClientRect().top+scrollY-(nv?nv.offsetHeight:0)-16,behavior:'smooth'});document.getElementById('c-name').focus({preventScroll:true})},150)});
 document.getElementById('contactForm').addEventListener('submit',async e=>{e.preventDefault();const ok=document.getElementById('ok');const f=e.target;
