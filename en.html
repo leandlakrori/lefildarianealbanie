@@ -352,20 +352,31 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);fl
 @media(max-width:520px){.tr{grid-template-columns:minmax(0,1fr) auto}.tr .num{grid-column:1/-1;justify-self:start}.fil .kl{font-size:12px}}
 </style>
 <section class="band page" id="simulateur"><div class="wrap">
-  <h2>Prepare your treatment plan</h2>
-  <p class="lead">Choose the treatments you are considering: you get an estimate of your project, which we pass on to the clinic for a personalised quote.</p>
+  <h2>How much will your treatment cost?</h2>
+  <p class="lead">Choose your treatments, see your price, get your free quote.</p>
   
   
-  <style>#trList .cbtn{display:flex;align-items:center;gap:10px;width:100%;margin:10px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:800 16.5px Manrope,system-ui,sans-serif;text-align:left;cursor:pointer}#trList .cbtn:hover{border-color:var(--sea)}#trList .cbtn span{flex:1}#trList .cbtn em{font-style:normal;font-size:13px;font-weight:800;background:var(--red);color:#fff;border-radius:999px;min-width:24px;padding:2px 8px;text-align:center}#trList .cbtn i{width:10px;height:10px;border-right:2.5px solid var(--sea);border-bottom:2.5px solid var(--sea);transform:rotate(45deg);transition:transform .2s;margin:0 4px 4px}#trList .cbtn[aria-expanded="true"]{border-color:var(--sea);border-bottom-left-radius:0;border-bottom-right-radius:0;background:color-mix(in srgb,var(--sea) 6%,var(--card))}#trList .cbtn[aria-expanded="true"] i{transform:rotate(-135deg);margin:4px 4px 0}#trList .cg{border:1px solid var(--sea);border-top:0;border-radius:0 0 14px 14px;padding:0 14px 6px}#presets{display:none!important}</style><div class="presets" id="presets" hidden></div>
+  <style>.res .big.vide{font-size:clamp(24px,2.6vw,30px);line-height:1.2;letter-spacing:-.01em;white-space:normal}
+.res .sl{list-style:none;margin:12px 0 0;padding:0;font-size:15px;color:#cfe0ea}.res .sl li{display:flex;justify-content:space-between;gap:12px;padding:3px 0}.res .sl li b{color:#fff}
+#simDevis{width:100%;justify-content:center;margin-top:20px;min-height:58px;font-size:18px;text-align:center}
+.res .ras{font-size:14px;color:#cfe0ea;margin:10px 0 0;text-align:center}
+.res .pk{list-style:none;margin:20px 0 0;padding:14px 0 0;border-top:1px solid rgba(255,255,255,.2);display:grid;gap:10px}
+.res .pk li{display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:15px;color:#cfe0ea}.res .pk li small{display:block;font-size:13px}
+.res .pk svg{width:22px;height:22px;fill:none;stroke:rgba(255,255,255,.5);stroke-width:2}.res .pk li.got{color:#fff;font-weight:700}.res .pk li.got small{font-weight:500;color:#cfe0ea}.res .pk li.got svg{fill:#fff;stroke:var(--sea)}.res .pk li.got svg circle{stroke:#fff}
+.res .ln{display:flex;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;margin-top:18px;font-size:14.5px}.res .ln a,.res .ln button{color:#fff;background:none;border:0;padding:6px 0;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.res [hidden]{display:none!important}
+.simbar{z-index:5}.simbar .btn{min-height:44px;padding:0 16px;font-size:15px;white-space:nowrap}.simbar span{display:block;font-size:13px;font-weight:600;color:#cfe0ea}
+#simRec{border-left:4px solid var(--red);padding:2px 0 2px 14px}#simRec b{display:block;font-size:20px;line-height:1.25}#simRec span{color:var(--soft);font-size:15px}
+@media(max-width:900px){.res{order:0}.simbar.vide>div{display:none}.simbar.vide .btn{width:100%;justify-content:center}}
+#trList .cbtn{display:flex;align-items:center;gap:10px;width:100%;margin:10px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:800 16.5px Manrope,system-ui,sans-serif;text-align:left;cursor:pointer}#trList .cbtn:hover{border-color:var(--sea)}#trList .cbtn span{flex:1}#trList .cbtn em{font-style:normal;font-size:13px;font-weight:800;background:var(--red);color:#fff;border-radius:999px;min-width:24px;padding:2px 8px;text-align:center}#trList .cbtn i{width:10px;height:10px;border-right:2.5px solid var(--sea);border-bottom:2.5px solid var(--sea);transform:rotate(45deg);transition:transform .2s;margin:0 4px 4px}#trList .cbtn[aria-expanded="true"]{border-color:var(--sea);border-bottom-left-radius:0;border-bottom-right-radius:0;background:color-mix(in srgb,var(--sea) 6%,var(--card))}#trList .cbtn[aria-expanded="true"] i{transform:rotate(-135deg);margin:4px 4px 0}#trList .cg{border:1px solid var(--sea);border-top:0;border-radius:0 0 14px 14px;padding:0 14px 6px}#presets{display:none!important}</style><div class="presets" id="presets" hidden></div>
   <div class="sim">
-    <div><div id="trList"></div><div class="simbar" aria-hidden="true"><span id="sbT"></span><b id="sbV"></b></div></div>
-    <aside class="res" aria-live="polite">
-      <div class="sub" style="margin:0 0 6px">Your treatment plan</div>
-      <div class="big" id="simTot"></div>
-      <p class="sub" id="simSub"></p>
-      <div class="fil" id="fil"></div>
-      <ul class="tiers" id="tiers"></ul>
-      <div class="acts"><a class="btn red" href="#configurateur" id="simGo">Composer mon séjour</a><button type="button" class="btn red" id="simDevis">Recevoir mon devis</button><button type="button" class="btn" id="simReset">Tout effacer</button></div>
+    <div><div id="trList"></div><div class="simbar vide" id="simbar"><div><span id="sbT"></span><b id="sbV"></b></div><button type="button" class="btn red" id="sbGo"></button></div></div>
+    <aside class="res">
+      <div class="sub" style="margin:0 0 6px" id="simLab"></div>
+      <div aria-live="polite"><div class="big" id="simTot"></div><ul class="sl" id="simSub"></ul></div>
+      <button type="button" class="btn red" id="simDevis"></button>
+      <p class="ras" id="simRas"></p>
+      <ul class="pk" id="simPk"></ul>
+      <div class="ln"><a href="#configurateur" id="simGo"></a><button type="button" id="simReset"></button></div>
     </aside>
   </div>
   <p class="note">Clinic prices, indicative and per unit. The final amount is set after reviewing your panoramic X-ray and confirmed after an examination at the clinic.</p>
@@ -524,11 +535,12 @@ details p{color:var(--soft)}
     <p class="social"><a href="https://www.instagram.com/lefildarianealbanie/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="vertical-align:-.15em"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg> Instagram</a><a href="https://www.facebook.com/profile.php?id=61589566101010" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true" style="vertical-align:-.15em"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z"/></svg> Facebook</a></p>
   </div>
   <form id="contactForm">
+    <div class="full" id="simRec" hidden></div>
     <label>Full name<input type="text" id="c-name" required autocomplete="name"></label>
     <label>Phone<input type="tel" id="c-tel" required autocomplete="tel"></label>
     <label>E-mail<input type="email" id="c-mail" required autocomplete="email"></label>
     <label>Country of residence<select id="c-pays" autocomplete="country-name"></select></label>
-    <label class="full">Your stay<textarea id="c-msg" rows="6"></textarea></label>
+    <label class="full">Your project<textarea id="c-msg" rows="6"></textarea></label>
     <label class="full">Panoramic X-ray (optional)<input type="file" id="c-file" accept="image/*,.pdf"></label>
     <button class="btn red full" type="submit" style="justify-self:start">Send my request</button>
     <p class="full" style="font-size:13px;color:var(--soft);margin:0">By sending this form, you agree that Le Fil d'Ariane and its partner practitioner may use this information, including health information, to prepare your quote.</p>
@@ -893,13 +905,19 @@ const trList=document.getElementById('trList');
 const drawList=()=>{trList.innerHTML=SOINS.map(([c,a],ci)=>{const op=simOpen.has(ci),nq=a.reduce((s,t)=>s+(sim.q[t[0]]||0),0);return `<button type="button" class="cat cbtn" data-c="${ci}" aria-expanded="${op}"><span>${c}</span>${nq?`<em>${nq}</em>`:''}<i aria-hidden="true"></i></button><div class="cg"${op?'':' hidden'}>`+a.map(t=>{const q=sim.q[t[0]]||0,p=sim.g==='h'?t[4]:t[3];
  return `<div class="tr${q?' on':''}"><div><b>${t[1]}</b><small>${t[2]}</small></div><div class="pu">${p?(t[5]?'<small>'+SX.fr+'</small>':'')+eur(p):'<small>'+SX.q+'</small>'}</div><div class="num"><button type="button" data-s="${t[0]}" data-d="-1" aria-label="Remove ${t[1]}">−</button><output>${q}</output><button type="button" data-s="${t[0]}" data-d="1" aria-label="Add ${t[1]}">+</button></div></div>`}).join('')+'</div>'}).join('')};
 const MAX=14000,pos=v=>{const pts=[0,...TIERS.map(t=>t.s),MAX];const seg=100/(pts.length-1);for(let i=1;i<pts.length;i++)if(v<=pts[i])return (i-1)*seg+seg*(v-pts[i-1])/(pts[i]-pts[i-1]);return 100};
+const ST={"est":"Your estimate","vide":"Choose a treatment to see your price","cta":"Get my free quote","aide":"I'm not sure, please advise me","sous":"Free, no obligation. We reply by email and WhatsApp.","p1":"Free flight, up to €150","p2":"Free hotel and transfers","des":"from {m} of treatment","ok":"Included","go":"Add hotel, flight and tours (optional)","clr":"Clear all","bar":"My free quote","der":"Last step: where should we send your quote?","rec":"Your estimate: {m}. You can attach your panoramic X-ray below.","rec0":"Attach your panoramic X-ray if you have one: it helps us advise you.","msg":"I don't know yet which treatment I need. I would like some advice."};
+for(const [i,k] of [['simLab','est'],['simRas','sous'],['simGo','go'],['simReset','clr']])document.getElementById(i).textContent=ST[k];
+const CK='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/>';
 const simRender=()=>{
  for(const b of document.querySelectorAll('.gam button'))b.setAttribute('aria-pressed',b.dataset.g===sim.g);
  
  drawList();
  const sel=ALL.filter(x=>sim.q[x[0]]),nb=sel.reduce((a,x)=>a+sim.q[x[0]],0);
- const tot=simTotal(),nq=sel.filter(x=>!(sim.g==='h'?x[4]:x[3])),tv=nb?(tot?(simFrom()?SX.fr+' ':'')+eur(tot):SX.q):eur(0);document.getElementById('simTot').textContent=tv;document.getElementById('simSub').textContent=nb?SXp(SX.sel,nb)+sel.map(x=>x[1]+' × '+sim.q[x[0]]).join(', ')+'.'+(nq.length?' '+SX.plusq.replace('{l}',nq.map(x=>x[1]).join(', ')):''):SX.add;document.getElementById('sbT').textContent=nb?SXp(SX.n,nb):SX.proj;document.getElementById('sbV').textContent=tv;
- document.getElementById('fil').style.display='none';document.getElementById('tiers').style.display='none';
+ const tot=simTotal(),nq=sel.filter(x=>!(sim.g==='h'?x[4]:x[3])),tv=nb?(tot?(simFrom()?SX.fr+' ':'')+eur(tot):SX.q):eur(0);const big=document.getElementById('simTot');big.textContent=nb?tv:ST.vide;big.classList.toggle('vide',!nb);
+ document.getElementById('simSub').innerHTML=sel.map(x=>`<li><span>${x[1]}</span><b>× ${sim.q[x[0]]}</b></li>`).join('');
+ document.getElementById('simDevis').textContent=nb?ST.cta:ST.aide;document.getElementById('simReset').hidden=!nb;document.getElementById('simGo').hidden=!nb;
+ document.getElementById('simPk').innerHTML=[[3500,ST.p1],[5000,ST.p2]].map(([m,n])=>{const g=tot>=m;return `<li class="${g?'got':''}">${CK}${g?'<path d="M7 12.5l3.3 3.3L17 9"/>':''}</svg><span>${n}<small>${g?ST.ok+', ':''}${ST.des.replace('{m}',eur(m))}</small></span></li>`}).join('');
+ document.getElementById('sbT').textContent=SXp(SX.n,nb);document.getElementById('sbV').textContent=tv;document.getElementById('simbar').classList.toggle('vide',!nb);document.getElementById('sbGo').textContent=nb?ST.bar:ST.aide;
  try{localStorage.setItem('fa-sim',JSON.stringify(sim))}catch(e){}
  render()};
 document.getElementById('simulateur').addEventListener('click',e=>{const cb=e.target.closest('.cbtn');if(cb){const i=+cb.dataset.c;simOpen.has(i)?simOpen.delete(i):simOpen.add(i);drawList();return}
@@ -922,9 +940,10 @@ document.getElementById('faqList').innerHTML=faq.map(([q,a])=>`<details><summary
 
 /* contact */
 const QF={"btn": "Get my quote", "send": "Sending…", "subj": "New quote request", "intro": "Treatment plan prepared with the simulator:", "ok": "Thank you {n}! We have received your request. Leand will get back to you shortly by e-mail and on WhatsApp.", "radio": " Please send us your panoramic X-ray on WhatsApp: <a href=\"{wa}\" target=\"_blank\" rel=\"noopener\">message us on WhatsApp</a>.", "wa": "Hello, I have just sent my quote request on the website. ", "fail": "Thank you {n}. Automatic sending did not work: your e-mail app opens with your request, you just need to send it. Prefer WhatsApp? <a href=\"{wa}\" target=\"_blank\" rel=\"noopener\">Message us here</a>.", "mail": "Please attach your panoramic X-ray to this e-mail."};const SENDURL='https://api.web3forms.com/submit',UPURL='https://fil-ariane-chat.lelakrori.workers.dev/upload';
-document.getElementById('simDevis').textContent=QF.btn;
+document.getElementById('sbGo').addEventListener('click',()=>document.getElementById('simDevis').click());
 document.getElementById('simDevis').addEventListener('click',()=>{const sel=ALL.filter(x=>sim.q[x[0]]);
- document.getElementById('c-msg').value=sel.length?QF.intro+'\n'+sel.map(x=>`- ${x[1]} × ${sim.q[x[0]]}`+(x[3]?` (${x[5]?SX.fr+' ':''}${eur(x[3]*sim.q[x[0]])})`:` (${SX.q})`)).join('\n'):'';
+ document.getElementById('c-msg').value=sel.length?QF.intro+'\n'+sel.map(x=>`- ${x[1]} × ${sim.q[x[0]]}`+(x[3]?` (${x[5]?SX.fr+' ':''}${eur(x[3]*sim.q[x[0]])})`:` (${SX.q})`)).join('\n'):ST.msg;
+ const rc=document.getElementById('simRec');rc.hidden=false;rc.innerHTML=`<b>${ST.der}</b><span>${sel.length?ST.rec.replace('{m}',document.getElementById('simTot').textContent):ST.rec0}</span>`;
  location.hash='#contact';setTimeout(()=>{const nv=document.querySelector('nav');scrollTo({top:document.getElementById('contactForm').getBoundingClientRect().top+scrollY-(nv?nv.offsetHeight:0)-16,behavior:'smooth'});document.getElementById('c-name').focus({preventScroll:true})},150)});
 document.getElementById('contactForm').addEventListener('submit',async e=>{e.preventDefault();const ok=document.getElementById('ok');const f=e.target;
  const g=id=>document.getElementById(id).value.trim();const ps=document.getElementById('c-pays');const pays=ps.options[ps.selectedIndex]?ps.options[ps.selectedIndex].text:'';
