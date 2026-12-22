@@ -196,7 +196,7 @@ async function ask(q){q=q.trim();if(!q||busy)return;inp.value='';inp.style.heigh
   if(cur)m[m.length-1].content='[Question en cours : '+qt(cur,T)+(o.length?' Réponses : '+o.map((x,i)=>(i+1)+') '+x).join(' '):'')+']\n'+q;
   const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lang:L,messages:m}),signal:c.signal});clearTimeout(to);if(r.ok)j=await r.json()}catch(_){}
  ty.remove();busy=false;snd.disabled=false;
- const n=+j.choix,th=(j.themes||[]).map(x=>THEMES.indexOf(x)).filter(x=>x>=0);say(j.reply||(n||th.length?T.dv+' :':T.err),{ia:1});
+ let n=+j.choix;if(!n&&cur&&id!=='th'){const i=o.findIndex(x=>/^(oui|non|yes|no|ja|nein|nee)$/.test(norm(x))&&(norm(q)+' ').startsWith(norm(x)+' '));if(i>=0)n=i+1}const th=(j.themes||[]).map(x=>THEMES.indexOf(x)).filter(x=>x>=0);say(j.reply||(n||th.length?T.dv+' :':T.err),{ia:1});
  if(cur&&id!=='th'&&n>=1&&n<=o.length){repondre(n-1,'r');return}
  if(th.length&&(id==='th'||S.mode==='libre')){S.mode='q';S.todo=['th'];repondre([...new Set(th)],'r');return}
  draw()}
