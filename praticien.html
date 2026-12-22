@@ -84,7 +84,7 @@ table.d input.n{text-align:right}
 body:not([data-view=Edit]) .eo{display:none!important}
 body:not([data-view=Edit]) #mbar{display:none!important}
 .view[hidden]{display:none!important}
-#vPatients,#vPatient,#vDevis,#vAdmin,#vProfil{max-width:1100px;margin:0 auto;padding:18px}
+#vPatients,#vPatient,#vDevis,#vDemandes,#vAdmin,#vProfil{max-width:1100px;margin:0 auto;padding:18px}
 .vh{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.vh h2{margin:0;font-size:20px;flex:1 1 auto}
 .vh input,.vh select{max-width:280px}
 .rows{display:flex;flex-direction:column;gap:8px}
@@ -104,7 +104,7 @@ button.row{cursor:pointer}button.row:hover{border-color:#9cc3dc}
 .mbox{background:#fff;border-radius:16px;padding:18px;width:min(520px,100%);max-height:90vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.25)}.mbox h3{margin:0 0 10px;font-size:18px}
 .mbox input,.mbox select,.mbox textarea{width:100%;box-sizing:border-box}
 .mbtn{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
-@media(max-width:760px){.ptgrid{grid-template-columns:1fr}#vPatients,#vPatient,#vDevis,#vAdmin,#vProfil{padding:10px}#nav{padding:6px 10px}.vh input,.vh select{max-width:none;flex:1 1 100%}}
+@media(max-width:760px){.ptgrid{grid-template-columns:1fr}#vPatients,#vPatient,#vDevis,#vDemandes,#vAdmin,#vProfil{padding:10px}#nav{padding:6px 10px}.vh input,.vh select{max-width:none;flex:1 1 100%}}
 @media print{#nav,.view{display:none!important}}
 /* --- téléphone --- */
 #mbar{display:none}
@@ -141,6 +141,29 @@ body:not(.app) #mbar{display:none!important}
 tr.gift td{color:#1b8a4b}tr.gift td.n{font-weight:700}.tot .eco{background:#e9f7ef;color:#1b6b3c;border-radius:8px;padding:8px 10px!important;margin-top:6px;border:0!important;font-weight:700}
 .cfa{margin-top:14px;border-top:2px solid #d0142c;padding-top:8px;font-size:10.5px;line-height:1.5;color:#334}.cfa h4{margin:0 0 6px;font-size:12px;color:#0b3d5c;text-transform:uppercase;letter-spacing:.05em}.cfa p{margin:0 0 5px}
 .hint{background:#eef6fb;border:1px solid #b9d7ea;border-radius:10px;padding:9px 12px;font-size:12.5px;margin-top:10px;color:#0b3d5c}
+
+/* --- demandes du site --- */
+.dm{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 15px}.dm.new{border-left:4px solid var(--red)}
+.dm h4{margin:0;font-size:16px}.dm .h{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}.dm .c{font-size:13.5px;margin:4px 0 8px;overflow-wrap:anywhere}.dm .c a{color:var(--sea)}
+.dm .so{display:flex;gap:6px;flex-wrap:wrap}.dm details{font-size:13.5px;margin-top:8px}.dm details p{white-space:pre-wrap;margin:6px 0 0;overflow-wrap:anywhere}.dm .ac{display:flex;gap:6px;flex-wrap:wrap;margin-top:11px}
+/* --- Charlotte, aide de l'application --- */
+#clBtn{position:fixed;right:14px;bottom:14px;z-index:40;width:52px;height:52px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;filter:drop-shadow(0 4px 10px rgba(11,61,92,.3))}
+#clBtn .cl-av{width:52px;height:52px;display:block;border-radius:50%;box-shadow:0 0 0 2px var(--red)}
+#cl{position:fixed;right:14px;bottom:76px;z-index:60;width:min(360px,calc(100vw - 28px));height:min(520px,calc(100vh - 100px));background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 50px rgba(11,61,92,.28);display:flex;flex-direction:column;overflow:hidden}
+#clBtn[hidden],#cl[hidden]{display:none}
+#cl header{background:var(--sea);color:#fff;display:flex;gap:10px;align-items:center;padding:10px 12px}#cl header .cl-av{width:38px;height:38px}#cl header b{display:block;font-size:15px}#cl header small{font-size:12px;opacity:.85}
+#cl header button{margin-left:auto;background:none;border:0;color:#fff;font-size:26px;line-height:1;width:40px;height:40px;cursor:pointer}
+#clM{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;overscroll-behavior:contain;font-size:14px;line-height:1.45}
+#clM .m{max-width:90%;padding:9px 12px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere;background:#eef4f8;align-self:flex-start}#clM .m.u{background:var(--red);color:#fff;align-self:flex-end}
+#clM .m a{color:inherit}#clM .m button{display:block;margin-top:8px}
+#clT{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 10px;max-height:128px;overflow-y:auto}#clT button{border:1px solid var(--line);background:#fff;color:var(--sea);border-radius:99px;padding:7px 11px;font:600 13px inherit;font-family:inherit;cursor:pointer}
+#clF{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}#clF input{flex:1;min-width:0}#clF button{flex:none}
+#cl footer{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:0 12px 10px;font-size:11.5px;color:var(--soft)}#cl footer button{white-space:nowrap}
+.clHi{outline:3px solid var(--red)!important;outline-offset:3px;border-radius:8px}
+body:not(.app) #clBtn,body:not(.app) #cl{display:none}
+body.app.clOn{padding-bottom:78px}#flash{margin-bottom:62px}
+@media(max-width:760px){body[data-view=Edit] #clBtn{bottom:calc(84px + env(safe-area-inset-bottom))}#cl{right:0;left:0;bottom:0;width:auto;height:min(78vh,560px);border-radius:16px 16px 0 0}#clF input{font-size:16px}#flash{margin-bottom:0}body[data-view=Edit].clOn{padding-bottom:146px}}
+@media print{#clBtn,#cl{display:none!important}body.app.clOn{padding-bottom:0}}
 </style>
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/praticien.webmanifest"><meta name="theme-color" content="#0b3d5c"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fil d'Ariane Pro"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Fil d'Ariane"></head>
 <body>
@@ -160,9 +183,9 @@ tr.gift td{color:#1b8a4b}tr.gift td.n{font-weight:700}.tot .eco{background:#e9f7
   <button class="btn ghost eo" id="bNew">Nouveau</button>
   <button class="btn ghost eo" id="bPrint">Imprimer / PDF</button>
   <button class="btn red eo" id="bSend">Enregistrer</button><button class="btn ghost eo" id="bSendP">Envoyer au patient</button>
-  <button class="btn ghost" id="bOut">Déconnexion</button>
+  <button class="btn ghost" id="clHelp" type="button">Aide</button><button class="btn ghost" id="bOut">Déconnexion</button>
  </div>
-<nav id="nav" hidden><button data-v="Patients">Patients</button><button data-v="Edit" data-new="1">Nouveau devis</button><button data-v="Devis">Devis</button><button data-v="Admin" id="navAdmin" hidden>Praticiens</button><button data-v="Profil">Mon profil</button></nav>
+<nav id="nav" hidden><button data-v="Demandes" id="navDem" hidden>Demandes</button><button data-v="Patients">Patients</button><button data-v="Edit" data-new="1">Nouveau devis</button><button data-v="Devis">Devis</button><button data-v="Admin" id="navAdmin" hidden>Praticiens</button><button data-v="Profil">Mon profil</button></nav>
 <div class="wrap view" id="vEdit">
   <div class="edit">
     <div class="panel">
@@ -253,6 +276,11 @@ tr.gift td{color:#1b8a4b}tr.gift td.n{font-weight:700}.tot .eco{background:#e9f7
  <div class="vh"><h2>Devis</h2><span id="dvDocBox"></span><input type="search" id="dvQ" placeholder="Rechercher (n°, patient)…"></div>
  <div class="rows" id="dvList"></div>
 </div>
+<div class="view" id="vDemandes" hidden>
+ <div class="vh"><h2>Demandes du site</h2><select id="dmF" aria-label="Filtrer les demandes"><option value="nouvelle">Nouvelles</option><option value="attribuee">Attribuées</option><option value="archivee">Archivées</option><option value="">Toutes</option></select><button class="btn" id="dmR">Actualiser</button></div>
+ <p style="font-size:13px;color:var(--soft);margin:0 0 12px">Visible uniquement par vous. Attribuez une demande : le patient, sa radio et un devis brouillon sont créés chez le praticien.</p>
+ <div class="rows" id="dmList"></div>
+</div>
 <div class="view" id="vAdmin" hidden>
  <div class="vh"><h2>Praticiens</h2><span style="font-size:13px;color:var(--soft);flex:1 1 260px">Super compte : vous voyez et gérez tous les comptes, patients et devis.</span><button class="btn red" id="adNew">Créer un compte praticien</button></div>
  <div class="rows" id="adList"></div>
@@ -276,6 +304,11 @@ tr.gift td{color:#1b8a4b}tr.gift td.n{font-weight:700}.tot .eco{background:#e9f7
 </div>
 <div id="mbar"><div class="t"><small>Total du devis</small><b id="mTot">0 €</b></div><button class="btn" id="mPrev">Aperçu</button><button class="btn red" id="mSend">Enregistrer</button></div>
 </div>
+<button id="clBtn" type="button" hidden aria-label="Charlotte, aide de l'application" title="Besoin d'aide ?" aria-controls="cl" aria-expanded="false"><svg class="cl-av" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" aria-hidden="true"><defs><clipPath id="cl-c1"><circle cx="60" cy="60" r="58"/></clipPath><linearGradient id="cl-b1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14567f"/><stop offset="1" stop-color="#0b3d5c"/></linearGradient></defs><circle cx="60" cy="60" r="60" fill="#fff"/><g clip-path="url(#cl-c1)"><rect width="120" height="120" fill="url(#cl-b1)"/><g transform="translate(-6 -9) scale(1.1)"><path d="M33 58c-2-22 10-36 27-36s30 13 28 35c-1 9-3 17-6 23H39c-4-7-6-14-6-22z" fill="#3a2620"/><circle cx="60" cy="21" r="10" fill="#3a2620"/><path d="M51 78h18v14H51z" fill="#e8b48f"/><path d="M14 120c2-20 14-30 30-33l16 9 16-9c16 3 28 13 30 33z" fill="#ffffff"/><path d="M45 88l15 24 15-24-15 8z" fill="#d0142c"/><path d="M51 86l9 10 9-10" fill="none" stroke="#e8b48f" stroke-width="0"/><path d="M50 85l10 11 10-11 0 3-10 12-10-12z" fill="#e8b48f"/><path d="M44 87l16 25-6 8H40l-4-24z" fill="#f1f4f6"/><path d="M76 87l-16 25 6 8h14l4-24z" fill="#f1f4f6"/><path d="M44 87l16 25M76 87l-16 25" stroke="#cfd8de" stroke-width="1.2" fill="none"/><rect x="68" y="92" width="15" height="11" rx="2" fill="#fff" stroke="#d0142c" stroke-width="1.2"/><g transform="translate(71.7 93.3) scale(.064)"><path d="M60 24 C 42 12, 20 16, 20 42 C 20 64, 28 74, 32 98 C 34 112, 42 114, 46 100 L52 80 C 54 72, 66 72, 68 80 L74 100 C 78 114, 86 112, 88 98 C 92 74, 100 64, 100 42 C 100 16, 78 12, 60 24 C 56 28, 54 34, 56 40" fill="none" stroke="#d0142c" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M39 94v12" stroke="#9fb3c0" stroke-width="1.6" stroke-linecap="round"/><circle cx="39" cy="93" r="2.6" fill="#c9d6de" stroke="#9fb3c0" stroke-width="1"/><ellipse cx="60" cy="56" rx="20" ry="23" fill="#f2c4a0"/><ellipse cx="40.5" cy="58" rx="3" ry="4.5" fill="#e8b48f"/><ellipse cx="79.5" cy="58" rx="3" ry="4.5" fill="#e8b48f"/><path d="M39 52c1-15 10-22 22-22 12 0 20 8 20 20-6-1-13-5-17-11-4 7-14 12-25 13z" fill="#3a2620"/><ellipse cx="52" cy="57" rx="2.3" ry="2.8" fill="#1d2b36"/><ellipse cx="68" cy="57" rx="2.3" ry="2.8" fill="#1d2b36"/><circle cx="52.8" cy="56" r=".8" fill="#fff"/><circle cx="68.8" cy="56" r=".8" fill="#fff"/><path d="M48 51.5q4-2.5 8 0M64 51.5q4-2.5 8 0" stroke="#3a2620" stroke-width="1.4" fill="none" stroke-linecap="round"/><ellipse cx="47" cy="65" rx="3.6" ry="2.2" fill="#f08f8f" opacity=".45"/><ellipse cx="73" cy="65" rx="3.6" ry="2.2" fill="#f08f8f" opacity=".45"/><path d="M52 67q8 8 16 0q-8 3-16 0z" fill="#fff" stroke="#b5474f" stroke-width="1.3" stroke-linejoin="round"/><path d="M47 82q13 8 26 0l-1 5q-12 6-24 0z" fill="#9fd8e8"/><path d="M47 82c-5-2-7-6-6-10M73 82c5-2 7-6 6-10" stroke="#9fd8e8" stroke-width="1" fill="none"/></g></g><circle cx="60" cy="60" r="58" fill="none" stroke="#fff" stroke-width="3"/></svg></button>
+<div id="cl" role="dialog" aria-labelledby="clN" hidden><header><svg class="cl-av" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" aria-hidden="true"><defs><clipPath id="cl-c2"><circle cx="60" cy="60" r="58"/></clipPath><linearGradient id="cl-b2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14567f"/><stop offset="1" stop-color="#0b3d5c"/></linearGradient></defs><circle cx="60" cy="60" r="60" fill="#fff"/><g clip-path="url(#cl-c2)"><rect width="120" height="120" fill="url(#cl-b2)"/><g transform="translate(-6 -9) scale(1.1)"><path d="M33 58c-2-22 10-36 27-36s30 13 28 35c-1 9-3 17-6 23H39c-4-7-6-14-6-22z" fill="#3a2620"/><circle cx="60" cy="21" r="10" fill="#3a2620"/><path d="M51 78h18v14H51z" fill="#e8b48f"/><path d="M14 120c2-20 14-30 30-33l16 9 16-9c16 3 28 13 30 33z" fill="#ffffff"/><path d="M45 88l15 24 15-24-15 8z" fill="#d0142c"/><path d="M51 86l9 10 9-10" fill="none" stroke="#e8b48f" stroke-width="0"/><path d="M50 85l10 11 10-11 0 3-10 12-10-12z" fill="#e8b48f"/><path d="M44 87l16 25-6 8H40l-4-24z" fill="#f1f4f6"/><path d="M76 87l-16 25 6 8h14l4-24z" fill="#f1f4f6"/><path d="M44 87l16 25M76 87l-16 25" stroke="#cfd8de" stroke-width="1.2" fill="none"/><rect x="68" y="92" width="15" height="11" rx="2" fill="#fff" stroke="#d0142c" stroke-width="1.2"/><g transform="translate(71.7 93.3) scale(.064)"><path d="M60 24 C 42 12, 20 16, 20 42 C 20 64, 28 74, 32 98 C 34 112, 42 114, 46 100 L52 80 C 54 72, 66 72, 68 80 L74 100 C 78 114, 86 112, 88 98 C 92 74, 100 64, 100 42 C 100 16, 78 12, 60 24 C 56 28, 54 34, 56 40" fill="none" stroke="#d0142c" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M39 94v12" stroke="#9fb3c0" stroke-width="1.6" stroke-linecap="round"/><circle cx="39" cy="93" r="2.6" fill="#c9d6de" stroke="#9fb3c0" stroke-width="1"/><ellipse cx="60" cy="56" rx="20" ry="23" fill="#f2c4a0"/><ellipse cx="40.5" cy="58" rx="3" ry="4.5" fill="#e8b48f"/><ellipse cx="79.5" cy="58" rx="3" ry="4.5" fill="#e8b48f"/><path d="M39 52c1-15 10-22 22-22 12 0 20 8 20 20-6-1-13-5-17-11-4 7-14 12-25 13z" fill="#3a2620"/><ellipse cx="52" cy="57" rx="2.3" ry="2.8" fill="#1d2b36"/><ellipse cx="68" cy="57" rx="2.3" ry="2.8" fill="#1d2b36"/><circle cx="52.8" cy="56" r=".8" fill="#fff"/><circle cx="68.8" cy="56" r=".8" fill="#fff"/><path d="M48 51.5q4-2.5 8 0M64 51.5q4-2.5 8 0" stroke="#3a2620" stroke-width="1.4" fill="none" stroke-linecap="round"/><ellipse cx="47" cy="65" rx="3.6" ry="2.2" fill="#f08f8f" opacity=".45"/><ellipse cx="73" cy="65" rx="3.6" ry="2.2" fill="#f08f8f" opacity=".45"/><path d="M52 67q8 8 16 0q-8 3-16 0z" fill="#fff" stroke="#b5474f" stroke-width="1.3" stroke-linejoin="round"/><path d="M47 82q13 8 26 0l-1 5q-12 6-24 0z" fill="#9fd8e8"/><path d="M47 82c-5-2-7-6-6-10M73 82c5-2 7-6 6-10" stroke="#9fd8e8" stroke-width="1" fill="none"/></g></g><circle cx="60" cy="60" r="58" fill="none" stroke="#fff" stroke-width="3"/></svg><div><b id="clN">Charlotte La Fleur</b><small>Aide de l'application · IA</small></div><button type="button" id="clX" aria-label="Fermer">×</button></header>
+<div id="clM" aria-live="polite"></div><div id="clT"></div>
+<form id="clF"><input type="text" id="clI" maxlength="600" placeholder="Votre question…" aria-label="Votre question"><button class="btn red" type="submit">Envoyer</button></form>
+<footer><span>N'écrivez pas de données de patient ici.</span><button type="button" class="lnk" id="clH">Masquer Charlotte</button></footer></div>
 <script>
 let DATA={cats:[]};const API='https://fil-ariane-chat.lelakrori.workers.dev/pro/';
 /* Tarifs séjour Le Fil d'Ariane et calcul du devis (partagé : page praticien + serveur) */
@@ -440,7 +473,7 @@ $('toForgot').addEventListener('click',e=>{const m=$('aMail').value.trim();if(m)
 if(new URLSearchParams(location.search).get('inscrit')==='1')msg('Demande envoyée. Vous pourrez vous connecter dès que Le Fil d\'Ariane aura validé votre accès.');
 if(TOK){$('auth').hidden=true;start().catch(e=>{if(e.message==='auth')return;$('auth').hidden=false;msg('Pas de connexion internet. <a href="#" onclick="location.reload();return false">Réessayer</a>')})}
 /* mise à jour automatique : l'application recharge la nouvelle version dès qu'elle est publiée */
-const APPV='2026-12-22-4';async function checkV(){try{const r=await fetch('/praticien-version.json?t='+Date.now(),{cache:'no-store'});const v=(await r.json()).v;if(v&&v!==APPV){save&&st&&save();location.reload()}}catch(_){}}
+const APPV='2026-12-22-5';async function checkV(){try{const r=await fetch('/praticien-version.json?t='+Date.now(),{cache:'no-store'});const v=(await r.json()).v;if(v&&v!==APPV){save&&st&&save();location.reload()}}catch(_){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkV()});setInterval(checkV,15*60*1000);
 $('mPrev').onclick=()=>$('paper').scrollIntoView({behavior:'smooth'});$('mSend').onclick=()=>$('bSend').click();
 const inFrame=window.self!==window.top||matchMedia('(display-mode: standalone)').matches||navigator.standalone;if(inFrame){['back','back2'].forEach(i=>{const e=$(i);if(e)e.style.display='none'})}
@@ -455,11 +488,11 @@ const FKIND={radio:'Radiographie',photo:'Photo',pdf:'Document PDF',autre:'Autre'
 const STATUS={active:'Actif',pending:'À valider',unverified:'E-mail non vérifié',rejected:'Refusé',suspended:'Suspendu'};
 function view(v){document.querySelectorAll('.view').forEach(x=>x.hidden=x.id!=='v'+v);document.querySelectorAll('#nav [data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v||(v==='Patient'&&b.dataset.v==='Patients')));document.body.dataset.view=v;window.scrollTo(0,0);try{sessionStorage.setItem('fa_view',v)}catch(_){}}
 function initViews(j){ME={role:j.role||'doctor',email:j.email,mail:!!j.mail};document.body.classList.toggle('admin',ME.role==='admin');
- $('nav').hidden=false;$('navAdmin').hidden=ME.role!=='admin';
- if(ME.role==='admin')loadUsers();
+ $('nav').hidden=false;$('navAdmin').hidden=$('navDem').hidden=ME.role!=='admin';
+ if(ME.role==='admin'){loadUsers();loadDemandes()}clInit();
  let v='Patients';try{v=sessionStorage.getItem('fa_view')||'Patients'}catch(_){}if(v==='Patient')v='Patients';
- if(v==='Edit'||v==='Devis'||v==='Admin'&&ME.role==='admin'){go(v)}else go('Patients')}
-function go(v){if(v==='Patients')loadPatients();if(v==='Devis')loadDevis();if(v==='Admin')loadUsers();view(v)}
+ if(v==='Edit'||v==='Devis'||(v==='Admin'||v==='Demandes')&&ME.role==='admin'){go(v)}else go('Patients')}
+function go(v){if(v==='Patients')loadPatients();if(v==='Devis')loadDevis();if(v==='Admin')loadUsers();if(v==='Demandes'){loadUsers();loadDemandes()}view(v)}
 document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;if(b.dataset.v==='Edit'&&b.dataset.new){newDevis()}go(b.dataset.v)});
 const docSel=(id,val)=>ME.role==='admin'?`<select id="${id}"><option value="">Tous les praticiens</option>${USERS.filter(u=>u.status==='active').map(u=>`<option value="${esc(u.email)}"${u.email===val?' selected':''}>${esc(u.name)}</option>`).join('')}</select>`:'';
 async function loadUsers(){try{const {j}=await api('admin/users');USERS=j.items||[];drawAdmin()}catch(_){}}
@@ -531,7 +564,7 @@ async function sendDevis(id){const {j}=await api('devis/get?id='+encodeURICompon
  const mail=pa.mail||(pt&&pt.mail)||'',tel=pa.tel||(pt&&pt.tel)||'';
  modal('Envoyer le devis '+esc(d.num||''),`<label>E-mail du patient</label><input type="email" id="sdTo" value="${esc(mail)}"><label>Message (facultatif)</label><textarea id="sdMsg" rows="4" placeholder="Bonjour, voici votre devis…"></textarea>
   <p style="font-size:12.5px;color:var(--soft);margin:8px 0 0">${ME.mail?'Le patient reçoit un e-mail avec le lien du devis (consultable, imprimable et téléchargeable en PDF).':'L\'envoi par e-mail sera actif dès que le service d\'e-mail sera configuré ; utilisez WhatsApp en attendant.'}${tel?' Vous pouvez aussi l\'envoyer par WhatsApp.':''}</p>`,
-  [['Annuler'],...(tel?[['WhatsApp','',async()=>{const {j:r}=await api('devis/send',{id,channel:'wa'});if(r.wa)window.open(r.wa,'_blank');refreshAfterSend();return true}]]:[]),['Envoyer par e-mail','red',async()=>{const to=$('sdTo').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)){$('sdTo').style.borderColor='#d0142c';$('sdTo').focus();return false}
+  [['Annuler'],...(tel?[['WhatsApp','',async()=>{const w=window.open('','_blank');let r={};try{r=(await api('devis/send',{id,channel:'wa'})).j}catch(_){}if(!r.wa){if(w)w.close();toast('Numéro WhatsApp manquant ou envoi impossible.',1);return false}if(w)w.location.href=r.wa;else location.href=r.wa;refreshAfterSend();return true}]]:[]),['Envoyer par e-mail','red',async()=>{const to=$('sdTo').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)){$('sdTo').style.borderColor='#d0142c';$('sdTo').focus();return false}
    const {s,j:r}=await api('devis/send',{id,to,message:$('sdMsg').value});if(s!==200||!r.mailed){toast('E-mail non envoyé'+(ME.mail?'.':' : service d\'e-mail pas encore configuré.'),1);return false}toast('Devis envoyé à '+to+'.');refreshAfterSend();return true}]])}
 function refreshAfterSend(){if(document.body.dataset.view==='Devis')loadDevis();if(document.body.dataset.view==='Patient'&&CUR)openPatient(CUR.patient.id)}
 
@@ -598,6 +631,63 @@ $('prSave').onclick=e=>saveProfil(e.currentTarget);$('prSave2').onclick=e=>saveP
   const b=document.createElement('button');b.type='button';b.className='pweye';b.innerHTML=eye;b.setAttribute('aria-label','Afficher le mot de passe');b.title='Afficher le mot de passe';w.appendChild(b);
   b.addEventListener('click',()=>{const show=i.type==='password';i.type=show?'text':'password';b.innerHTML=show?off:eye;const t=show?'Masquer le mot de passe':'Afficher le mot de passe';b.setAttribute('aria-label',t);b.title=t;i.focus();try{i.setSelectionRange(i.value.length,i.value.length)}catch(_){}});
   i.form&&i.form.addEventListener('submit',()=>{if(i.type==='text'){i.type='password';b.innerHTML=eye}})})})();
+</script>
+<script>
+/* ===== Demandes reçues du site (super compte) ===== */
+let DEM=[];const DST={nouvelle:'Nouvelle',attribuee:'Attribuée',archivee:'Archivée'};
+async function loadDemandes(){try{const {s,j}=await api('admin/demandes');if(s!==200)throw 0;DEM=j.items||[];drawDemandes()}catch(_){$('dmList').innerHTML='<div class="empty">Demandes indisponibles pour le moment.</div>'}}
+function drawDemandes(){const n=DEM.filter(d=>d.status==='nouvelle').length;$('navDem').innerHTML='Demandes'+(n?` <span class="badge">${n}</span>`:'');
+ const f=$('dmF').value,L=DEM.filter(d=>!f||d.status===f);
+ $('dmList').innerHTML=L.map(d=>{const tel=String(d.tel||'').replace(/[^\d+]/g,'').replace(/^00/,'+').replace(/^\+/,'');
+  return `<div class="dm ${d.status==='nouvelle'?'new':''}"><div class="h"><h4>${esc(d.nom)}</h4><span><span class="chip ${d.status==='nouvelle'?'o':d.status==='attribuee'?'g':''}">${DST[d.status]||''}${d.doctor_name?' : '+esc(d.doctor_name):''}</span> <small style="color:var(--soft)">${new Date(d.created).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'})}</small></span></div>
+  <div class="c">${[tel.length>=8?`<a href="https://wa.me/${tel}" target="_blank" rel="noopener">${esc(d.tel)}</a>`:esc(d.tel),d.mail?`<a href="mailto:${esc(d.mail)}">${esc(d.mail)}</a>`:'',esc(d.pays),d.lang&&d.lang!=='fr'?'Langue : '+esc(d.lang.toUpperCase()):''].filter(Boolean).join(' · ')}</div>
+  <div class="so">${d.soins.map(x=>`<span class="chip">${esc(x.n)} × ${x.q}</span>`).join('')||'<small style="color:var(--soft)">Aucun soin choisi dans le simulateur.</small>'}</div>
+  ${d.msg?`<details><summary>Voir le message</summary><p>${esc(d.msg)}</p></details>`:''}
+  <div class="ac">${d.status==='attribuee'?`${d.patient?`<button class="btn sm" data-dmp="${esc(d.patient)}">Voir le dossier</button>`:''}${d.devis?`<button class="btn sm" data-edd="${esc(d.devis)}">Ouvrir le devis</button>`:''}`:`<button class="btn sm red" data-dma="${d.id}">Attribuer</button><button class="btn sm" data-dmz="${d.id}">${d.status==='archivee'?'Remettre en nouvelle':'Archiver'}</button>`}${d.radio?`<button class="btn sm" data-dmr="${d.id}">Voir la radio</button>`:''}<button class="btn sm" data-dmx="${d.id}">Supprimer</button></div></div>`}).join('')||'<div class="empty">Aucune demande ici.</div>'}
+$('dmF').onchange=drawDemandes;$('dmR').onclick=loadDemandes;
+$('dmList').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const x=b.dataset;
+ if(x.edd)return openDevis(x.edd);if(x.dmp)return openPatient(x.dmp);
+ if(x.dmz){const d=DEM.find(k=>k.id===x.dmz);const {s}=await api('admin/demande/archive',{id:d.id,undo:d.status==='archivee'});if(s!==200)toast('Action impossible.',1);return loadDemandes()}
+ if(x.dmr){const w=window.open('','_blank');try{const r=await fetch(API+'admin/demande/radio?id='+x.dmr,{headers:{Authorization:'Bearer '+TOK}});if(!r.ok)throw 0;const u=URL.createObjectURL(await r.blob());if(w)w.location=u;else location.href=u}catch(_){if(w)w.close();toast('Radio expirée : elle est conservée 30 jours.',1)}return}
+ if(x.dmx){const d=DEM.find(k=>k.id===x.dmx);return modal('Supprimer la demande ?',`La demande de <b>${esc(d.nom)}</b> sera supprimée définitivement.${d.status==='attribuee'?' Le dossier du patient et son devis sont conservés.':''}`,[['Annuler'],['Supprimer définitivement','red',async()=>{const {s}=await api('admin/demande/delete',{id:d.id});if(s!==200){toast('Suppression impossible.',1);return false}loadDemandes();return true}]])}
+ if(x.dma){const d=DEM.find(k=>k.id===x.dma);if(!USERS.length)await loadUsers();
+  modal('Attribuer la demande',`<p style="margin:0 0 6px"><b>${esc(d.nom)}</b> : ${d.soins.length?'le patient et un devis brouillon seront créés.':'le patient sera créé. Aucun soin choisi, donc pas de devis brouillon.'}</p><label>Praticien</label><select id="dmD">${USERS.filter(u=>u.status==='active').map(u=>`<option value="${esc(u.email)}">${esc(u.name)}</option>`).join('')}</select>
+   <label style="display:flex;gap:8px;align-items:center;margin-top:12px;font-weight:400"><input type="checkbox" id="dmN" checked style="width:auto"> Prévenir le praticien par e-mail (sans donnée du patient)</label>`,
+   [['Annuler'],['Attribuer','red',async()=>{const doctor=$('dmD').value,notify=$('dmN').checked;const {s,j}=await api('admin/demande/assign',{id:d.id,doctor,notify});
+    if(s===409){toast('Cette demande est déjà attribuée.',1);loadDemandes();return true}if(s!==200){toast('Attribution impossible.',1);return false}
+    loadDemandes();setTimeout(()=>modal('Demande attribuée',`<p>Le dossier de <b>${esc(d.nom)}</b> est créé${j.devis?', avec un devis à compléter':''}.${notify&&doctor!==ME.email?(j.mailed?' Le praticien est prévenu par e-mail.':' L\'e-mail au praticien n\'est pas parti.'):''}</p>`,[['Fermer'],['Voir le dossier','',async()=>{await openPatient(j.patient)}],...(j.devis?[['Ouvrir le devis','red',async()=>{await openDevis(j.devis)}]]:[])]),50);return true}]])}});
+
+/* ===== Charlotte : aide pour utiliser l'application ===== */
+const CLT=[
+ ['Créer un patient','1. Ouvrez « Patients ».\n2. Cliquez sur « Nouveau patient ».\n3. Remplissez la fiche, puis « Créer le patient ».','Patients','#patNew'],
+ ['Faire un devis','1. Ouvrez « Nouveau devis ».\n2. Choisissez un patient, ou remplissez nom, téléphone et e-mail.\n3. Ajoutez les soins avec « + ».\n4. Réglez le séjour et la remise (10 % maximum).\n5. Cliquez sur « Enregistrer ».','Edit','#catalog'],
+ ['Envoyer un devis','1. Enregistrez le devis.\n2. Dans « Devis », cliquez sur « Envoyer ».\n3. Choisissez l\'e-mail ou WhatsApp. Le patient reçoit un lien pour le voir et le télécharger en PDF.','Devis','#dvList'],
+ ['Modifier un devis','1. Ouvrez « Devis », puis « Modifier ».\n2. Corrigez et cliquez sur « Enregistrer ».\nLe lien déjà envoyé au patient montre la nouvelle version.','Devis','#dvList'],
+ ['Ajouter une radio','1. Dans « Patients », ouvrez le dossier du patient.\n2. Dans « Radios, photos et documents », choisissez le type, puis « Ajouter ».\nMaximum : 20 Mo par fichier.','Patients','#patList'],
+ ['Notes et rendez-vous','Ouvrez le dossier du patient, puis cliquez sur « Ajouter » dans « Dossier médical » (note, historique, allergie, traitement) ou dans « Rendez-vous ».','Patients','#patList'],
+ ['Changer mon mot de passe','1. Ouvrez « Mon profil ».\n2. Écrivez le nouveau mot de passe, puis l\'actuel.\n3. Cliquez sur « Mettre à jour ».','Profil','#prNew'],
+ ['Installer l\'application','iPhone : ouvrez cette page dans Safari, puis Partager et « Sur l\'écran d\'accueil ».\nAndroid : menu de Chrome, puis « Installer l\'application ».']];
+const CLA=['Traiter une demande','1. Ouvrez « Demandes ».\n2. Vérifiez les soins et la radio.\n3. Cliquez sur « Attribuer » et choisissez le praticien. Le patient et le devis brouillon sont créés.','Demandes','#dmList'];
+let clL=[],clBusy=false,clHist=[];
+const clTopics=()=>ME.role==='admin'?[CLA,...CLT]:CLT;
+function clShow(on){$('clBtn').hidden=!on;document.body.classList.toggle('clOn',on);try{localStorage.setItem('fa_charlotte',on?'1':'0')}catch(_){}}
+function clOpen(o){$('cl').hidden=!o;$('clBtn').setAttribute('aria-expanded',o);if(o&&innerWidth>760)$('clI').focus()}
+function clAdd(txt,u,go2){const d=document.createElement('div');d.className='m'+(u?' u':'');d.innerHTML=esc(txt).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\+33 ?6 ?14 ?90 ?54 ?92/g,'<a href="https://wa.me/33614905492" target="_blank" rel="noopener">+33 6 14 90 54 92</a>');
+ if(go2){const b=document.createElement('button');b.type='button';b.className='btn sm';b.textContent='Me montrer';b.onclick=()=>clGuide(go2);d.appendChild(b)}
+ $('clM').appendChild(d);$('clM').scrollTop=d.offsetTop-12;return d}
+function clGuide([v,sel]){if(innerWidth<=760)clOpen(false);if(document.body.dataset.view!==v)go(v);
+ setTimeout(()=>{const e=document.querySelector(sel);if(!e)return;e.scrollIntoView({behavior:'smooth',block:e.offsetHeight>innerHeight/2?'start':'center'});e.classList.add('clHi');setTimeout(()=>e.classList.remove('clHi'),3500)},350)}
+function clInit(){clHist=[];$('clM').innerHTML='';clAdd('Bonjour, je suis Charlotte. Je vous aide à utiliser votre compte. Choisissez un sujet ou posez votre question, dans votre langue.');clL=clTopics();$('clT').innerHTML=clL.map((c,i)=>`<button type="button" data-ct="${i}">${esc(c[0])}</button>`).join('');
+ let on=true;try{on=localStorage.getItem('fa_charlotte')!=='0'}catch(_){}clShow(on);clOpen(false)}
+function clTopic(c){clAdd(c[0],1);clAdd(c[1],0,c[2]&&[c[2],c[3]])}
+$('clT').onclick=e=>{const b=e.target.closest('[data-ct]');if(b)clTopic(clL[+b.dataset.ct])};
+$('clF').onsubmit=async e=>{e.preventDefault();const q=$('clI').value.trim();if(!q||clBusy)return;clBusy=true;$('clI').value='';clAdd(q,1);const w=clAdd('…');clHist.push({role:'user',content:q});
+ let r='';try{const {s,j}=await api('aide',{messages:clHist.slice(-8)});if(s===200)r=j.reply||''}catch(_){}
+ w.remove();clBusy=false;if(r){clHist.push({role:'assistant',content:r});clAdd(r)}else{clHist.pop();clAdd('Je ne peux pas répondre pour le moment. Choisissez un sujet ci-dessous, ou écrivez à Leand sur WhatsApp : +33 6 14 90 54 92.')}};
+$('clBtn').onclick=()=>clOpen($('cl').hidden);$('clX').onclick=()=>clOpen(false);
+$('clH').onclick=()=>{clOpen(false);clShow(false);toast('Charlotte est masquée. Le bouton « Aide » en haut la fait revenir.')};
+$('clHelp').onclick=()=>{clShow(true);clOpen($('cl').hidden)};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('cl').hidden)clOpen(false)});
 </script>
 </body>
 </html>

@@ -531,6 +531,7 @@ details p{color:var(--soft)}
     <label class="full">Ihr Aufenthalt<textarea id="c-msg" rows="6"></textarea></label>
     <label class="full">Panoramaröntgenbild (optional)<input type="file" id="c-file" accept="image/*,.pdf"></label>
     <button class="btn red full" type="submit" style="justify-self:start">Anfrage senden</button>
+    <p class="full" style="font-size:13px;color:var(--soft);margin:0">Mit dem Absenden stimmen Sie zu, dass Le Fil d'Ariane und der Partner-Zahnarzt diese Angaben, einschließlich Gesundheitsdaten, zur Erstellung Ihres Angebots verwenden.</p>
     <p class="ok full" id="ok" role="status"></p>
   </form>
 </div></section>
@@ -931,7 +932,8 @@ document.getElementById('contactForm').addEventListener('submit',async e=>{e.pre
  const btn=f.querySelector('button[type=submit]'),bt=btn.textContent;btn.disabled=true;btn.textContent=QF.send;
  let rurl='';if(fil&&fil.size<=10485760){try{const fd=new FormData();fd.append('file',fil);const a2=new AbortController(),t2=setTimeout(()=>a2.abort(),40000);const r2=await fetch(UPURL,{method:'POST',body:fd,signal:a2.signal});clearTimeout(t2);const j2=await r2.json();if(r2.ok&&j2.url)rurl=j2.url}catch(_){}}
  const d={access_key:'8ace6689-0dc2-4235-ac81-c683e7ccf8d1',subject:QF.subj+' - '+n,from_name:'Site Le Fil d\'Ariane',replyto:g('c-mail'),'Nom':n,'Téléphone / WhatsApp':g('c-tel'),email:g('c-mail'),'Pays':pays,'Langue':document.documentElement.lang,'Demande':g('c-msg'),'Radio panoramique (lien valable 30 jours)':fil?(rurl||'jointe mais non transmise : la demander sur WhatsApp'):'non jointe'};
- let sent=false;const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),12000);try{const r=await fetch(SENDURL,{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)});const j=await r.json().catch(()=>({}));sent=r.ok&&String(j.success)!=='false'}catch(_){}clearTimeout(tm);
+ const dem=fetch('https://fil-ariane-chat.lelakrori.workers.dev/demande',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nom:n,tel:g('c-tel'),mail:g('c-mail'),pays,lang:document.documentElement.lang,msg:g('c-msg'),radio:rurl,soins:g('c-msg').includes(QF.intro)?ALL.filter(x=>sim.q[x[0]]).map(x=>({id:x[0],q:sim.q[x[0]]})):[]}),signal:AbortSignal.timeout?AbortSignal.timeout(12000):undefined}).then(r=>r.ok).catch(()=>false);
+ let sent=false;const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),12000);try{const r=await fetch(SENDURL,{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)});const j=await r.json().catch(()=>({}));sent=r.ok&&String(j.success)!=='false'}catch(_){}clearTimeout(tm);if(!sent)sent=await dem;
  btn.disabled=false;btn.textContent=bt;ok.style.display='block';
  if(sent){document.dispatchEvent(new Event('fa:devis'));ok.innerHTML=QF.ok.replace('{n}',n)+(fil&&!rurl?QF.radio.replace('{wa}',wa):'');f.reset()}
  else{const body=`${n}\n${g('c-tel')}\n${g('c-mail')}\n${pays}\n\n${g('c-msg')}\n\n(${QF.mail})`;
@@ -1000,6 +1002,7 @@ window.addEventListener('hashchange',show);show();})();
 #fa-foot a{white-space:nowrap;color:#128c4a;font-weight:700;text-decoration:none;font-size:13px}
 .fa-wa{display:inline-block;margin-top:8px;background:#25d366;color:#fff!important;text-decoration:none!important;padding:7px 12px;border-radius:999px;font-weight:700}
 @media(max-width:600px){#fa-chat{right:0;bottom:0;width:100vw;height:100dvh;border-radius:0;border:0}#fa-chat-btn,#fa-chat-btn .fa-av{width:64px;height:64px}#fa-chat-btn{right:14px;bottom:14px}#fa-chat-btn.up{bottom:78px}#fa-bubble{right:88px;bottom:28px;font-size:13px}#fa-bubble.up{bottom:92px}body.fa-lock{overflow:hidden}}
+body:has(#praticien.on) :is(#fa-chat-btn,#fa-bubble,#fa-chat){display:none!important}
 </style>
 <button id="fa-chat-btn" type="button" aria-haspopup="dialog" aria-controls="fa-chat"><svg class="fa-av" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Charlotte La Fleur, Le Fil d'Ariane">
   <defs>
