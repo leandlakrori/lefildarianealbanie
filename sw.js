@@ -1,5 +1,5 @@
 /* Le Fil d'Ariane – service worker : pages toujours à jour (réseau d'abord), hors ligne en secours */
-const V = 'fa-v2', CORE = ['/', '/offline.html', '/favicon-192.png', '/pro-logo.png', '/site.webmanifest', '/praticien.html', '/praticien.webmanifest'];
+const V = 'fa-v3', CORE = ['/', '/offline.html', '/favicon-192.png', '/pro-logo.png', '/site.webmanifest', '/praticien.html', '/praticien.webmanifest'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== V).map(x => caches.delete(x)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
