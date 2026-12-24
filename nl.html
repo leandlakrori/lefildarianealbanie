@@ -47,7 +47,7 @@ p{margin:0 0 1em;max-width:68ch}a{color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 <script data-noptimize="1" data-cfasync="false">(function(){var s=document.createElement("script");s.async=1;s.type="module";s.src="https://tpwdgt.com/wl_web/main.js?wl_id=25774";document.head.appendChild(s);})();</script>
-<link rel="preload" href="/young-serif.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/texte.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/design.css?v=3"></head>
+<link rel="preload" href="/young-serif.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/texte.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/design.css?v=4"></head>
 <body>
 
 <style>
@@ -1064,6 +1064,7 @@ function show(){let id=(location.hash||(/[?&]flightSearch=/.test(location.search
  window.scrollTo(0,0);requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));}
 window.addEventListener('hashchange',show);show();})();
 </script>
+<script>(()=>{const p=document.getElementById('siPrix');if(!p||!matchMedia('(max-width:760px)').matches)return;p.querySelectorAll('.pc').forEach((c,i)=>{const h=c.querySelector('header'),s=o=>{c.classList.toggle('cl',!o);h.setAttribute('aria-expanded',o)};h.setAttribute('role','button');h.tabIndex=0;s(i===0);const g=()=>s(c.classList.contains('cl'));h.addEventListener('click',g);h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();g()}})})})()</script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))</script><script>document.querySelectorAll('.lang a').forEach(a=>a.addEventListener('click',e=>{if(location.hash){e.preventDefault();location.href=a.getAttribute('href')+location.hash}}));</script>
 <style>
 .fa-dv{align-self:stretch;border:2px solid var(--sea);border-radius:16px;padding:14px;background:var(--bg)}.fa-dv h4{margin:0 0 8px;font-size:16px}
