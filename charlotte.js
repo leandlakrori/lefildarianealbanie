@@ -1,7 +1,7 @@
 /* Charlotte La Fleur – entretien guidé : questions à boutons, devis composé au fil des réponses, document joint, envoi à Leand.
    Les questions et le devis suivent des règles fixes (R ci-dessous). L'IA ne répond qu'aux messages écrits librement. */
 (()=>{
-const API='https://fil-ariane-chat.lelakrori.workers.dev/',L=['fr','en','de','nl'].find(x=>x===(document.documentElement.lang||'fr').slice(0,2))||'fr';
+const API='https://fil-ariane-chat.lelakrori.workers.dev/',L=['fr','en','de','nl','it'].find(x=>x===(document.documentElement.lang||'fr').slice(0,2))||'fr';
 const TX={
 fr:{fko:'Votre demande est bien partie, mais un fichier au moins n’est pas arrivé. Envoyez-le-nous sur WhatsApp au +33 6 14 90 54 92.',sub:'Votre assistante (IA) – Le Fil d’Ariane',hi:'Bonjour, je suis Charlotte, l’assistante virtuelle du Fil d’Ariane. Je vous pose quelques questions simples, comme au cabinet, et je prépare votre devis. Il suffit d’appuyer sur les réponses.',
  inv:'Bonjour, je suis Charlotte. Voulez-vous de l’aide ?',inv2:'Je vous pose quelques questions simples et je prépare votre devis gratuit avec vous.',oui:'Oui, aidez-moi',non:'Non merci',lbl:'Besoin d’aide ?',
@@ -36,6 +36,39 @@ fr:{fko:'Votre demande est bien partie, mais un fichier au moins n’est pas arr
  acc:['Viendrez-vous seul ou accompagné ?','Seul(e)','Accompagné(e)','Je ne sais pas encore'],
  doc:['Avez-vous une radio panoramique, une photo ou un PDF ? Je vous aide à l’ajouter.']},
  i:{s1:'Un implant remplace la racine de la dent. La couronne posée dessus remplace la dent.',ao4:'All-on-4 : quatre implants portent des dents fixes pour toute la mâchoire.',cour:'La couronne recouvre la dent, la protège et lui redonne sa forme.',s31:'Un tenon sert à renforcer la dent avant de poser la couronne.',extr:'La racine doit être retirée avant de remplacer la dent.',endo:'Si le nerf est touché, il faut d’abord soigner l’intérieur de la dent.',fac:'La facette est une fine couche de céramique collée devant la dent.',blanc:'Le blanchiment éclaircit les dents naturelles.',greffe:'Une greffe d’os peut être nécessaire avant l’implant. La radio le montre.',s41:'Les gencives se soignent toujours avant les autres soins.',detart:'Un nettoyage complet est la première étape pour des gencives saines.',bilan:'Le chirurgien fixera le plan exact avec votre radio.',s19:'Un scanner 3D permet de voir l’état de l’implant.'}},
+it:{fko:'La sua richiesta è partita, ma almeno un file non è arrivato. Ce lo invii su WhatsApp al +33 6 14 90 54 92.',sub:'La sua assistente (IA) – Le Fil d’Ariane',hi:'Buongiorno, sono Charlotte, l’assistente virtuale di Le Fil d’Ariane. Le faccio qualche domanda semplice, come nello studio, e preparo il suo preventivo. Basta toccare le risposte.',
+ inv:'Buongiorno, sono Charlotte. Vuole una mano?',inv2:'Le faccio qualche domanda semplice e preparo con lei il preventivo gratuito.',oui:'Sì, mi aiuti',non:'No, grazie',lbl:'Serve aiuto?',
+ ph:'Oppure scriva qui la sua domanda…',send:'Inviare',close:'Chiudere',note:'Assistente IA. Il nostro chirurgo conferma sempre.',next:'Continuare',back:'‹ Domanda precedente',again:'Ricominciare',multi:'Può sceglierne più di una.',
+ dv:'Il suo preventivo',vide:'Il preventivo si compila con le sue risposte.',plus:'Aggiunto al preventivo: ',err:'Al momento non posso rispondere a questa domanda. Il nostro team risponde su WhatsApp al +33 6 14 90 54 92.',libre:'Va bene. Scriva la sua domanda qui sotto, le rispondo. Quando vorrà, preparerò il preventivo.',go:'Preparare il mio preventivo',
+ urg:'Vada al pronto soccorso oggi stesso, oppure chiami il 112. Viso gonfio, febbre o difficoltà a deglutire devono essere visti subito da un medico. Prepareremo il preventivo quando starà meglio.',call:'Chiamare il 112',mal:'Se il dolore continua, consulti presto un dentista vicino a casa. Per le sue cure a Tirana, continuiamo.',
+ why:'Alcune malattie e alcuni farmaci cambiano la scelta delle cure, l’anestesia o la guarigione. Così il chirurgo le risponde in modo più preciso. Non interrompa mai una terapia senza il parere del suo medico.',sph:'Es.: diabete, pressione, cuore, anticoagulante, allergia…',
+ f1:'Scattare una foto',f2:'Scegliere una radiografia, una foto o un PDF',f3:'Non ce l’ho adesso',f4:'Aggiungere un altro file',fok:'Ricevuto: ',fbig:'Questo file è troppo pesante (massimo 10 MB). Ce lo invii piuttosto su WhatsApp.',fh:'Basta una foto della radiografia fatta con il telefono.',
+ fin:'La stima del preventivo è pronta. La controlli, poi lasci i suoi contatti: Leand le risponde personalmente.',ind:'Questo preventivo è una stima, calcolata in base alle sue risposte. Si avvicina all’importo finale. Il preventivo definitivo è redatto solo dopo la visita in clinica.',etu:'Il nostro chirurgo esaminerà il suo caso e le farà una proposta.',vol:'Biglietto aereo offerto, fino a 150 €',hot:'Hotel e trasferimenti offerti',sej:'Impianti: almeno 2 soggiorni, a 3 mesi o più di distanza.',
+ nom:'Nome e cognome',tel:'Telefono / WhatsApp',mail:'E-mail',pays:'Paese',env:'Inviare il preventivo a Leand',enc:'Invio in corso…',ko:'L’invio non ha funzionato. Riprovi, o ci scriva su WhatsApp al +33 6 14 90 54 92.',ok:'Inviato, {n}. Leand la ricontatta per e-mail e su WhatsApp con il preventivo. Non deve fare altro.',wa:'Buongiorno, ho una domanda: ',
+ h:'sopra',b:'sotto',
+ q:{th:['Che cosa la porta da noi?','Mi mancano dei denti','Ho un dente rotto o rovinato','Ho un problema con una protesi o una dentiera','Ho già un impianto','Vorrei un sorriso più bello','Ho un problema alle gengive','Ho dolore','Ho solo una domanda'],
+ d_urg:['Ha il viso gonfio, febbre o difficoltà a deglutire?','Sì','No'],
+ m_ou:['Dove le mancano i denti?','Sopra','Sotto','Sopra e sotto'],
+ m_nb:['Quanti denti le mancano {x}?','1','2','3','4','5 o più','Tutti, o quasi'],
+ m_os:['Un dentista le ha già detto che le manca osso?','Sì','No','Non lo so'],
+ c_nb:['Quanti denti sono rotti o rovinati?','1','2','3','4 o più'],
+ c_reste:['Che cosa resta del dente?','Più della metà','Meno della metà','Solo la radice','Niente, è caduto','Non lo so'],
+ c_mal:['Questo dente fa male, con il caldo o il freddo?','Sì','No','È già devitalizzato'],
+ p_type:['Che protesi ha?','Una dentiera che tolgo','Una corona o un ponte fisso','Una protesi fissata su impianti','Non lo so'],
+ p_fixe:['Vorrebbe denti fissi al posto della dentiera?','Sì','No'],
+ p_ou:['Dove porta questa dentiera?','Sopra','Sotto','Sopra e sotto'],
+ p_nb:['Quanti denti sono da rifare?','1','2','3','4 o più'],
+ i_quoi:['Che cosa succede con il suo impianto?','La corona è rotta o da rifare','Non ha ancora una corona','Si muove o mi fa male','Va tutto bene'],
+ i_nb:['Quanti impianti sono interessati?','1','2','3','4 o più'],
+ s_quoi:['Che cosa vuole cambiare nel suo sorriso?','Il colore','La forma o la posizione dei denti','Entrambe le cose'],
+ s_nb:['Quanti denti vuole migliorare?','2','4','6','8','10','Tutti'],
+ g_quoi:['Che cosa ha notato?','Le gengive sanguinano','I denti si muovono, o ho una parodontite','Non lo so'],
+ sante:['Ha una malattia nota, un’allergia, o prende farmaci?','Sì','No'],
+ sante_txt:['Scriva le sue malattie e i suoi farmaci.'],
+ tabac:['Fuma?','Sì','No'],
+ acc:['Verrà da solo o accompagnato?','Da solo/a','Accompagnato/a','Non lo so ancora'],
+ doc:['Ha una radiografia panoramica, una foto o un PDF? La aiuto ad aggiungerla.']},
+ i:{s1:'Un impianto sostituisce la radice del dente. La corona applicata sopra sostituisce il dente.',ao4:'All-on-4: quattro impianti sostengono denti fissi per tutta l’arcata.',cour:'La corona copre il dente, lo protegge e gli ridà la forma.',s31:'Un perno serve a rinforzare il dente prima di applicare la corona.',extr:'La radice va tolta prima di sostituire il dente.',endo:'Se il nervo è colpito, bisogna prima curare l’interno del dente.',fac:'La faccetta è un sottile strato di ceramica incollato davanti al dente.',blanc:'Lo sbiancamento schiarisce i denti naturali.',greffe:'Prima dell’impianto può servire un innesto di osso. La radiografia lo mostra.',s41:'Le gengive si curano sempre prima delle altre cure.',detart:'Una pulizia completa è il primo passo per gengive sane.',bilan:'Il chirurgo stabilirà il piano esatto con la sua radiografia.',s19:'Una TAC 3D permette di vedere lo stato dell’impianto.'}},
 en:{fko:'Your request was sent, but at least one file did not arrive. Please send it to us on WhatsApp at +33 6 14 90 54 92.',sub:'Your assistant (AI) – Le Fil d’Ariane',hi:'Hello, I’m Charlotte, Le Fil d’Ariane’s virtual assistant. I’ll ask you a few simple questions, as at the clinic, and prepare your quote. Just tap the answers.',
  inv:'Hello, I’m Charlotte. Would you like some help?',inv2:'I’ll ask you a few simple questions and prepare your free quote with you.',oui:'Yes, help me',non:'No thanks',lbl:'Need help?',
  ph:'Or type your question here…',send:'Send',close:'Close',note:'AI assistant. Our surgeon always confirms.',next:'Continue',back:'‹ Previous question',again:'Start again',multi:'You can choose several.',
@@ -199,7 +232,7 @@ async function ask(q){q=q.trim();if(!q||busy)return;inp.value='';inp.style.heigh
   if(cur)m[m.length-1].content='[Question en cours : '+qt(cur,T)+(o.length?' Réponses : '+o.map((x,i)=>(i+1)+') '+x).join(' '):'')+']\n'+q;
   const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lang:L,messages:m}),signal:c.signal});clearTimeout(to);if(r.ok)j=await r.json()}catch(_){}
  ty.remove();busy=false;snd.disabled=false;
- let n=+j.choix;if(!n&&cur&&id!=='th'){const i=o.findIndex(x=>/^(oui|non|yes|no|ja|nein|nee)$/.test(norm(x))&&(norm(q)+' ').startsWith(norm(x)+' '));if(i>=0)n=i+1}const th=(j.themes||[]).map(x=>THEMES.indexOf(x)).filter(x=>x>=0);say(j.reply||(n||th.length?T.dv+' :':T.err),{ia:1});
+ let n=+j.choix;if(!n&&cur&&id!=='th'){const i=o.findIndex(x=>/^(oui|non|yes|no|ja|nein|nee|si)$/.test(norm(x))&&(norm(q)+' ').startsWith(norm(x)+' '));if(i>=0)n=i+1}const th=(j.themes||[]).map(x=>THEMES.indexOf(x)).filter(x=>x>=0);say(j.reply||(n||th.length?T.dv+' :':T.err),{ia:1});
  if(cur&&id!=='th'&&n>=1&&n<=o.length){repondre(n-1,'r');return}
  if(th.length&&(id==='th'||S.mode==='libre')){S.mode='q';S.todo=['th'];repondre([...new Set(th)],'r');return}
  draw()}

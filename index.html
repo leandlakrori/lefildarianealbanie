@@ -10,6 +10,7 @@
 <link rel="alternate" hreflang="en" href="https://lefildarianealbanie.fr/en">
 <link rel="alternate" hreflang="de" href="https://lefildarianealbanie.fr/de">
 <link rel="alternate" hreflang="nl-BE" href="https://lefildarianealbanie.fr/nl">
+<link rel="alternate" hreflang="it" href="https://lefildarianealbanie.fr/it">
 <link rel="alternate" hreflang="x-default" href="https://lefildarianealbanie.fr/">
 <meta name="google" content="notranslate">
 <meta name="robots" content="index,follow">
@@ -46,7 +47,7 @@ p{margin:0 0 1em;max-width:68ch}a{color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 <script data-noptimize="1" data-cfasync="false">(function(){var s=document.createElement("script");s.async=1;s.type="module";s.src="https://tpwdgt.com/wl_web/main.js?wl_id=25774";document.head.appendChild(s);})();</script>
-<link rel="preload" href="/young-serif.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/texte.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/design.css?v=1"></head>
+<link rel="preload" href="/young-serif.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/texte.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/design.css?v=2"></head>
 <body>
 
 <style>
@@ -74,7 +75,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);fl
   <div class="links" id="liens">
     <a href="#parcours">Le parcours</a><a href="#soins">Soins et implants</a><a href="#services">Services et formules</a><a href="#simulateur">Simulateur</a><a href="#pays">D'où partir</a><a href="#configurateur">Mon séjour</a><a href="#equipe">Équipe</a><a href="#temoignages">Témoignages</a><a href="#faq">FAQ</a>
   </div>
-  <div class="navr"><div class="lang" aria-label="Langue / Language"><a href="/" hreflang="fr" lang="fr" class="on" aria-current="true">FR</a><a href="/en" hreflang="en" lang="en">EN</a><a href="/de" hreflang="de" lang="de">DE</a><a href="/nl" hreflang="nl-BE" lang="nl-BE">NL</a></div><a class="btn red" href="#contact">Demander un devis</a></div>
+  <div class="navr"><div class="lang" aria-label="Langue / Language"><a href="/" hreflang="fr" lang="fr" class="on" aria-current="true">FR</a><a href="/en" hreflang="en" lang="en">EN</a><a href="/de" hreflang="de" lang="de">DE</a><a href="/nl" hreflang="nl-BE" lang="nl-BE">NL</a><a href="/it" hreflang="it" lang="it">IT</a></div><a class="btn red" href="#contact">Demander un devis</a></div>
 </div></nav>
 
 <script>(()=>{const n=document.querySelector('nav'),b=n.querySelector('.mbtn'),s=o=>{n.classList.toggle('ouvert',o);b.setAttribute('aria-expanded',o)};b.addEventListener('click',()=>s(!n.classList.contains('ouvert')));n.addEventListener('click',e=>{if(e.target.closest('a'))s(false)})})()</script>
@@ -693,6 +694,7 @@ const PAYS=[
  {id:'LU',n:'Luxembourg',f:vb('<rect width="30" height="7" fill="#ed2939"/><rect y="7" width="30" height="6" fill="#fff"/><rect y="13" width="30" height="7" fill="#00a1de"/>'),ap:'Luxembourg-Findel, ou Charleroi',t:'Nous combinons au besoin un transfert vers un aéroport voisin.',note:''},
  {id:'MC',n:'Monaco',f:vb('<rect width="30" height="10" fill="#ce1126"/><rect y="10" width="30" height="10" fill="#fff"/>'),ap:'Nice Côte d\'Azur, à 30 minutes',t:'Départ depuis Nice, accompagnement possible dès l\'aéroport.',note:''},
  {id:'CA',n:'Canada',f:vb('<rect width="30" height="20" fill="#fff"/><rect width="7.5" height="20" fill="#d52b1e"/><rect x="22.5" width="7.5" height="20" fill="#d52b1e"/><path d="M15 4l1.2 2.6 1.8-.8-.6 4 2.4-1.6.6 1.4 1.6-.4-1 2.4 1 .6-4 2.6.4 1.4-3-.4V18h-.8v-2.2l-3 .4.4-1.4-4-2.6 1-.6-1-2.4 1.6.4.6-1.4 2.4 1.6-.6-4 1.8.8z" fill="#d52b1e"/>'),ap:'Toronto en direct l\'été, Montréal, Ottawa, Québec, Vancouver, Calgary avec escale',t:'Voyage plus long : séjour de 5 jours, 4 nuits ; nous regroupons les soins sur un minimum de séjours.',note:'Séjour de 5 jours, 4 nuits. Montants en euros, équivalent en CAD sur le devis.'},
+ {id:'IT',n:'Italie',f:V('#009246','#fff','#ce2b37'),ap:'Milan, Rome, Bologne, Venise, Turin, Naples, Bari et 8 autres villes',t:'Vols directs depuis tout le pays : une à deux heures de vol.',note:''},
  {id:'DE',n:'Allemagne',f:vb('<rect width="30" height="7" fill="#000"/><rect y="7" width="30" height="6" fill="#dd0000"/><rect y="13" width="30" height="7" fill="#ffce00"/>'),ap:'Francfort, Munich, Berlin, Hambourg, Cologne-Bonn, Düsseldorf, Stuttgart et 6 autres aéroports',t:'Le pays le mieux relié à Tirana : vols directs depuis 13 aéroports.',note:''},
  {id:'NL',n:'Pays-Bas',f:vb('<rect width="30" height="7" fill="#ae1c28"/><rect y="7" width="30" height="6" fill="#fff"/><rect y="13" width="30" height="7" fill="#21468b"/>'),ap:'Eindhoven, et Amsterdam en saison',t:'Vols directs depuis Eindhoven toute l\'année, et depuis Amsterdam en saison.',note:''},
  {id:'AT',n:'Autriche',f:vb('<rect width="30" height="7" fill="#c8102e"/><rect y="7" width="30" height="6" fill="#fff"/><rect y="13" width="30" height="7" fill="#c8102e"/>'),ap:'Vienne',t:'Vols directs depuis Vienne ; depuis l\'ouest du pays, Munich ou Memmingen sont souvent plus proches.',note:''}];
@@ -728,6 +730,21 @@ const VOLS={
   {c:'Vancouver',a:'YVR',k:'YVR',l:[['Lufthansa via Francfort',E1],['Turkish Airlines via Istanbul',E1]]},
   {c:'Calgary',a:'YYC',k:'YYC',l:[['Lufthansa via Francfort',E1],['Via Toronto ou Montréal puis l\'Europe',E2]]},
   {c:'Ottawa, Québec, Halifax, Winnipeg…',a:'Autres aéroports',l:[['Via Montréal ou Toronto, puis Paris, Francfort, Munich, Zurich ou Istanbul',E2]],tip:'Comptez une journée de voyage : nous choisissons les correspondances les plus courtes.'}],
+ IT:[
+  {c:'Milan-Bergame',a:'Orio al Serio (BGY)',k:'BGY',l:[['Ryanair',D],['Wizz Air',D]]},
+  {c:'Milan-Malpensa',a:'Malpensa (MXP)',k:'MXP',l:[['Ryanair',D],['Wizz Air',D]]},
+  {c:'Rome-Fiumicino',a:'Leonardo da Vinci (FCO)',k:'FCO',l:[['ITA Airways',D],['Wizz Air',D]]},
+  {c:'Rome-Ciampino',a:'Ciampino (CIA)',k:'CIA',l:[['Ryanair',D]]},
+  {c:'Bologne',a:'Marconi (BLQ)',k:'BLQ',l:[['Ryanair',D],['Wizz Air',D]]},
+  {c:'Venise-Trévise',a:'Canova (TSF)',k:'TSF',l:[['Ryanair',D],['Wizz Air',D]]},
+  {c:'Vérone',a:'Catullo (VRN)',k:'VRN',l:[['Ryanair',D],['Wizz Air',D]]},
+  {c:'Turin',a:'Caselle (TRN)',k:'TRN',l:[['Ryanair',D],['Wizz Air',D]]},
+  {c:'Pise',a:'Galilei (PSA)',k:'PSA',l:[['Ryanair',D],['Wizz Air',D]]},
+  {c:'Naples',a:'Capodichino (NAP)',k:'NAP',l:[['Ryanair',D],['Wizz Air',D]]},
+  {c:'Bari',a:'Karol Wojtyła (BRI)',k:'BRI',l:[['Ryanair',D],['Wizz Air',D]]},
+  {c:'Catane',a:'Fontanarossa (CTA)',k:'CTA',l:[['Ryanair',D],['Wizz Air',D]]},
+  {c:'Palerme',a:'Falcone-Borsellino (PMO)',k:'PMO',l:[['Ryanair',D],['Wizz Air',D]]},
+  {c:'Gênes, Trieste, Ancône, Lamezia Terme…',a:'Autres aéroports',l:[['Ryanair ou Wizz Air, selon l\'aéroport',D]]}],
  DE:[
   {c:'Francfort',a:'Frankfurt am Main (FRA)',k:'FRA',l:[['Lufthansa',D]]},
   {c:'Francfort-Hahn',a:'Hahn (HHN), environ 1 h 30 de Francfort',k:'HHN',l:[['Wizz Air',D]]},
@@ -784,7 +801,7 @@ const plans=[
  {id:'ess',n:'Essentiel',p:290,d:['Hôtel 3★, 4 nuits, chambre pour 2 – 200 €','Interprète au cabinet à chaque rendez-vous – 90 €','Coordination et assistance 7j/7 incluses']},
  {id:'conf',n:'Confort',p:490,best:1,d:['Hôtel 4★, 4 nuits, chambre pour 2 – 340 €','Interprète au cabinet à chaque rendez-vous – 90 €','Visite guidée de Tirana – 60 €','Coordination et assistance 7j/7 incluses']},
  {id:'prem',n:'Premium',p:890,d:['Hôtel 5★, 4 nuits, chambre pour 2 – 540 €','Interprète au cabinet à chaque rendez-vous – 90 €','Visite guidée de Tirana – 60 €','Excursion à Krujë pour 2 – 90 €','Dîner traditionnel albanais pour 2 – 90 €','Réservation du vol – 40 €','Coordination et assistance 7j/7 incluses','Valeur des services : 910 €']}];
-document.getElementById('plans').innerHTML=plans.map(x=>`<div class="plan${x.best?' best':''}">${x.best?'<span class="flag">Le plus choisi</span>':''}<h3>${x.n}</h3><div class="price">${eur(x.p)} <small>/ séance</small></div><ul>${x.d.map(e=>`<li>${e}</li>`).join('')}</ul><a class="btn${x.best?' red':''}" href="#configurateur" data-plan="${x.id}">Choisir ${x.n}</a></div>`).join('');
+document.getElementById('plans').innerHTML=plans.map(x=>`<div class="plan${x.best?' best':''}">${x.best?'<span class="flag">Notre conseil</span>':''}<h3>${x.n}</h3><div class="price">${eur(x.p)} <small>/ séance</small></div><ul>${x.d.map(e=>`<li>${e}</li>`).join('')}</ul><a class="btn${x.best?' red':''}" href="#configurateur" data-plan="${x.id}">Choisir ${x.n}</a></div>`).join('');
 
 /* barème soins (exemple) : [id, nom, détail, prix Confort, prix Prestige] */
 const SOINS=[
@@ -1179,7 +1196,7 @@ body:has(#praticien.on) :is(#fa-chat-btn,#fa-bubble,#fa-chat){display:none!impor
  <form id="fa-form"><textarea id="fa-in" rows="1" maxlength="600"></textarea><button type="submit" id="fa-send"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button></form>
  <div id="fa-foot"><span id="fa-note"></span><a id="fa-wa" target="_blank" rel="noopener" href="https://wa.me/33614905492">WhatsApp</a></div>
 </div>
-<script src="/charlotte.js?v=5" defer></script>
+<script src="/charlotte.js?v=6" defer></script>
 
-<script src="/mesure.js?v=2" defer></script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a428d2b9a92c40ee9a686b7f442c32dd"}'></script></body>
+<script src="/mesure.js?v=3" defer></script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a428d2b9a92c40ee9a686b7f442c32dd"}'></script></body>
 </html>
