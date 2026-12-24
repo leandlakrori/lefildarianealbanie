@@ -47,7 +47,7 @@ p{margin:0 0 1em;max-width:68ch}a{color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 <script data-noptimize="1" data-cfasync="false">(function(){var s=document.createElement("script");s.async=1;s.type="module";s.src="https://tpwdgt.com/wl_web/main.js?wl_id=25774";document.head.appendChild(s);})();</script>
-<link rel="preload" href="/young-serif.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/texte.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/design.css?v=2"></head>
+<link rel="preload" href="/young-serif.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/texte.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/design.css?v=3"></head>
 <body>
 
 <style>
@@ -139,6 +139,30 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);fl
     </div>
   </div>
 </header>
+<!--v3-->
+<section class="ax ax-px"><div class="wrap ax-g">
+  <div><h2>De prijzen, vóór u vertrekt</h2><p class="lead">Prijzen van de praktijk, per eenheid. Uw definitieve offerte wordt opgemaakt na de consultatie in de kliniek.</p><div class="btns"><a class="btn red" href="#simulateur">Mijn prijs berekenen</a><a class="btn" href="#soins">Alle prijzen</a></div></div>
+  <ul class="px"><li><b>Implantaat Euroteknika<small>alleen implantaat</small></b><span class="p"><i>vanaf</i>€ 562</span></li><li><b>All-on-4<small>vaste tanden voor een hele kaak</small></b><span class="p"><i>vanaf</i>€ 2.800</span></li><li><b>Zirkonium-keramische kroon<small>per tand</small></b><span class="p"><i>vanaf</i>€ 225</span></li><li><b>e.max-facing<small>per tand</small></b><span class="p"><i>vanaf</i>€ 393</span></li></ul>
+</div></section>
+<section class="ax ax-of"><div class="wrap ax-g">
+  <div><h2>Uw reis, gratis afhankelijk van uw behandeling</h2><p class="lead" style="color:#fff">Verschuif de knop en zie wat wij betalen.</p></div>
+  <div><label class="of-t" for="ofR">Bedrag van uw behandeling<output id="ofO" for="ofR">€ 4.000</output></label>
+  <div class="of-r"><input type="range" id="ofR" min="0" max="8000" step="100" value="4000" style="--v:50%"><span style="left:43.75%">€ 3.500</span><span style="left:62.5%">€ 5.000</span></div>
+  <ul class="of-l" id="ofL" aria-live="polite" data-on="Gratis" data-loc="nl-BE"><li data-s="3500"><b>Vlucht van de patiënt</b><em data-off="vanaf € 3.500">Gratis</em><small>Eerste verblijf, tot € 150</small></li><li data-s="5000"><b>Hotel voor 2 personen</b><em data-off="vanaf € 5.000">vanaf € 5.000</em><small>4 nachten per verblijf, tot € 50 per nacht</small></li><li data-s="5000"><b>Transfers en ritten</b><em data-off="vanaf € 5.000">vanaf € 5.000</em><small>Luchthaven, hotel en kliniek, bij elk verblijf</small></li></ul>
+  <p class="note">Op basis van het bedrag van de behandeling in de aanvaarde offerte, na eventuele korting.</p></div>
+</div></section>
+<section class="ax ax-pt"><div class="wrap ax-g">
+  <a href="#temoignages"><img src="/temoignages/patiente-2.jpg?v=logo1" width="720" height="1280" loading="lazy" alt="Orida eet een stuk vlees met haar vaste tanden"></a>
+  <div><h2>Orida kan opnieuw kauwen</h2><p>Haar uitneembare prothesen bleven niet zitten. Nu heeft ze implantaten en definitieve vaste tanden.</p><p class="who">Orida, Côtes-d’Armor, Frankrijk</p><div class="btns"><a class="btn" href="#temoignages">Haar video bekijken</a></div></div>
+</div></section>
+<section class="ax ax-fin"><div class="wrap">
+  <div><h2>Een foto van uw röntgenfoto volstaat om te beginnen</h2><p>De offerte is gratis en vrijblijvend. Leand antwoordt via e-mail en WhatsApp.</p></div>
+  <div class="btns"><button type="button" class="btn red" id="axCh">Mijn offerte maken met Charlotte</button><a class="btn" href="https://wa.me/33614905492?text=Hallo%2C%20ik%20wil%20graag%20een%20offerte." target="_blank" rel="noopener">Schrijven via WhatsApp</a><a class="btn" href="#contact">Het formulier invullen</a></div>
+</div></section>
+<script>(()=>{const r=document.getElementById('ofR'),o=document.getElementById('ofO'),u=document.getElementById('ofL'),L=u.dataset.loc,e=v=>L==='fr-FR'?v.toLocaleString('fr-FR')+'\u00a0€':new Intl.NumberFormat(L,{style:'currency',currency:'EUR',maximumFractionDigits:0,useGrouping:'always'}).format(v);
+const m=()=>{const v=+r.value;r.style.setProperty('--v',v/80+'%');o.textContent=e(v);r.setAttribute('aria-valuetext',e(v));u.querySelectorAll('li').forEach(i=>{const y=v>=+i.dataset.s,t=i.querySelector('em'),x=y?u.dataset.on:t.dataset.off;i.classList.toggle('on',y);if(t.textContent!==x)t.textContent=x})};r.addEventListener('input',m);m();
+document.getElementById('axCh').addEventListener('click',()=>{if(window.Charlotte)Charlotte.ouvrir();else location.hash='simulateur'})})()</script>
+<!--/v3-->
 
 <style>
 .steps{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;position:relative}
@@ -561,11 +585,12 @@ details p{color:var(--soft)}
     <label class="full">Uw project<textarea id="c-msg" rows="6"></textarea></label>
     <label class="full">Gezondheid en medicatie (optioneel)<textarea id="c-sante" rows="3" maxlength="1500" placeholder="Bv. diabetes, hoge bloeddruk, hartziekte, bloedverdunner, allergie…" aria-describedby="c-why"></textarea></label>
     <p class="full why" id="c-why" style="margin-top:0"><b>Waarom vragen we dit?</b>Sommige ziekten en medicijnen kunnen invloed hebben op de keuze van de behandeling, de verdoving of de genezing. Met deze informatie kan onze chirurg preciezer antwoorden over uw noden en wat voor u mogelijk is. Stop nooit met een behandeling zonder advies van uw arts.</p>
-    <label class="full">Panoramische röntgenfoto (optioneel)<input type="file" id="c-file" accept="image/*,.pdf"></label>
+    <label class="full">Panoramische röntgenfoto (optioneel)<span class="fz" id="fz" data-ok="Bestand toegevoegd. Tik om het te wijzigen." data-ko="Dit bestand is groter dan 10 MB. Stuur het liever via WhatsApp."><b>Een foto of pdf van uw röntgenfoto toevoegen</b><small>Maximaal 10 MB. Een foto met uw telefoon volstaat.</small><input type="file" id="c-file" accept="image/*,.pdf"></span></label>
     <button class="btn red full" type="submit" style="justify-self:start">Mijn aanvraag versturen</button>
     <p class="full" style="font-size:13px;color:var(--soft);margin:0">Door dit formulier te versturen, gaat u ermee akkoord dat Le Fil d'Ariane en de partnertandarts deze gegevens, inclusief gezondheidsgegevens, gebruiken om uw offerte op te stellen.</p>
     <p class="ok full" id="ok" role="status"></p>
-  </form>
+  </form><script>(()=>{const z=document.getElementById('fz'),i=document.getElementById('c-file'),b=z.querySelector('b'),s=z.querySelector('small'),B=b.textContent,S=s.textContent;const m=()=>{const f=i.files[0],ko=f&&f.size>10485760;if(ko)i.value='';z.classList.toggle('plein',!!f&&!ko);b.textContent=f&&!ko?f.name:B;s.textContent=ko?z.dataset.ko:f?z.dataset.ok:S};i.addEventListener('change',m);i.form.addEventListener('reset',()=>setTimeout(m));['dragenter','dragover'].forEach(e=>z.addEventListener(e,()=>z.classList.add('over')));['dragleave','drop'].forEach(e=>z.addEventListener(e,()=>z.classList.remove('over')))})()</script>
+
 </div></section>
 
 <style>

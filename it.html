@@ -47,7 +47,7 @@ p{margin:0 0 1em;max-width:68ch}a{color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 <script data-noptimize="1" data-cfasync="false">(function(){var s=document.createElement("script");s.async=1;s.type="module";s.src="https://tpwdgt.com/wl_web/main.js?wl_id=25774";document.head.appendChild(s);})();</script>
-<link rel="preload" href="/young-serif.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/texte.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/design.css?v=2"></head>
+<link rel="preload" href="/young-serif.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/texte.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/design.css?v=3"></head>
 <body>
 
 <style>
@@ -139,6 +139,30 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);fl
     </div>
   </div>
 </header>
+<!--v3-->
+<section class="ax ax-px"><div class="wrap ax-g">
+  <div><h2>I prezzi, prima di partire</h2><p class="lead">Tariffe dello studio, per singola prestazione. Il preventivo definitivo viene redatto dopo la visita in clinica.</p><div class="btns"><a class="btn red" href="#simulateur">Calcola il mio prezzo</a><a class="btn" href="#soins">Tutte le tariffe</a></div></div>
+  <ul class="px"><li><b>Impianto Euroteknika<small>solo impianto</small></b><span class="p"><i>da</i>562 €</span></li><li><b>All-on-4<small>denti fissi per un’intera arcata</small></b><span class="p"><i>da</i>2.800 €</span></li><li><b>Corona in zirconia-ceramica<small>per dente</small></b><span class="p"><i>da</i>225 €</span></li><li><b>Faccetta e.max<small>per dente</small></b><span class="p"><i>da</i>393 €</span></li></ul>
+</div></section>
+<section class="ax ax-of"><div class="wrap ax-g">
+  <div><h2>Il viaggio è gratuito, in base alle cure</h2><p class="lead" style="color:#fff">Sposti il cursore e veda che cosa paghiamo noi.</p></div>
+  <div><label class="of-t" for="ofR">Importo delle cure<output id="ofO" for="ofR">4.000 €</output></label>
+  <div class="of-r"><input type="range" id="ofR" min="0" max="8000" step="100" value="4000" style="--v:50%"><span style="left:43.75%">3.500 €</span><span style="left:62.5%">5.000 €</span></div>
+  <ul class="of-l" id="ofL" aria-live="polite" data-on="Gratuito" data-loc="it-IT"><li data-s="3500"><b>Volo del paziente</b><em data-off="da 3.500 €">Gratuito</em><small>Primo soggiorno, fino a 150 €</small></li><li data-s="5000"><b>Hotel per 2 persone</b><em data-off="da 5.000 €">da 5.000 €</em><small>4 notti per soggiorno, fino a 50 € a notte</small></li><li data-s="5000"><b>Trasferimenti e spostamenti</b><em data-off="da 5.000 €">da 5.000 €</em><small>Aeroporto, hotel e clinica, a ogni soggiorno</small></li></ul>
+  <p class="note">Si calcola sull’importo delle cure del preventivo accettato, al netto di eventuali sconti.</p></div>
+</div></section>
+<section class="ax ax-pt"><div class="wrap ax-g">
+  <a href="#temoignages"><img src="/temoignages/patiente-2.jpg?v=logo1" width="720" height="1280" loading="lazy" alt="Orida mangia un pezzo di carne con i suoi denti fissi"></a>
+  <div><h2>Orida ha ripreso a masticare</h2><p>Le sue protesi mobili non stavano ferme. Oggi porta impianti e protesi fisse definitive.</p><p class="who">Orida, Côtes-d’Armor, Francia</p><div class="btns"><a class="btn" href="#temoignages">Guarda il suo video</a></div></div>
+</div></section>
+<section class="ax ax-fin"><div class="wrap">
+  <div><h2>Basta una foto della sua radiografia per cominciare</h2><p>Il preventivo è gratuito e senza impegno. Leand le risponde per e-mail e su WhatsApp.</p></div>
+  <div class="btns"><button type="button" class="btn red" id="axCh">Prepara il preventivo con Charlotte</button><a class="btn" href="https://wa.me/33614905492?text=Buongiorno%2C%20vorrei%20un%20preventivo." target="_blank" rel="noopener">Scrivi su WhatsApp</a><a class="btn" href="#contact">Compila il modulo</a></div>
+</div></section>
+<script>(()=>{const r=document.getElementById('ofR'),o=document.getElementById('ofO'),u=document.getElementById('ofL'),L=u.dataset.loc,e=v=>L==='fr-FR'?v.toLocaleString('fr-FR')+'\u00a0€':new Intl.NumberFormat(L,{style:'currency',currency:'EUR',maximumFractionDigits:0,useGrouping:'always'}).format(v);
+const m=()=>{const v=+r.value;r.style.setProperty('--v',v/80+'%');o.textContent=e(v);r.setAttribute('aria-valuetext',e(v));u.querySelectorAll('li').forEach(i=>{const y=v>=+i.dataset.s,t=i.querySelector('em'),x=y?u.dataset.on:t.dataset.off;i.classList.toggle('on',y);if(t.textContent!==x)t.textContent=x})};r.addEventListener('input',m);m();
+document.getElementById('axCh').addEventListener('click',()=>{if(window.Charlotte)Charlotte.ouvrir();else location.hash='simulateur'})})()</script>
+<!--/v3-->
 
 <style>
 .steps{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;position:relative}
@@ -561,11 +585,12 @@ details p{color:var(--soft)}
     <label class="full">Il suo progetto<textarea id="c-msg" rows="6"></textarea></label>
     <label class="full">Salute e farmaci (facoltativo)<textarea id="c-sante" rows="3" maxlength="1500" placeholder="Es.: diabete, ipertensione, malattia del cuore, anticoagulante, allergia…" aria-describedby="c-why"></textarea></label>
     <p class="full why" id="c-why" style="margin-top:0"><b>Perché queste domande?</b>Alcune malattie e alcuni farmaci possono cambiare la scelta delle cure, l'anestesia o la guarigione. Con queste informazioni il nostro chirurgo può dirle con maggiore precisione di che cosa ha bisogno e che cosa è possibile nel suo caso. Non interrompa mai una terapia senza il parere del suo medico.</p>
-    <label class="full">Radiografia panoramica (facoltativa)<input type="file" id="c-file" accept="image/*,.pdf"></label>
+    <label class="full">Radiografia panoramica (facoltativa)<span class="fz" id="fz" data-ok="File aggiunto. Tocca per cambiarlo." data-ko="Questo file supera i 10 MB. Ce lo invii su WhatsApp."><b>Aggiungi una foto o un PDF della radiografia</b><small>Massimo 10 MB. Basta una foto fatta con il telefono.</small><input type="file" id="c-file" accept="image/*,.pdf"></span></label>
     <button class="btn red full" type="submit" style="justify-self:start">Invia la mia richiesta</button>
     <p class="full" style="font-size:13px;color:var(--soft);margin:0">Inviando questo modulo, lei accetta che Le Fil d'Ariane e il suo dentista partner utilizzino queste informazioni, comprese quelle sulla salute, per preparare il suo preventivo.</p>
     <p class="ok full" id="ok" role="status"></p>
-  </form>
+  </form><script>(()=>{const z=document.getElementById('fz'),i=document.getElementById('c-file'),b=z.querySelector('b'),s=z.querySelector('small'),B=b.textContent,S=s.textContent;const m=()=>{const f=i.files[0],ko=f&&f.size>10485760;if(ko)i.value='';z.classList.toggle('plein',!!f&&!ko);b.textContent=f&&!ko?f.name:B;s.textContent=ko?z.dataset.ko:f?z.dataset.ok:S};i.addEventListener('change',m);i.form.addEventListener('reset',()=>setTimeout(m));['dragenter','dragover'].forEach(e=>z.addEventListener(e,()=>z.classList.add('over')));['dragleave','drop'].forEach(e=>z.addEventListener(e,()=>z.classList.remove('over')))})()</script>
+
 </div></section>
 
 <style>
