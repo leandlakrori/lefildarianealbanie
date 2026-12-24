@@ -196,6 +196,8 @@ body.app.clOn{padding-bottom:78px}#flash{margin-bottom:62px}
       <div id="pPick" style="margin-bottom:6px"></div><label>Nom et prénom</label><input type="text" id="pNom">
       <div class="g2"><div><label>Téléphone / WhatsApp</label><input type="tel" id="pTel"></div><div><label>E-mail</label><input type="email" id="pMail"></div></div>
       <div class="g2"><div><label>Pays</label><input type="text" id="pPays" value="France"></div><div><label>Date du devis</label><input type="date" id="dDate"></div></div>
+      <label for="sLang">Langue du patient</label><select id="sLang"><option value="">Automatique, selon le pays</option><option value="fr">Français</option><option value="en">Anglais</option><option value="de">Allemand</option><option value="nl">Néerlandais</option><option value="it">Italien</option></select>
+      <p id="langInfo" style="font-size:12.5px;color:var(--soft);margin:4px 0 0"></p>
       <div class="g2"><div><label>N° de devis</label><input type="text" id="dNum"></div><div><label>Validité (jours)</label><input type="number" id="dVal" value="30" min="1"></div></div>
     </div>
     <div class="panel">
@@ -385,7 +387,7 @@ const eur=v=>(Math.round(v*100)/100).toLocaleString('fr-FR',{minimumFractionDigi
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let st;
 function blank(){const d=new Date();const p=n=>String(n).padStart(2,'0');
- return {id:'d'+Date.now(),num:`FA-${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}`,date:`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`,val:30,nom:'',tel:'',mail:'',pays:'France',lines:[],form:'',seances:1,acc:0,vol:false,volPrix:150,hotel:false,interp:false,transf:false,trajets:0,nx:0,opts:{},rPct:0,note:''}}
+ return {id:'d'+Date.now(),num:`FA-${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}`,date:`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`,val:30,nom:'',tel:'',mail:'',pays:'France',lines:[],form:'',seances:1,acc:0,vol:false,volPrix:150,hotel:false,interp:false,transf:false,trajets:0,nx:0,opts:{},rPct:0,note:'',lang:'',langSite:''}}
 st=blank();
 /* catalogue */
 function drawCatalog(){const q=$('q').value.trim().toLowerCase();
@@ -405,7 +407,7 @@ $('opts').innerHTML=SEJ.opts.map(([k,n,u,p])=>`<div class="opt"><span>${esc(n)} 
 $('opts').addEventListener('click',e=>{const b=e.target.closest('[data-odec],[data-oinc]');if(!b)return;const k=b.dataset.odec||b.dataset.oinc;st.opts[k]=Math.max(0,(st.opts[k]||0)+(b.dataset.oinc?1:-1));document.querySelector(`[data-opt="${k}"]`).value=st.opts[k];render()});
 $('opts').addEventListener('input',e=>{const i=e.target.closest('[data-opt]');if(!i)return;st.opts[i.dataset.opt]=Math.max(0,+i.value||0);render()});
 /* bind simple fields */
-const F=[['pNom','nom'],['pTel','tel'],['pMail','mail'],['pPays','pays'],['dDate','date'],['dNum','num'],['dVal','val',1],['sForm','form'],['sSe','seances',1],['sAcc','acc',1],['sVolPrix','volPrix',1],['sTraj','trajets',1],['sNx','nx',1],['rPct','rPct',1],['note','note']];
+const F=[['pNom','nom'],['pTel','tel'],['pMail','mail'],['pPays','pays'],['dDate','date'],['dNum','num'],['dVal','val',1],['sForm','form'],['sSe','seances',1],['sAcc','acc',1],['sVolPrix','volPrix',1],['sTraj','trajets',1],['sNx','nx',1],['rPct','rPct',1],['note','note'],['sLang','lang']];
 const CK=[['sDef','def'],['sVol','vol'],['sHotel','hotel'],['sInterp','interp'],['sTransf','transf']];
 F.forEach(([id,k,num])=>{const ev=$(id).tagName==='SELECT'?'change':'input';$(id).addEventListener(ev,()=>{st[k]=num?Math.max(0,+$(id).value||0):$(id).value;if(k==='rPct'&&st.rPct>SEJ.remMax){st.rPct=SEJ.remMax;$(id).value=SEJ.remMax}render()})});
 CK.forEach(([id,k])=>$(id).addEventListener('change',()=>{st[k]=$(id).checked;render()}));
@@ -415,10 +417,28 @@ $('lines').addEventListener('input',e=>{const i=e.target;const r=i.closest('tr')
  if(i.dataset.f==='n')l.n=i.value;if(i.dataset.f==='q')l.q=Math.max(0,+i.value||0);if(i.dataset.f==='p')l.p=Math.max(0,+String(i.value).replace(',','.')||0);if(i.dataset.f==='off')l.off=i.checked;
  renderTotals()});
 $('lines').addEventListener('click',e=>{const b=e.target.closest('.x');if(!b)return;st.lines.splice(+b.closest('tr').dataset.i,1);render()});
+/* Langue du devis, de l'e-mail et du WhatsApp : même règle que langues.js du worker */
+const LANGUES = { fr: 'français', en: 'anglais', de: 'allemand', nl: 'néerlandais', it: 'italien' };
+/* pays (tel qu'écrit dans les cinq langues du site) -> langues possibles, la première par défaut */
+const PAYS_LANGUE = (() => { const m = {}; [
+  ['fr', 'france frankreich frankrijk francia fr monaco mc'], ['fr nl de', 'belgique belgium belgien belgie belgio be'], ['fr de it', 'suisse switzerland schweiz zwitserland svizzera ch'],
+  ['fr de', 'luxembourg luxemburg lussemburgo lu'], ['fr en', 'canada kanada ca'], ['it', 'italie italy italien italia it sanmarino'], ['de', 'allemagne germany deutschland duitsland germania de autriche austria osterreich oostenrijk at liechtenstein'],
+  ['nl', 'paysbas netherlands thenetherlands holland niederlande nederland paesibassi hollande olanda nl'], ['en', 'royaumeuni unitedkingdom grandebretagne angleterre england uk gb irlande ireland etatsunis unitedstates usa us australie australia malte malta']
+].forEach(([l, p]) => p.split(' ').forEach(x => { m[x] = l.split(' '); })); return m; })();
+/* langue du patient : choix manuel, sinon celle du pays ; si le pays en a plusieurs, celle utilisée sur le site */
+function langueDevis(d) {
+  if (Object.hasOwn(LANGUES, d.lang || '')) return d.lang;
+  const p = String((d.patient || {}).pays || '').toLowerCase().normalize('NFD').replace(/[^a-z]/g, ''), s = String(d.langSite || '').slice(0, 2);
+  const L = Object.hasOwn(PAYS_LANGUE, p) ? PAYS_LANGUE[p] : null;
+  if (!L) return Object.hasOwn(LANGUES, s) ? s : 'fr';
+  return L.includes(s) ? s : L[0];
+}
+const langueSt=()=>langueDevis({lang:st.lang,langSite:st.langSite,patient:{pays:st.pays}});
 function calc(){return devisCalc(st)}
 function render(){
  const d=st.date?new Date(st.date+'T12:00'):new Date();const v=new Date(d);v.setDate(v.getDate()+(+st.val||30));
  $('mHead').innerHTML=`N° <b>${esc(st.num)}</b><br>Date : ${d.toLocaleDateString('fr-FR')}<br>Valable jusqu'au ${v.toLocaleDateString('fr-FR')}`;
+ {const l=langueSt();$('langInfo').innerHTML=`Le patient reçoit le devis, l'e-mail et le WhatsApp en <b>${LANGUES[l]}</b>.${l==='fr'?'':' Cet écran reste en français. Une note écrite à la main n\'est pas traduite.'}`}
  $('mTitle').textContent=st.def?'Devis définitif':'Devis estimatif';$('mAvis').innerHTML=avisDevis(st);
  $('mPat').innerHTML=st.nom||st.tel||st.mail?`<b>${esc(st.nom)}</b><br>${esc(st.tel)}<br>${esc(st.mail)}<br>${esc(st.pays)}`:'<span style="color:var(--soft)">—</span>';
  let h='';const groups=[...new Set(st.lines.map(l=>l.cat))];
@@ -456,8 +476,11 @@ function save(){try{localStorage.setItem('fa_pro_cur',JSON.stringify(st))}catch(
 async function drawSaved(){try{const {j}=await api('devis/list');const a=(j.items||[]).slice(0,12);$('saved').innerHTML=a.length?a.map(x=>`<li><span><b>${esc(x.num)}</b> · ${esc(x.patient||'sans nom')}</span><span style="display:flex;gap:6px"><button class="btn sm" type="button" data-edd="${x.id}">Modifier</button><a class="btn sm" href="${API}d/${x.id}" target="_blank" rel="noopener">PDF</a><button class="btn sm" type="button" data-deld="${x.id}" title="Supprimer">×</button></span></li>`).join(''):'<li><span style="color:var(--soft)">Aucun devis.</span></li>'}catch(_){}}
 $('saved').addEventListener('click',e=>{const b=e.target.closest('[data-edd]');if(b)openDevis(b.dataset.edd)});
 $('bNew').onclick=()=>newDevis();
-$('bPrint').onclick=()=>{const t=document.title;document.title=(st.num+' '+(st.nom||'')).trim();window.print();setTimeout(()=>document.title=t,500)};
-$('bSend').onclick=async()=>{
+$('bPrint').onclick=async()=>{
+ /* patient non francophone : enregistrer, puis ouvrir sa version, à imprimer dans sa langue */
+ if(langueSt()!=='fr'){const w=window.open('','_blank'),link=await $('bSend').onclick();if(!link){if(w)w.close();return}if(w)w.location.href=link;else location.href=link;return}
+ const t=document.title;document.title=(st.num+' '+(st.nom||'')).trim();window.print();setTimeout(()=>document.title=t,500)};
+$('bSend').onclick=async()=>{let lien='';
  const miss=[['pNom','nom','le nom'],['pTel','tel','le téléphone / WhatsApp'],['pMail','mail','l\'e-mail']].filter(([id,k])=>!String(st[k]||'').trim()||(k==='mail'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(st[k])));
  document.querySelectorAll('#pNom,#pTel,#pMail').forEach(e=>e.style.borderColor='');
  if(miss.length){miss.forEach(([id])=>$(id).style.borderColor='#d0142c');$(miss[0][0]).scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>$(miss[0][0]).focus({preventScroll:true}),400);
@@ -465,9 +488,9 @@ $('bSend').onclick=async()=>{
  $('pWarn').style.display='none';
  if(!st.lines.length){alertBox('<b>Attention :</b> ajoutez au moins un soin au devis.',true);return}
  const b=$('bSend');b.disabled=true;b.textContent='Envoi…';
- try{const {s,j}=await api('devis/save',{id:st.srv||null,patientId:st.patientId||null,devis:{num:st.num,date:st.date,val:st.val,patient:{nom:st.nom,tel:st.tel,mail:st.mail,pays:st.pays},lines:st.lines,form:st.form,seances:st.seances,acc:st.acc,vol:st.vol,volPrix:st.volPrix,hotel:st.hotel,interp:st.interp,transf:st.transf,trajets:st.trajets,nx:st.nx,opts:st.opts,rPct:st.rPct,note:st.note,def:!!st.def}});
-  if(s===200){const nw=!st.srv;st.srv=j.id;save();alertBox(`Devis ${esc(st.num)} ${nw?'enregistré':'mis à jour'}. <a href="${j.link}" target="_blank" rel="noopener">Voir / PDF</a> · <a href="#" onclick="sendDevis('${j.id}');return false">Envoyer au patient</a>`);drawSaved();api('patients').then(r=>{PATS=r.j.items||[];if(!st.patientId){const d=PATS.find(p=>p.nom===st.nom);if(d)st.patientId=d.id}drawPick()})}else alertBox('Envoi impossible ('+esc(j.error||s)+').')}catch(e){alertBox('Envoi impossible. Vérifiez la connexion.')}
- b.disabled=false;b.textContent='Enregistrer'};
+ try{const {s,j}=await api('devis/save',{id:st.srv||null,patientId:st.patientId||null,devis:{num:st.num,date:st.date,val:st.val,patient:{nom:st.nom,tel:st.tel,mail:st.mail,pays:st.pays},lines:st.lines,form:st.form,seances:st.seances,acc:st.acc,vol:st.vol,volPrix:st.volPrix,hotel:st.hotel,interp:st.interp,transf:st.transf,trajets:st.trajets,nx:st.nx,opts:st.opts,rPct:st.rPct,note:st.note,def:!!st.def,lang:st.lang||''}});
+  if(s===200){const nw=!st.srv;st.srv=j.id;lien=j.link;if(j.langSite)st.langSite=j.langSite;render();save();alertBox(`Devis ${esc(st.num)} ${nw?'enregistré':'mis à jour'}. <a href="${j.link}" target="_blank" rel="noopener">Voir / PDF</a> · <a href="#" onclick="sendDevis('${j.id}');return false">Envoyer au patient</a>`);drawSaved();api('patients').then(r=>{PATS=r.j.items||[];if(!st.patientId){const d=PATS.find(p=>p.nom===st.nom);if(d)st.patientId=d.id}drawPick()})}else alertBox('Envoi impossible ('+esc(j.error||s)+').')}catch(e){alertBox('Envoi impossible. Vérifiez la connexion.')}
+ b.disabled=false;b.textContent='Enregistrer';return lien};
 $('bSendP').onclick=()=>{if(!st.srv){alertBox('<b>Enregistrez d\'abord le devis</b>, puis envoyez-le au patient.',true);return}sendDevis(st.srv)};
 function alertBox(h,warn){let d=$('flash');if(!d){d=document.createElement('div');d.id='flash';d.style.cssText='position:fixed;right:18px;bottom:18px;max-width:380px;background:#0b3d5c;color:#fff;padding:12px 16px;border-radius:12px;z-index:50;font-size:13.5px;box-shadow:0 8px 30px rgba(0,0,0,.2)';document.body.appendChild(d)}d.style.background=warn?'#d0142c':'#0b3d5c';d.innerHTML=h+' <a href="#" style="color:#fff;margin-left:6px" onclick="this.parentNode.remove();return false">×</a>';d.querySelectorAll('a[target]').forEach(a=>a.style.color='#ffd4da')}
 function logout(){if(TOK)fetch(API+'logout',{headers:{Authorization:'Bearer '+TOK}}).catch(()=>{});TOK=null;try{localStorage.removeItem('fa_pro_tok')}catch(_){}$('app').hidden=true;$('auth').hidden=false;document.body.classList.remove('app')}
@@ -484,7 +507,7 @@ $('toForgot').addEventListener('click',e=>{const m=$('aMail').value.trim();if(m)
 if(new URLSearchParams(location.search).get('inscrit')==='1')msg('Demande envoyée. Vous pourrez vous connecter dès que Le Fil d\'Ariane aura validé votre accès.');
 if(TOK){$('auth').hidden=true;start().catch(e=>{if(e.message==='auth')return;$('auth').hidden=false;msg('Pas de connexion internet. <a href="#" onclick="location.reload();return false">Réessayer</a>')})}
 /* mise à jour automatique : l'application recharge la nouvelle version dès qu'elle est publiée */
-const APPV='2026-12-22-6';async function checkV(){try{const r=await fetch('/praticien-version.json?t='+Date.now(),{cache:'no-store'});const v=(await r.json()).v;if(v&&v!==APPV){save&&st&&save();location.reload()}}catch(_){}}
+const APPV='2026-12-24-1';async function checkV(){try{const r=await fetch('/praticien-version.json?t='+Date.now(),{cache:'no-store'});const v=(await r.json()).v;if(v&&v!==APPV){save&&st&&save();location.reload()}}catch(_){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkV()});setInterval(checkV,15*60*1000);
 $('mPrev').onclick=()=>$('paper').scrollIntoView({behavior:'smooth'});$('mSend').onclick=()=>$('bSend').click();
 const inFrame=window.self!==window.top||matchMedia('(display-mode: standalone)').matches||navigator.standalone;if(inFrame){['back','back2'].forEach(i=>{const e=$(i);if(e)e.style.display='none'})}
@@ -573,7 +596,8 @@ async function openDevis(id){const {s,j}=await api('devis/get?id='+encodeURIComp
 async function sendDevis(id){const {j}=await api('devis/get?id='+encodeURIComponent(id));const d=j.devis||{},pa=d.patient||{};
  let pt=null;if(d.patientId){const r=await api('patient/get?id='+d.patientId);if(r.s===200)pt=r.j.patient}
  const mail=pa.mail||(pt&&pt.mail)||'',tel=pa.tel||(pt&&pt.tel)||'';
- modal('Envoyer le devis '+esc(d.num||''),`<label>E-mail du patient</label><input type="email" id="sdTo" value="${esc(mail)}"><label>Message (facultatif)</label><textarea id="sdMsg" rows="4" placeholder="Bonjour, voici votre devis…"></textarea>
+ modal('Envoyer le devis '+esc(d.num||''),`<label>E-mail du patient</label><input type="email" id="sdTo" value="${esc(mail)}"><label>Message (facultatif)</label><textarea id="sdMsg" rows="4" placeholder="Facultatif, envoyé tel que vous l'écrivez"></textarea>
+  <p style="font-size:13.5px;margin:8px 0 0">Langue du patient : <b>${LANGUES[langueDevis(d)]}</b>. Le devis, l'e-mail et le WhatsApp partent dans cette langue. Votre message n'est pas traduit.</p>
   <p style="font-size:12.5px;color:var(--soft);margin:8px 0 0">${ME.mail?'Le patient reçoit un e-mail avec le lien du devis (consultable, imprimable et téléchargeable en PDF).':'L\'envoi par e-mail sera actif dès que le service d\'e-mail sera configuré ; utilisez WhatsApp en attendant.'}${tel?' Vous pouvez aussi l\'envoyer par WhatsApp.':''}</p>`,
   [['Annuler'],...(tel?[['WhatsApp','',async()=>{const w=window.open('','_blank');let r={};try{r=(await api('devis/send',{id,channel:'wa'})).j}catch(_){}if(!r.wa){if(w)w.close();toast('Numéro WhatsApp manquant ou envoi impossible.',1);return false}if(w)w.location.href=r.wa;else location.href=r.wa;refreshAfterSend();return true}]]:[]),['Envoyer par e-mail','red',async()=>{const to=$('sdTo').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)){$('sdTo').style.borderColor='#d0142c';$('sdTo').focus();return false}
    const {s,j:r}=await api('devis/send',{id,to,message:$('sdMsg').value});if(s!==200||!r.mailed){toast('E-mail non envoyé'+(ME.mail?'.':' : service d\'e-mail pas encore configuré.'),1);return false}toast('Devis envoyé à '+to+'.');refreshAfterSend();return true}]])}
